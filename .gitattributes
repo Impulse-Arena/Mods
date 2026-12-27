@@ -1,0 +1,13 @@
+* text=auto
+# The release hash covers these files, so they are the same bytes on every machine.
+*.luau text eol=lf
+*.json text eol=lf
+*.rivetscene text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.wgsl text eol=lf
+*.obj text eol=lf
+*.mtl text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.ogg binary

@@ -1,0 +1,21 @@
+{
+  "id": "gungame",
+  "title": "GUN GAME",
+  "version": "1.0.0",
+  "author": "Impulse Arena",
+  "about": "Every frag moves you up a gun; a frag with the last one wins. Brings its own guns, the gun lineup map and the Shooting Range for offline practice.",
+  "api": 1,
+  "category": "arenas",
+  "default": true,
+  "practice": [
+    {
+      "id": "range",
+      "title": "Shooting Range",
+      "map": "range",
+      "hint": "Shooting Range: every gun on a stand, targets down the lanes. No bots, no clock."
+    }
+  ],
+  "onlyWith": {
+    "lineup": "gungame"
+  }
+}

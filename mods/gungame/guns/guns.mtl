@@ -1,0 +1,20 @@
+newmtl blaster-s
+Kd 1 1 1
+map_Kd blaster-s_color.png
+
+newmtl blaster-s_lo
+Kd 1 1 1
+map_Kd blaster-s_color_lo.png
+
+newmtl blaster-o
+Kd 1 1 1
+map_Kd blaster-o_color.png
+newmtl blaster-o_body
+Kd 1 1 1
+map_Kd blaster-o_body_color.png
+newmtl blaster-o_lo
+Kd 1 1 1
+map_Kd blaster-o_color_lo.png
+newmtl blaster-o_spin
+Kd 1 1 1
+map_Kd blaster-o_spin_color.png

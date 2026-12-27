@@ -1,0 +1,32 @@
+// Gun Game's own guns, placed on the ladder by "power" between the game's (whose powers are their places: rail 8,
+// sniper 9). docs/MODS.md.
+{
+  "weapons": [
+    { "id": "machinegun", "title": "MACHINEGUN", "model": "blaster-o", "role": "gun", "power": 0.5, "bot": [0, 45, 0.55], "view": 0.5, "lift": 0.08, "hand": 1.1,
+      "grip": [0, -0.103, 0.04], "support": [0, -0.1, -0.075], "handle": [0, -0.09, 0.07], "foregrip": [0, -0.08, -0.065], "muzzle": [0, 0.05, -0.2], "display": [0, 0.054, -0.28], "spin": [0, 0.02, 0],
+      "fire": { "kind": "hitscan", "interval": 0.1, "damage": 7, "spread": 1.2, "verb": "gunned down" }, "ammo": 100, "max": 200,
+      "flash": { "tint": "warm", "size": 0.8, "time": 0.06, "petals": 3, "smoke": 1, "kick": 0.45, "climb": 1.2, "shake": 0.04, "rumble": [0.02, 0.1, 0.04] } },
+    // The blade launcher: a disc of hard light (the flags' banners) with a toothed edge, spinning.
+    // It comes off walls and floors three times without slowing, a quarter faster and harder each time, so a shot
+    // banked off a wall kills where a straight one does not; after a ricochet it can come back at whoever fired it.
+    // It bursts on the fourth wall. No splash: a small burst on what it strikes. Late on the ladder, before the
+    // sniper, the BFG and the gauntlet: a trick-shot gun for those nearly at the top.
+    // Its model, blaster-s, is the mod's own (guns here, tools/build-guns.py "blade"): a chunky launcher with
+    // an emitter out in front, over which the game draws the next saw in hard light at the size it flies at
+    //, so the muzzle is the saw's middle.
+    {
+      "id": "blade", "title": "BLADE LAUNCHER", "model": "blaster-s", "role": "gun", "power": 8.5,
+      "bot": [4, 24, 0.85], "view": 0.74, "hand": 0.8,
+      "grip": [0, -0.11, 0.07], "support": [0, -0.09, -0.15], "handle": [0, -0.09, 0.095], "foregrip": [0, -0.085, -0.145], "muzzle": [0, 0.05, -0.67], "display": [0, 0.178, -0.146],
+      "fire": { "kind": "projectile", "interval": 0.75, "damage": 70, "speed": 35, "gravity": 0, "radius": 0.5, "verb": "sawn in half",
+        "ricochets": 3, "boost": 1.25 },
+      // The saw itself: hard light, blue as thrown, through orange to red with no ricochets left. The next one spins
+      // on the gun's emitter. Each ricochet rings a step higher; on the wall after the last it breaks up.
+      "shell": { "model": "guns/saw.obj", "shader": "shaders/saw.wgsl", "blend": "add", "tilt": 25, "held": true,
+        "tones": [[0.45, 1.05, 1.5], [1.5, 0.83, 0.18], [1.5, 0.21, 0.15]], "light": [0.3, 0.7, 1, 1.2, 4],
+        "ricochet": ["blade-ricochet-1", "blade-ricochet-2", "blade-ricochet-3"], "burst": "blade-break" },
+      "ammo": 10, "max": 20,
+      "flash": { "tint": "cool", "size": 0.8, "time": 0.07, "petals": 3, "smoke": 0, "kick": 0.6, "climb": 3, "shake": 0.08, "rumble": [0.05, 0.18, 0.08] }
+    }
+  ]
+}

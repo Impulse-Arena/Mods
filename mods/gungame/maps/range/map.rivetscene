@@ -1,0 +1,3275 @@
+{
+ "formatVersion": 2,
+ "name": "Shooting Range",
+ "entities": [
+  {
+   "id": "6bd6e9ff-fe3f-5cf2-a014-16d98f108830",
+   "name": "Map",
+   "components": [
+    {
+     "type": "ImpulseArena.Map",
+     "properties": {
+      "title": "Shooting Range",
+      "author": "Impulse Arena",
+      "players": "1",
+      "description": "Every gun on a stand along the firing line, targets down the lanes at 10, 20, 35 and 55 m. Offline practice from the Gun Game mod.",
+      "music": {
+       "source": "global"
+      },
+      "introSeconds": 0,
+      "light": {
+       "ambient": [
+        0.78,
+        0.8,
+        0.84
+       ],
+       "ambientLevel": 0.55,
+       "sun": [
+        1,
+        0.96,
+        0.9
+       ],
+       "sunLevel": 1.2,
+       "sunAngles": [
+        -60,
+        -30,
+        0
+       ]
+      },
+      "materials": {
+       "deck": {
+        "colour": [
+         0.2,
+         0.26,
+         0.32
+        ],
+        "texture": "textures/Concrete046.png",
+        "metres": 4
+       },
+       "wall": {
+        "colour": [
+         0.62,
+         0.62,
+         0.6
+        ],
+        "texture": "textures/Concrete034.png",
+        "metres": 3.5
+       },
+       "rule": {
+        "colour": [
+         0.1,
+         0.45,
+         0.5
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "line": {
+        "colour": [
+         0.95,
+         0.35,
+         0.15
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "footing": {
+        "colour": [
+         0.12,
+         0.13,
+         0.16
+        ],
+        "metres": 4
+       },
+       "stand": {
+        "colour": [
+         0.16,
+         0.18,
+         0.22
+        ],
+        "metres": 4
+       },
+       "plate0": {
+        "colour": [
+         0.2,
+         0.75,
+         1.1
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate1": {
+        "colour": [
+         0.269,
+         0.715,
+         1.031
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate2": {
+        "colour": [
+         0.338,
+         0.681,
+         0.962
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate3": {
+        "colour": [
+         0.408,
+         0.646,
+         0.892
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate4": {
+        "colour": [
+         0.477,
+         0.612,
+         0.823
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate5": {
+        "colour": [
+         0.546,
+         0.577,
+         0.754
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate6": {
+        "colour": [
+         0.615,
+         0.542,
+         0.685
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate7": {
+        "colour": [
+         0.685,
+         0.508,
+         0.615
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate8": {
+        "colour": [
+         0.754,
+         0.473,
+         0.546
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate9": {
+        "colour": [
+         0.823,
+         0.438,
+         0.477
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate10": {
+        "colour": [
+         0.892,
+         0.404,
+         0.408
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate11": {
+        "colour": [
+         0.962,
+         0.369,
+         0.338
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate12": {
+        "colour": [
+         1.031,
+         0.335,
+         0.269
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "plate13": {
+        "colour": [
+         1.1,
+         0.3,
+         0.2
+        ],
+        "metres": 4,
+        "unshaded": true
+       }
+      },
+      "weapons": {
+       "allowed": [
+        "pistol",
+        "machinegun",
+        "rifle",
+        "shotgun",
+        "nail",
+        "grenade",
+        "rocket",
+        "lightning",
+        "plasma",
+        "rail",
+        "blade",
+        "sniper",
+        "guided",
+        "bfg"
+       ],
+       "start": [
+        "rocket"
+       ],
+       "supply": false,
+       "recharge": 0
+      },
+      "script": {
+       "file": "range.luau",
+       "modules": {
+        "layout": "layout.luau"
+       },
+       "mode": false,
+       "uses": [
+        "arena.target",
+        "arena.label",
+        "arena.readout",
+        "arena.message"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "9afc53e6-debe-5baa-8826-9c3951f416a2",
+   "name": "Deck 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": -1.5,
+     "z": -21.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 3,
+       "z": 86
+      },
+      "material": "deck",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "17dee100-4a73-5841-ad2f-029ebcf93b06",
+   "name": "Lane rule 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": 5.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.0600000000000005
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "585ab3ee-5736-5a40-9368-628e58928890",
+   "name": "Lane rule 2",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.06
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "9378685c-dfab-5cca-88d4-09626df862fc",
+   "name": "Lane rule 3",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -5.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.0600000000000005
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "9a66d208-557b-531d-af8d-30d0c5d5e4d7",
+   "name": "Lane rule 4",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -10.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.05999999999999872
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "7fe3932b-20cf-57b3-9d91-2f1736581fba",
+   "name": "Lane rule 5",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -15.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.05999999999999872
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "87321c08-ea90-549e-accd-745173c78956",
+   "name": "Lane rule 6",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -20.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "e41a8b73-88a2-5240-849f-ed1a36e7f256",
+   "name": "Lane rule 7",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -25.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "8d6f1327-3629-56fa-bda5-633b33b8b71c",
+   "name": "Lane rule 8",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -30.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "22a5c3e7-214f-5f36-af7f-136e2606fd90",
+   "name": "Lane rule 9",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -35.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "44550cfa-fd37-544b-8d0e-6d287df24cfc",
+   "name": "Lane rule 10",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "8a8c4aac-6c53-58aa-b382-07e221090ef9",
+   "name": "Lane rule 11",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -45.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "b90b9990-6e2e-5c39-942a-3e84d5152cfd",
+   "name": "Lane rule 12",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -50.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "a58563fb-839f-54a0-b912-ee93e71c1769",
+   "name": "Lane rule 13",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -55.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "b389e8f0-a7d0-5c3a-93df-0827ef442523",
+   "name": "Lane rule 14",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -60.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "0bb459b8-51c7-57c2-ae31-035538210e09",
+   "name": "Firing line 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.012,
+     "z": 10.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.024,
+       "z": 0.16000000000000014
+      },
+      "material": "line",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "2a9f5a19-14e1-5381-b37a-5fe634ad9142",
+   "name": "Back wall 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 4.0,
+     "z": -63.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 8,
+       "z": 2
+      },
+      "material": "wall",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "ea914464-6b58-5571-b4c0-e5a4283463d2",
+   "name": "Rear wall 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 2.0,
+     "z": 22.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 4,
+       "z": 1
+      },
+      "material": "wall",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "8a21631f-7574-52ce-8211-8090a2838609",
+   "name": "Side wall 1",
+   "localTransform": {
+    "position": {
+     "x": -20.5,
+     "y": 2.0,
+     "z": -20.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 1,
+       "y": 4,
+       "z": 87
+      },
+      "material": "wall",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "8a7f624b-10e3-5529-840e-ff47f4ee3f0d",
+   "name": "Side wall 2",
+   "localTransform": {
+    "position": {
+     "x": 20.5,
+     "y": 2.0,
+     "z": -20.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 1,
+       "y": 4,
+       "z": 87
+      },
+      "material": "wall",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "310f7127-304b-59e0-b501-9a871a34e9aa",
+   "name": "Stand footing 1",
+   "localTransform": {
+    "position": {
+     "x": -18.0,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8400000000000034,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "dad9fc18-d245-566c-b034-e008974e49e8",
+   "name": "Stand 1",
+   "localTransform": {
+    "position": {
+     "x": -18.0,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "af3db09f-494d-5893-b996-d249c7c5c6a1",
+   "name": "Stand plate 1",
+   "localTransform": {
+    "position": {
+     "x": -18.0,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999989,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate0",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "f72b3e25-8f61-500a-bb58-5674fdc3b6ec",
+   "name": "Weapon 1",
+   "localTransform": {
+    "position": {
+     "x": -18.0,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "pistol",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "2188c13a-e0da-5b66-a30c-d0e66c8d8a9a",
+   "name": "Stand footing 2",
+   "localTransform": {
+    "position": {
+     "x": -15.23076923076923,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "7d35b137-2af7-5cf5-90a4-27911c6dd4fd",
+   "name": "Stand 2",
+   "localTransform": {
+    "position": {
+     "x": -15.23076923076923,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "5b9bf441-2da7-5b68-8160-e19c4d650abf",
+   "name": "Stand plate 2",
+   "localTransform": {
+    "position": {
+     "x": -15.23076923076923,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999989,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate1",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "4eb48f05-0ab9-5365-a2f1-9d332c806762",
+   "name": "Weapon 2",
+   "localTransform": {
+    "position": {
+     "x": -15.23076923076923,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "machinegun",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "73f19419-7af8-59d4-9dbb-8c8fa38436bd",
+   "name": "Stand footing 3",
+   "localTransform": {
+    "position": {
+     "x": -12.461538461538462,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "88b754e6-d4b2-5acb-b35a-fd31129c932d",
+   "name": "Stand 3",
+   "localTransform": {
+    "position": {
+     "x": -12.461538461538462,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "877ce515-e42e-5175-8505-24aa75ee86b4",
+   "name": "Stand plate 3",
+   "localTransform": {
+    "position": {
+     "x": -12.461538461538462,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999989,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate2",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "bf703557-0366-591a-90ec-947250605358",
+   "name": "Weapon 3",
+   "localTransform": {
+    "position": {
+     "x": -12.461538461538462,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "rifle",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "815b2e25-e7ee-581f-bd16-d13c3b8835b1",
+   "name": "Stand footing 4",
+   "localTransform": {
+    "position": {
+     "x": -9.692307692307692,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "c87256ec-d0bf-55e1-8415-d0b50f3622c1",
+   "name": "Stand 4",
+   "localTransform": {
+    "position": {
+     "x": -9.692307692307692,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "d6b1d733-9123-56a6-b3fa-7f4865be2dc9",
+   "name": "Stand plate 4",
+   "localTransform": {
+    "position": {
+     "x": -9.692307692307692,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999989,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate3",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "f0feeba2-f906-594c-80c8-915d23fcc560",
+   "name": "Weapon 4",
+   "localTransform": {
+    "position": {
+     "x": -9.692307692307692,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "shotgun",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "07453dc7-ad76-5cc2-a06e-b3b9f806c1ad",
+   "name": "Stand footing 5",
+   "localTransform": {
+    "position": {
+     "x": -6.923076923076923,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "283a9903-191c-5ab0-a630-331cfdc55052",
+   "name": "Stand 5",
+   "localTransform": {
+    "position": {
+     "x": -6.923076923076923,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "e3bee5a0-0ff1-54dd-aa9e-c0cb05c06236",
+   "name": "Stand plate 5",
+   "localTransform": {
+    "position": {
+     "x": -6.923076923076923,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7200000000000006,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate4",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "a47bca07-b902-5a10-8f43-528ee80d3415",
+   "name": "Weapon 5",
+   "localTransform": {
+    "position": {
+     "x": -6.923076923076923,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "nail",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "57f0d3eb-db47-5594-b6d0-d332b158c103",
+   "name": "Stand footing 6",
+   "localTransform": {
+    "position": {
+     "x": -4.153846153846153,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "2b03568a-d61b-5db9-a5c9-ab9d648ab2df",
+   "name": "Stand 6",
+   "localTransform": {
+    "position": {
+     "x": -4.153846153846153,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "d7e93b95-d6d3-5391-b076-27daccd25717",
+   "name": "Stand plate 6",
+   "localTransform": {
+    "position": {
+     "x": -4.153846153846153,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7200000000000002,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate5",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "94bdf396-638e-5443-9d02-d434e0f3dadb",
+   "name": "Weapon 6",
+   "localTransform": {
+    "position": {
+     "x": -4.153846153846153,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "grenade",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "69e9038e-9ba1-5b2e-9481-7986c4c81462",
+   "name": "Stand footing 7",
+   "localTransform": {
+    "position": {
+     "x": -1.3846153846153846,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "07890b4b-97aa-5a26-9f25-d00e287f6243",
+   "name": "Stand 7",
+   "localTransform": {
+    "position": {
+     "x": -1.3846153846153846,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.31999999999999984,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "20bfa695-6cb1-59ee-9054-17a8b7e91a35",
+   "name": "Stand plate 7",
+   "localTransform": {
+    "position": {
+     "x": -1.3846153846153846,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999998,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate6",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2431c0f-977c-5a36-836f-eca78d209818",
+   "name": "Weapon 7",
+   "localTransform": {
+    "position": {
+     "x": -1.3846153846153846,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "rocket",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "90c9f73f-e93d-5357-b3e5-dac3bbe04598",
+   "name": "Stand footing 8",
+   "localTransform": {
+    "position": {
+     "x": 1.3846153846153846,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "abb60d9f-a5b5-5584-9fd0-5c97a826f03c",
+   "name": "Stand 8",
+   "localTransform": {
+    "position": {
+     "x": 1.3846153846153846,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.31999999999999984,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "e41038b4-a310-5062-9456-614887a2a3fe",
+   "name": "Stand plate 8",
+   "localTransform": {
+    "position": {
+     "x": 1.3846153846153846,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999998,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate7",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "cc29f5fe-8a91-5431-80f9-459550c83e4e",
+   "name": "Weapon 8",
+   "localTransform": {
+    "position": {
+     "x": 1.3846153846153846,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "lightning",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "7502f6da-a56b-5574-bde4-7c668a3580b4",
+   "name": "Stand footing 9",
+   "localTransform": {
+    "position": {
+     "x": 4.153846153846153,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "d439d6ad-cd48-588a-b6f3-39fe17c88432",
+   "name": "Stand 9",
+   "localTransform": {
+    "position": {
+     "x": 4.153846153846153,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "90138ebb-be03-5c72-acb2-f52918734b06",
+   "name": "Stand plate 9",
+   "localTransform": {
+    "position": {
+     "x": 4.153846153846153,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7200000000000002,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate8",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "ca92b434-1b6e-56ef-b770-1b6be24b5206",
+   "name": "Weapon 9",
+   "localTransform": {
+    "position": {
+     "x": 4.153846153846153,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "plasma",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "e0e25a7e-d844-5ee3-8fb2-b21a76e49536",
+   "name": "Stand footing 10",
+   "localTransform": {
+    "position": {
+     "x": 6.923076923076923,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "8556e655-7823-5ce1-82d7-aae000dd5eec",
+   "name": "Stand 10",
+   "localTransform": {
+    "position": {
+     "x": 6.923076923076923,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "8a9dfc80-181f-502e-a17b-ffbdef157fba",
+   "name": "Stand plate 10",
+   "localTransform": {
+    "position": {
+     "x": 6.923076923076923,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7200000000000006,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate9",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "0b8f40d2-2f5b-5899-bbec-34b44245621a",
+   "name": "Weapon 10",
+   "localTransform": {
+    "position": {
+     "x": 6.923076923076923,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "rail",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "5ef12c46-f67e-5e94-bbe8-3dfe823ed4a5",
+   "name": "Stand footing 11",
+   "localTransform": {
+    "position": {
+     "x": 9.692307692307692,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "9dc729f7-7db4-52cf-b7fc-f627319351bc",
+   "name": "Stand 11",
+   "localTransform": {
+    "position": {
+     "x": 9.692307692307692,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "192d3e1a-71d9-59ac-bb1a-264f0258c0fa",
+   "name": "Stand plate 11",
+   "localTransform": {
+    "position": {
+     "x": 9.692307692307692,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999989,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate10",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "5baa9b66-a219-5035-a6bd-c2d25770e415",
+   "name": "Weapon 11",
+   "localTransform": {
+    "position": {
+     "x": 9.692307692307692,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "blade",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "0edd7899-53ed-5750-a0fb-ec5ee4d6ddc4",
+   "name": "Stand footing 12",
+   "localTransform": {
+    "position": {
+     "x": 12.461538461538462,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "ff6f51f3-0f7a-5a28-a76d-6e370ae66942",
+   "name": "Stand 12",
+   "localTransform": {
+    "position": {
+     "x": 12.461538461538462,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "22c9b80c-643a-5863-a94b-743f8636e4db",
+   "name": "Stand plate 12",
+   "localTransform": {
+    "position": {
+     "x": 12.461538461538462,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999989,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate11",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "383078c1-3479-5570-b86f-d8db025229d7",
+   "name": "Weapon 12",
+   "localTransform": {
+    "position": {
+     "x": 12.461538461538462,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "sniper",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "663143b6-9215-5dc6-938f-3a44c77c80bc",
+   "name": "Stand footing 13",
+   "localTransform": {
+    "position": {
+     "x": 15.23076923076923,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8399999999999999,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "cf2da230-7dd3-560f-b706-35d07242dea5",
+   "name": "Stand 13",
+   "localTransform": {
+    "position": {
+     "x": 15.23076923076923,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "81b25d23-3a47-56e6-bfdf-2b09546378c7",
+   "name": "Stand plate 13",
+   "localTransform": {
+    "position": {
+     "x": 15.23076923076923,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999989,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate12",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "ea7fd0ba-a775-582b-9729-8f0a01379f85",
+   "name": "Weapon 13",
+   "localTransform": {
+    "position": {
+     "x": 15.23076923076923,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "guided",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "468fd91c-3b7f-5928-8cef-9aa559108971",
+   "name": "Stand footing 14",
+   "localTransform": {
+    "position": {
+     "x": 18.0,
+     "y": 0.03,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.8400000000000034,
+       "y": 0.06,
+       "z": 0.8399999999999999
+      },
+      "material": "footing",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "ee1245d1-8955-5630-a7fd-6496ae989b7f",
+   "name": "Stand 14",
+   "localTransform": {
+    "position": {
+     "x": 18.0,
+     "y": 0.36,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.3200000000000003,
+       "y": 0.6000000000000001,
+       "z": 0.3200000000000003
+      },
+      "material": "stand",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "7ee0520d-2794-5282-8cf7-6442bbd109cb",
+   "name": "Stand plate 14",
+   "localTransform": {
+    "position": {
+     "x": 18.0,
+     "y": 0.645,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7199999999999989,
+       "y": 0.050000000000000044,
+       "z": 0.7199999999999989
+      },
+      "material": "plate13",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "9011c6ce-467b-54db-b03c-fbcb5bffb57d",
+   "name": "Weapon 14",
+   "localTransform": {
+    "position": {
+     "x": 18.0,
+     "y": 0.9,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.WeaponSpawn",
+     "properties": {
+      "gun": "bfg",
+      "respawn": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "044ce10b-c421-54a5-a250-943ef26e3dd8",
+   "name": "Spawn 1",
+   "localTransform": {
+    "position": {
+     "x": -2.0,
+     "y": 0.05,
+     "z": 19.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "c8b70f42-5347-54f6-b20c-099e92c789a3",
+   "name": "Spawn 2",
+   "localTransform": {
+    "position": {
+     "x": 2.0,
+     "y": 0.05,
+     "z": 19.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d9abf066-27e7-58de-88e7-c622b5477075",
+   "name": "Lamp 1",
+   "localTransform": {
+    "position": {
+     "x": -12.0,
+     "y": 7.0,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3,
+      "range": 24,
+      "colour": {
+       "x": 0.9,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d1cba49f-d1f3-56b0-ad66-79fa5af8a94e",
+   "name": "Lamp 2",
+   "localTransform": {
+    "position": {
+     "x": 12.0,
+     "y": 7.0,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3,
+      "range": 24,
+      "colour": {
+       "x": 0.9,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "382f92b9-c72f-5588-af3b-8d83317c6b3c",
+   "name": "Lamp 3",
+   "localTransform": {
+    "position": {
+     "x": -12.0,
+     "y": 7.0,
+     "z": -30.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3,
+      "range": 24,
+      "colour": {
+       "x": 0.9,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "246d278d-a935-52bc-a3d8-45d2830752e0",
+   "name": "Lamp 4",
+   "localTransform": {
+    "position": {
+     "x": 12.0,
+     "y": 7.0,
+     "z": -30.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3,
+      "range": 24,
+      "colour": {
+       "x": 0.9,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "173eb583-674c-5646-bb1e-14dc19b6dceb",
+   "name": "Lamp 5",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 7.0,
+     "z": -55.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3,
+      "range": 24,
+      "colour": {
+       "x": 0.9,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "8291e4c7-376d-5d7d-af88-64880aec709d",
+   "name": "Lamp 6",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 7.0,
+     "z": 16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3,
+      "range": 24,
+      "colour": {
+       "x": 0.9,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "7837dd36-0314-51d5-87dc-ed084999b919",
+   "name": "extent 0",
+   "components": [
+    {
+     "type": "ImpulseArena.Map.Extent",
+     "properties": {
+      "order": 0,
+      "items": [
+       20,
+       45
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fe2aef84-c4ca-5aee-8ba8-e71cd9d1fc2f",
+   "name": "orbit 0",
+   "components": [
+    {
+     "type": "ImpulseArena.Map.Orbit",
+     "properties": {
+      "order": 0,
+      "items": [
+       0,
+       14,
+       -21
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

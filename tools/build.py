@@ -1,0 +1,90 @@
+"""Builds a mod into the folder the game loads, and the zip that is released.
+
+    python tools/build.py gungame              build/gungame/ and build/gungame-<version>.zip
+    python tools/build.py gungame --install    and put it in the game's community/mods, ready to play
+
+Loose files (mod.json, guns, sounds, shaders...) are copied as they are. rules/ and maps/ are cooked by the game's own
+tools/pack-mods.py. A mod's tools/ folder makes its content and is left out. The game's folder is ../ImpluseArena, or
+--game, or IMPULSE_ARENA.
+"""
+import argparse, json, os, re, shutil, subprocess, sys, zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / 'build'
+SOURCE_ONLY = {'rules', 'maps', 'tools', '__pycache__'}
+# What the game accepts in a downloaded mod is checked again by the game. This stops a mistake before it is released.
+FORBIDDEN = {'.exe', '.dll', '.bat', '.cmd', '.ps1', '.py', '.js', '.vbs', '.msi', '.com', '.scr', '.so', '.dylib', '.lnk'}
+TEXT = {'.json', '.luau', '.wgsl', '.obj', '.mtl', '.md', '.txt'}
+MAX_BYTES = 256 << 20
+ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,31}')
+VERSION = re.compile(r'\d+\.\d+\.\d+')
+
+
+def info(mod):
+    if not ID.fullmatch(mod): raise SystemExit(f'Invalid mod id {mod}')
+    path = ROOT / 'mods' / mod / 'mod.json'
+    if not path.is_file(): raise SystemExit(f'No mod at {path}')
+    data = json.loads(path.read_text(encoding='utf-8-sig'))
+    if data.get('id') != mod: raise SystemExit(f'{path}: id must be {mod}')
+    if not VERSION.fullmatch(data.get('version', '')): raise SystemExit(f'{path}: version must be like 1.2.3')
+    return data
+
+
+def build(mod, game):
+    data = info(mod)
+    source, out = ROOT / 'mods' / mod, BUILD / mod
+    packer = game / 'tools' / 'pack-mods.py'
+    if not packer.is_file(): raise SystemExit(f'No Impulse Arena checkout at {game}: give --game')
+    if out.exists(): shutil.rmtree(out)
+    out.mkdir(parents=True)
+    for item in sorted(source.iterdir()):
+        if item.name in SOURCE_ONLY: continue
+        if item.is_dir(): shutil.copytree(item, out / item.name)
+        else: shutil.copy2(item, out / item.name)
+    # The same bytes whatever line endings this checkout has.
+    for path in out.rglob('*'):
+        if path.suffix.lower() in TEXT: path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
+    subprocess.run([sys.executable, str(packer), '--source', str(ROOT / 'mods'), '--out', str(BUILD), mod], check=True)
+    files = sorted(p for p in out.rglob('*') if p.is_file())
+    bad = [p for p in files if p.suffix.lower() in FORBIDDEN]
+    if bad: raise SystemExit(f'Not allowed in a mod: {", ".join(str(p.relative_to(out)) for p in bad)}')
+    if sum(p.stat().st_size for p in files) > MAX_BYTES: raise SystemExit('The game takes at most 256 MiB a mod')
+    target = BUILD / f'{mod}-{data["version"]}.zip'
+    with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for path in files:
+            # Fixed date and mode: the same content is the same file, and so the same hash.
+            entry = zipfile.ZipInfo(path.relative_to(out).as_posix(), (1980, 1, 1, 0, 0, 0))
+            entry.compress_type, entry.external_attr, entry.create_system = zipfile.ZIP_DEFLATED, 0o644 << 16, 3
+            z.writestr(entry, path.read_bytes())
+    print(f'BUILT {target} ({target.stat().st_size / 1e6:.1f} MB, {len(files)} files)')
+    return target
+
+
+def install(mod, game):
+    target = game / 'community' / 'mods' / mod
+    if target.exists():
+        installed = target / 'mod.json'
+        if not installed.is_file() or json.loads(installed.read_text(encoding='utf-8-sig')).get('id') != mod:
+            raise SystemExit(f'{target} is not this mod: left alone')
+        shutil.rmtree(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(BUILD / mod, target)
+    print(f'INSTALLED {target}')
+
+
+def game_folder(given):
+    return Path(given or os.environ.get('IMPULSE_ARENA') or ROOT.parent / 'ImpluseArena').resolve()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('mods', nargs='+')
+    parser.add_argument('--game', help='the Impulse Arena checkout whose tools cook the mod')
+    parser.add_argument('--install', action='store_true', help="copy the build into the game's community/mods")
+    parser.add_argument('--into', action='append', type=Path, default=[], help='another game folder to install into, such as a package')
+    args = parser.parse_args()
+    game = game_folder(args.game)
+    for mod in args.mods:
+        build(mod, game)
+        for folder in ([game] if args.install else []) + args.into: install(mod, folder.resolve())

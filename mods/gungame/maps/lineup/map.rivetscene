@@ -1,0 +1,4924 @@
+{
+ "formatVersion": 2,
+ "name": "The Lineup",
+ "entities": [
+  {
+   "id": "2c66467d-1394-592f-be85-933cfa76d7b7",
+   "name": "Map",
+   "components": [
+    {
+     "type": "ImpulseArena.Map",
+     "properties": {
+      "title": "The Lineup",
+      "author": "Impulse Arena",
+      "players": "2-10",
+      "description": "The Shooting Range made into a Gun Game arena: the whole ladder on plinths along the firing line, cover where the targets stood, a gallery at the far end.",
+      "music": {
+       "source": "global"
+      },
+      "modifiers": {
+       "default": [
+        "gungame",
+        "spawnshield"
+       ],
+       "locked": [
+        "gungame"
+       ]
+      },
+      "light": {
+       "ambient": [
+        0.78,
+        0.8,
+        0.84
+       ],
+       "ambientLevel": 0.55,
+       "sun": [
+        1,
+        0.96,
+        0.9
+       ],
+       "sunLevel": 1.2,
+       "sunAngles": [
+        -60,
+        -30,
+        0
+       ]
+      },
+      "materials": {
+       "floor": {
+        "colour": [
+         0.2,
+         0.26,
+         0.32
+        ],
+        "texture": "textures/Concrete046.png",
+        "metres": 4
+       },
+       "wall": {
+        "colour": [
+         0.62,
+         0.62,
+         0.6
+        ],
+        "texture": "textures/Concrete034.png",
+        "metres": 3.5
+       },
+       "plinth": {
+        "colour": [
+         0.16,
+         0.18,
+         0.22
+        ],
+        "texture": "textures/MetalPlates008.png",
+        "metres": 2
+       },
+       "crate": {
+        "colour": [
+         0.5,
+         0.5,
+         0.52
+        ],
+        "texture": "textures/DiamondPlate008C.png",
+        "metres": 2
+       },
+       "rule": {
+        "colour": [
+         0.1,
+         0.45,
+         0.5
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "line": {
+        "colour": [
+         0.95,
+         0.35,
+         0.15
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "cool": {
+        "colour": [
+         0.2,
+         0.75,
+         1.1
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "warm": {
+        "colour": [
+         0.75,
+         0.6,
+         0.55
+        ],
+        "metres": 4,
+        "unshaded": true
+       },
+       "hot": {
+        "colour": [
+         1.1,
+         0.3,
+         0.2
+        ],
+        "metres": 4,
+        "unshaded": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "2ee1b630-7c99-5b42-8ed0-1d1cd6274bdb",
+   "name": "Deck 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": -1.5,
+     "z": -22.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 3,
+       "z": 88
+      },
+      "material": "floor",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "518ab4f5-afe7-5040-84c6-64921a4cd82b",
+   "name": "Lane rule 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": 5.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.0600000000000005
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "4d3dbe1a-33d6-51fb-a42c-284807dbc1bf",
+   "name": "Lane rule 2",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.06
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "3cc183cf-eed3-5575-89cc-0fc80cba838e",
+   "name": "Lane rule 3",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -5.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.0600000000000005
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "68ff6a9d-b003-5f8a-89e3-a97f3dbc16c0",
+   "name": "Lane rule 4",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -10.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.05999999999999872
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "b4141906-5232-57fd-92d3-9a88b839f796",
+   "name": "Lane rule 5",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -15.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.05999999999999872
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "5466968d-2f02-585e-a956-cee34e90718b",
+   "name": "Lane rule 6",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -20.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "a74183db-3721-5b2a-929e-a1e415362ce4",
+   "name": "Lane rule 7",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -25.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "e1ad4bda-adcc-57bd-b690-ac3f0c64da58",
+   "name": "Lane rule 8",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -30.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "b5b3cb5b-f0dc-53e0-afba-03bd2ddd2943",
+   "name": "Lane rule 9",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -35.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "a6f16a00-bd6a-519d-90d5-8f8545f017ff",
+   "name": "Lane rule 10",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "36ec3655-0e08-5509-aed0-0768e895d384",
+   "name": "Lane rule 11",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -45.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "60c2ca63-3600-50ec-a787-da73aa1d5d5d",
+   "name": "Lane rule 12",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -50.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "a4aee64a-7f8f-59be-a1d5-6156ddfbeb85",
+   "name": "Lane rule 13",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -55.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "45499e9a-2b8d-536b-92a6-0b4335ab5e5f",
+   "name": "Lane rule 14",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.01,
+     "z": -60.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.02,
+       "z": 0.060000000000002274
+      },
+      "material": "rule",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "c80c4589-4ab4-538e-ac5b-37f2a719c075",
+   "name": "Firing line 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0125,
+     "z": 10.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 0.025,
+       "z": 0.16000000000000014
+      },
+      "material": "line",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "4f28d7f9-094d-56ec-a946-8e7c5c3434d1",
+   "name": "Back wall 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 4.0,
+     "z": -65.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 8,
+       "z": 2
+      },
+      "material": "wall",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "7864822c-7146-5d3f-b543-ac2190bdd079",
+   "name": "Rear wall 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 2.5,
+     "z": 22.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 5,
+       "z": 1
+      },
+      "material": "wall",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "1e56605f-b1de-54be-bf61-bc14ce793bfd",
+   "name": "Side wall 1",
+   "localTransform": {
+    "position": {
+     "x": -20.5,
+     "y": 2.5,
+     "z": -21.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 1,
+       "y": 5,
+       "z": 89
+      },
+      "material": "wall",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "844870ee-da9e-59f0-8a31-d4940b2f7764",
+   "name": "Side wall 2",
+   "localTransform": {
+    "position": {
+     "x": 20.5,
+     "y": 2.5,
+     "z": -21.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 1,
+       "y": 5,
+       "z": 89
+      },
+      "material": "wall",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "be9bc84c-8b50-522f-b01e-361eb5fd2f79",
+   "name": "Lineup plinth 1",
+   "localTransform": {
+    "position": {
+     "x": -16.8,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7000000000000028,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "1f3cca4b-b633-5719-af04-9434e9c226fa",
+   "name": "Lineup plate 1",
+   "localTransform": {
+    "position": {
+     "x": -16.8,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "cool",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "fbc859bd-ea43-5377-97d9-c9001c45647c",
+   "name": "Lineup plinth 2",
+   "localTransform": {
+    "position": {
+     "x": -14.399999999999999,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "1b1d2a64-0bb8-5f00-b9c2-fecb004c3158",
+   "name": "Lineup plate 2",
+   "localTransform": {
+    "position": {
+     "x": -14.399999999999999,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "cool",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "a07b3035-c853-5663-8a08-b730bf1f3d95",
+   "name": "Lineup plinth 3",
+   "localTransform": {
+    "position": {
+     "x": -12.0,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "16ca4e2e-0a1e-5c2d-be98-2bb913c38133",
+   "name": "Lineup plate 3",
+   "localTransform": {
+    "position": {
+     "x": -12.0,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "cool",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "b928d4c2-94c7-5679-acf0-632538ccc11e",
+   "name": "Lineup plinth 4",
+   "localTransform": {
+    "position": {
+     "x": -9.6,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "acccbd16-62e3-5d1d-96df-de68630a12b8",
+   "name": "Lineup plate 4",
+   "localTransform": {
+    "position": {
+     "x": -9.6,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "cool",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "154b2e96-c51e-51ce-8ed7-d22d53f6fc2f",
+   "name": "Lineup plinth 5",
+   "localTransform": {
+    "position": {
+     "x": -7.199999999999999,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "11d84d31-ccac-5a21-993c-fefef63585bc",
+   "name": "Lineup plate 5",
+   "localTransform": {
+    "position": {
+     "x": -7.199999999999999,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "cool",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "66a4b445-85f5-59ad-ad9b-62420e4e9aee",
+   "name": "Lineup plinth 6",
+   "localTransform": {
+    "position": {
+     "x": -4.8,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "d627db0b-d0a3-5eae-a398-4a433d2c318a",
+   "name": "Lineup plate 6",
+   "localTransform": {
+    "position": {
+     "x": -4.8,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "warm",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "56f533ed-1edb-5046-84ef-213daa8040da",
+   "name": "Lineup plinth 7",
+   "localTransform": {
+    "position": {
+     "x": -2.4,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7000000000000002,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "dee33c99-a559-59c3-9bca-b46f44239773",
+   "name": "Lineup plate 7",
+   "localTransform": {
+    "position": {
+     "x": -2.4,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6399999999999997,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "warm",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "51e4bfcf-a2b9-5ae3-ad38-63d95361e6fb",
+   "name": "Lineup plinth 8",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "f7a05317-1667-5498-80a8-cd942fdf6397",
+   "name": "Lineup plate 8",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.64,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "warm",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "c98d69f4-0038-56e1-bb0b-ad4bab8a2c94",
+   "name": "Lineup plinth 9",
+   "localTransform": {
+    "position": {
+     "x": 2.4,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7000000000000002,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "f1ebd57e-1b9d-591c-8e72-ad4d2ecc0841",
+   "name": "Lineup plate 9",
+   "localTransform": {
+    "position": {
+     "x": 2.4,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6399999999999997,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "warm",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "b38196ba-6e73-5203-a44f-cb0dc2f8c978",
+   "name": "Lineup plinth 10",
+   "localTransform": {
+    "position": {
+     "x": 4.8,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "08b90ac7-400f-5c6e-b408-93336183727c",
+   "name": "Lineup plate 10",
+   "localTransform": {
+    "position": {
+     "x": 4.8,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "warm",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "45d14bd8-d4aa-59be-a9c9-4d0ce0bcd765",
+   "name": "Lineup plinth 11",
+   "localTransform": {
+    "position": {
+     "x": 7.199999999999999,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "26267b62-49bc-531a-95c9-ce963b7a5945",
+   "name": "Lineup plate 11",
+   "localTransform": {
+    "position": {
+     "x": 7.199999999999999,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "hot",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "0b3814cc-2469-5fd5-9917-a558cd961a9f",
+   "name": "Lineup plinth 12",
+   "localTransform": {
+    "position": {
+     "x": 9.6,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "df7417f6-336d-5496-9d6b-3ec2da8954de",
+   "name": "Lineup plate 12",
+   "localTransform": {
+    "position": {
+     "x": 9.6,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "hot",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "b3583f75-5526-5304-a2a5-ce9aafdf17d3",
+   "name": "Lineup plinth 13",
+   "localTransform": {
+    "position": {
+     "x": 12.0,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "4cc24980-5ce1-5e8e-9a05-07a6691bca28",
+   "name": "Lineup plate 13",
+   "localTransform": {
+    "position": {
+     "x": 12.0,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "hot",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "a1be5b71-cbec-583e-bba9-baa70a19173a",
+   "name": "Lineup plinth 14",
+   "localTransform": {
+    "position": {
+     "x": 14.399999999999999,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6999999999999993,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "3b2045f6-709c-595a-9c69-d290b6f6310d",
+   "name": "Lineup plate 14",
+   "localTransform": {
+    "position": {
+     "x": 14.399999999999999,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "hot",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "1a72ab59-46e7-5ad8-873b-7bb7366c48ec",
+   "name": "Lineup plinth 15",
+   "localTransform": {
+    "position": {
+     "x": 16.8,
+     "y": 0.3,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.7000000000000028,
+       "y": 0.6,
+       "z": 0.8000000000000007
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "1091125e-2023-59f8-8b70-e22a709c0847",
+   "name": "Lineup plate 15",
+   "localTransform": {
+    "position": {
+     "x": 16.8,
+     "y": 0.62,
+     "z": 14.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.6400000000000006,
+       "y": 0.040000000000000036,
+       "z": 0.6999999999999993
+      },
+      "material": "hot",
+      "solid": false,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "df42dd7a-f8cb-533b-a6ff-4a7e8fa1f9d4",
+   "name": "Cover 1",
+   "localTransform": {
+    "position": {
+     "x": -12.0,
+     "y": 1.3,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 2.6,
+       "z": 1.2
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "07a7b160-1918-550e-a5d9-19304c106410",
+   "name": "Cover 2",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 1.3,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 2.6,
+       "z": 1.2
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "59e0e60d-8815-5c67-9be9-db148b4af7a0",
+   "name": "Cover 3",
+   "localTransform": {
+    "position": {
+     "x": 12.0,
+     "y": 1.3,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 2.6,
+       "z": 1.2
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "22a98aa4-49b8-5340-b646-58ea7dad7fc3",
+   "name": "Cover 4",
+   "localTransform": {
+    "position": {
+     "x": -6.0,
+     "y": 1.3,
+     "z": -10.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 2.6,
+       "z": 1.1999999999999993
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "01ded0c1-b51d-507a-858e-a7461d6c186f",
+   "name": "Cover 5",
+   "localTransform": {
+    "position": {
+     "x": 6.0,
+     "y": 1.3,
+     "z": -10.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 2.6,
+       "z": 1.1999999999999993
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "038429c3-341e-5b48-9552-8432be1e877f",
+   "name": "Cover 6",
+   "localTransform": {
+    "position": {
+     "x": -14.0,
+     "y": 0.55,
+     "z": -25.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 1.1,
+       "z": 1.2000000000000028
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "70c182f8-2076-5945-a325-6954cdc10981",
+   "name": "Cover 7",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.55,
+     "z": -25.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 1.1,
+       "z": 1.2000000000000028
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9b33602-3f24-5b53-a567-dc13041d5ce8",
+   "name": "Cover 8",
+   "localTransform": {
+    "position": {
+     "x": 14.0,
+     "y": 0.55,
+     "z": -25.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 1.1,
+       "z": 1.2000000000000028
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "45f22ad8-fbbb-585b-b085-ffef942c8667",
+   "name": "Cover 9",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.55,
+     "z": -45.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 1.1,
+       "z": 1.2000000000000028
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "28da8b88-84f1-55e1-a45f-174e390b7498",
+   "name": "Cover 10",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.55,
+     "z": -45.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 5.0,
+       "y": 1.1,
+       "z": 1.2000000000000028
+      },
+      "material": "crate",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "02104f46-c87b-575e-9bd8-3db47d7f3d28",
+   "name": "Gallery 1",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 1.5,
+     "z": -61.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 40,
+       "y": 3,
+       "z": 6
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "61ae96ba-5658-53fb-9690-1d6f23dfc3e2",
+   "name": "Gallery step 1",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.3,
+     "z": -52.6
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 0.6,
+       "z": 1.2000000000000028
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "e584f768-1c86-50ab-9283-96247aebc438",
+   "name": "Gallery step 2",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.6,
+     "z": -53.8
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 1.2,
+       "z": 1.1999999999999957
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "c34563a7-3052-5edf-babe-8121b6c41180",
+   "name": "Gallery step 3",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.8999999999999999,
+     "z": -55.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 1.7999999999999998,
+       "z": 1.2000000000000028
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "52110fad-005c-598d-ab3c-67feaf60a67a",
+   "name": "Gallery step 4",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 1.2,
+     "z": -56.2
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 2.4,
+       "z": 1.1999999999999957
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "29d6f17b-22be-5594-9e64-3c8da5881972",
+   "name": "Gallery step 5",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 1.5,
+     "z": -57.4
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 3.0,
+       "z": 1.2000000000000028
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "cc6b0b19-e605-59d6-ba6d-cce09e24a912",
+   "name": "Gallery step 6",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.3,
+     "z": -52.6
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 0.6,
+       "z": 1.2000000000000028
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "ad499332-cec8-5899-88eb-0293870629d2",
+   "name": "Gallery step 7",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.6,
+     "z": -53.8
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 1.2,
+       "z": 1.1999999999999957
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "72f8b7f6-0d37-5501-a343-41c790ff0ade",
+   "name": "Gallery step 8",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.8999999999999999,
+     "z": -55.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 1.7999999999999998,
+       "z": 1.2000000000000028
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "ebd670ff-7c10-5359-802d-d99d9addcf2f",
+   "name": "Gallery step 9",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 1.2,
+     "z": -56.2
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 2.4,
+       "z": 1.1999999999999957
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "75b83561-568c-5533-aab4-92447c1d0b9e",
+   "name": "Gallery step 10",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 1.5,
+     "z": -57.4
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 4,
+       "y": 3.0,
+       "z": 1.2000000000000028
+      },
+      "material": "plinth",
+      "solid": true,
+      "drawn": true,
+      "rim": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "912aad81-3109-551c-b340-4f9997460f34",
+   "name": "Spawn 1",
+   "localTransform": {
+    "position": {
+     "x": -15.0,
+     "y": 0.05,
+     "z": 18.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "712936d4-9f77-5397-acb0-e4fb7163fe9d",
+   "name": "Spawn 2",
+   "localTransform": {
+    "position": {
+     "x": 15.0,
+     "y": 0.05,
+     "z": 18.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "eea4fcdc-b509-5054-b2db-8003ab7468ca",
+   "name": "Spawn 3",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.05,
+     "z": 19.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "50c75808-c8f4-5490-aa60-538aef512d79",
+   "name": "Spawn 4",
+   "localTransform": {
+    "position": {
+     "x": -17.0,
+     "y": 0.05,
+     "z": -2.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "03341907-186e-55b6-88ba-ff0cd10c5a6a",
+   "name": "Spawn 5",
+   "localTransform": {
+    "position": {
+     "x": 17.0,
+     "y": 0.05,
+     "z": -2.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "72ce815a-2a70-59a2-aa3d-915b6f0bd5c7",
+   "name": "Spawn 6",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.05,
+     "z": -18.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "34f01a12-132f-5dfe-aedf-f49d5e0977c5",
+   "name": "Spawn 7",
+   "localTransform": {
+    "position": {
+     "x": -15.0,
+     "y": 0.05,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "958c7975-c66e-53c6-a6b8-4bfc6b37cffa",
+   "name": "Spawn 8",
+   "localTransform": {
+    "position": {
+     "x": 15.0,
+     "y": 0.05,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "3867b05d-b6d5-548b-92a4-20778ae8ab6d",
+   "name": "Spawn 9",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.05,
+     "z": -59.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "c91e65eb-72ac-598b-aa99-8ea8f451c781",
+   "name": "Spawn 10",
+   "localTransform": {
+    "position": {
+     "x": -10.0,
+     "y": 0.05,
+     "z": -30.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Spawn",
+     "properties": {
+      "team": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "65c78ad0-f406-5597-906e-2f0e7bd7962a",
+   "name": "Pickup 1",
+   "localTransform": {
+    "position": {
+     "x": -18.0,
+     "y": 0.9,
+     "z": 8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Pickup",
+     "properties": {
+      "appearance": "medium",
+      "amount": 50,
+      "cap": 150,
+      "respawn": 25,
+      "size": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "676f88f2-79b1-5f84-85c6-c5311ae8cfad",
+   "name": "Pickup 2",
+   "localTransform": {
+    "position": {
+     "x": 18.0,
+     "y": 0.9,
+     "z": 8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Pickup",
+     "properties": {
+      "appearance": "medium",
+      "amount": 50,
+      "cap": 150,
+      "respawn": 25,
+      "size": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "c1c8faa3-5414-59bd-82ff-d3ef94d6e1c2",
+   "name": "Pickup 3",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.9,
+     "z": -28.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Pickup",
+     "properties": {
+      "appearance": "medium",
+      "amount": 50,
+      "cap": 150,
+      "respawn": 25,
+      "size": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "a8c08bc0-915c-5a57-9ccd-9e41b1aa9b1f",
+   "name": "Pickup 4",
+   "localTransform": {
+    "position": {
+     "x": -18.0,
+     "y": 0.9,
+     "z": -48.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Pickup",
+     "properties": {
+      "appearance": "medium",
+      "amount": 50,
+      "cap": 150,
+      "respawn": 25,
+      "size": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "a713f9d4-4920-5603-b0ff-d4e9b8497753",
+   "name": "Pickup 5",
+   "localTransform": {
+    "position": {
+     "x": 18.0,
+     "y": 0.9,
+     "z": -48.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Pickup",
+     "properties": {
+      "appearance": "medium",
+      "amount": 50,
+      "cap": 150,
+      "respawn": 25,
+      "size": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "70c65689-365a-5fdc-a574-b15fe1b8220e",
+   "name": "Pickup 6",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.9,
+     "z": -59.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Pickup",
+     "properties": {
+      "appearance": "medium",
+      "amount": 50,
+      "cap": 150,
+      "respawn": 25,
+      "size": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "f9077160-ad43-5a53-93c3-3270dd7aabf7",
+   "name": "Lamp 1",
+   "localTransform": {
+    "position": {
+     "x": -10.0,
+     "y": 7.0,
+     "z": 6.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3.5,
+      "range": 22,
+      "colour": {
+       "x": 0.85,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c971f7eb-0e62-5862-bfe4-150bdf6dccaa",
+   "name": "Lamp 2",
+   "localTransform": {
+    "position": {
+     "x": 10.0,
+     "y": 7.0,
+     "z": 6.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3.5,
+      "range": 22,
+      "colour": {
+       "x": 0.85,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "6b103819-dc9c-52a2-82c1-c8923341def2",
+   "name": "Lamp 3",
+   "localTransform": {
+    "position": {
+     "x": -10.0,
+     "y": 7.0,
+     "z": -20.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3.5,
+      "range": 22,
+      "colour": {
+       "x": 0.85,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1e7762f-18fc-5aa2-91ba-7f4cea8e5b48",
+   "name": "Lamp 4",
+   "localTransform": {
+    "position": {
+     "x": 10.0,
+     "y": 7.0,
+     "z": -20.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3.5,
+      "range": 22,
+      "colour": {
+       "x": 0.85,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "1c613c75-4675-5fc9-b3a4-d8f72f767ec0",
+   "name": "Lamp 5",
+   "localTransform": {
+    "position": {
+     "x": -10.0,
+     "y": 7.0,
+     "z": -46.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3.5,
+      "range": 22,
+      "colour": {
+       "x": 0.85,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "e552a9e0-ea53-5771-a1a9-13b9e6c040cc",
+   "name": "Lamp 6",
+   "localTransform": {
+    "position": {
+     "x": 10.0,
+     "y": 7.0,
+     "z": -46.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 3.5,
+      "range": 22,
+      "colour": {
+       "x": 0.85,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "7b3a329c-35e0-57d3-8126-1b6b68db93e6",
+   "name": "Bot place 1",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": 16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "670053cc-7f19-5c38-803a-e07790f39518",
+   "name": "Bot place 2",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": 8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "64a274eb-4688-5b87-baa0-19fd0f838e3f",
+   "name": "Bot place 3",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "08b1c2cb-ed7e-5dd3-b6aa-53b3307fdc13",
+   "name": "Bot place 4",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": -8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "83d4858a-6a6c-5cbb-985d-285942d8e459",
+   "name": "Bot place 5",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": -16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "d8a298bd-934d-59d0-a7f4-8973d7a27e22",
+   "name": "Bot place 6",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": -24.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "0c819a86-1570-55e2-a7c8-9b5371264644",
+   "name": "Bot place 7",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": -32.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "8e4bb5ff-3528-5a48-984a-1339cc972747",
+   "name": "Bot place 8",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "a50ee222-5299-57de-8e54-b2e73ba6d57d",
+   "name": "Bot place 9",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": -48.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "770b5115-c8a7-5636-85a1-c3db100ea33b",
+   "name": "Bot place 10",
+   "localTransform": {
+    "position": {
+     "x": -16.0,
+     "y": 0.0,
+     "z": -56.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "d13c3b95-2bde-5cb7-92ab-82b3178226aa",
+   "name": "Bot place 11",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": 16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "123e9cbc-7223-5aa1-bf18-895e46c284d5",
+   "name": "Bot place 12",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": 8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "5bdf120d-3577-59db-9d24-05033bf73ea0",
+   "name": "Bot place 13",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "7c57d335-41b3-54b3-b43a-ca618339c1c4",
+   "name": "Bot place 14",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": -8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "187a3b3b-48c3-50fe-bf70-5d5abb32037c",
+   "name": "Bot place 15",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": -16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "8d88fc6f-f045-5bfd-b86c-80e665b7a4fc",
+   "name": "Bot place 16",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": -24.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "3ceaa401-525e-53b1-9a23-26d78c838cec",
+   "name": "Bot place 17",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": -32.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "c316b83f-c32c-5c2d-b981-357dd4c837dc",
+   "name": "Bot place 18",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "8188acd9-3ad6-5b6d-9228-ee73187bc66f",
+   "name": "Bot place 19",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": -48.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "93d12269-def3-586d-b603-0088aca2ccd4",
+   "name": "Bot place 20",
+   "localTransform": {
+    "position": {
+     "x": -8.0,
+     "y": 0.0,
+     "z": -56.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "7c6a71d4-30f0-52ee-a528-f4ff0f2bbf2a",
+   "name": "Bot place 21",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "c8936bbe-9977-5a6e-bfd0-86fff7ec881f",
+   "name": "Bot place 22",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "6ddba585-dda3-5358-9674-9da6a9449b07",
+   "name": "Bot place 23",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "0f430f4f-c94a-5b11-a84a-84efd1e17900",
+   "name": "Bot place 24",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "2fdac3de-b914-508c-97d5-43946ae2c8aa",
+   "name": "Bot place 25",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "05b8e472-f011-5cb3-8b19-2b69dc61995f",
+   "name": "Bot place 26",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -24.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "cf5eba78-f770-5864-b7c4-94fec887bcb8",
+   "name": "Bot place 27",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -32.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "cebabc16-f08c-53d7-a72d-3f79f39c2628",
+   "name": "Bot place 28",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "e015274e-5b25-5fdc-8841-40e42130d426",
+   "name": "Bot place 29",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -48.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "b6a2de67-585c-5996-a495-397f858956fa",
+   "name": "Bot place 30",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": -56.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "2385e21f-59f9-5090-8c7b-c131912da03d",
+   "name": "Bot place 31",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": 16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "6a333129-04fd-54a4-912e-6d0f1b88221b",
+   "name": "Bot place 32",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": 8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "271dfb46-a93c-57d9-9641-1d9d58c98759",
+   "name": "Bot place 33",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "c845b0b1-6ef0-5173-b113-a6fff8c1b3e0",
+   "name": "Bot place 34",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": -8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "eb5c6990-a364-5171-ae0d-149d411e8bf8",
+   "name": "Bot place 35",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": -16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "d8893e3f-8a32-58c4-92ce-26106af56cfb",
+   "name": "Bot place 36",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": -24.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "97a79052-7b0f-5e9b-a130-7bb84602c728",
+   "name": "Bot place 37",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": -32.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "c3ff1b00-6fe0-5889-bc1b-2611df707f88",
+   "name": "Bot place 38",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "df511107-6614-5269-91ab-001de2894722",
+   "name": "Bot place 39",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": -48.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "580ad705-b927-586c-9632-5ec8ebfc2be1",
+   "name": "Bot place 40",
+   "localTransform": {
+    "position": {
+     "x": 8.0,
+     "y": 0.0,
+     "z": -56.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "c368edb7-81d2-5bf5-ae91-cf5c3876d168",
+   "name": "Bot place 41",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": 16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "d377c0e6-95b8-557a-80f6-e365d59666db",
+   "name": "Bot place 42",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": 8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "a24310dc-89c1-54eb-8444-de0efd0722b3",
+   "name": "Bot place 43",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "2de2ba36-510f-5080-b85e-f09d3509c6c4",
+   "name": "Bot place 44",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": -8.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "20f5bbe7-e541-58f6-ba1c-5df93bf52927",
+   "name": "Bot place 45",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": -16.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "484aab1f-515a-5454-b004-79865035f927",
+   "name": "Bot place 46",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": -24.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "8833280f-44ca-52e0-b78e-ba94b8cb0bcd",
+   "name": "Bot place 47",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": -32.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "3ded5898-26fa-59d7-ab98-156c406fb8e1",
+   "name": "Bot place 48",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": -40.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "5268812b-392d-5c2f-8836-c2a413e4ace2",
+   "name": "Bot place 49",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": -48.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "a39c91a8-71ae-517a-88e8-6b221cba5680",
+   "name": "Bot place 50",
+   "localTransform": {
+    "position": {
+     "x": 16.0,
+     "y": 0.0,
+     "z": -56.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.BotPlace",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "2754bfc5-3d80-55dc-aa93-e854e04610c0",
+   "name": "Death view 1",
+   "localTransform": {
+    "position": {
+     "x": -14.0,
+     "y": 10.0,
+     "z": 18.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.DeathView",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "333641a5-c77e-56d8-859b-3d77736741a8",
+   "name": "Death view 2",
+   "localTransform": {
+    "position": {
+     "x": 14.0,
+     "y": 10.0,
+     "z": -50.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.DeathView",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "f4daa8e5-75ea-5853-a94e-40ea3aa855c3",
+   "name": "Death view 3",
+   "localTransform": {
+    "position": {
+     "x": 0.0,
+     "y": 12.0,
+     "z": -20.0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.DeathView",
+     "properties": {}
+    }
+   ]
+  },
+  {
+   "id": "5cfd83e9-31f7-5d7b-8f0b-b091c2d40788",
+   "name": "extent 0",
+   "components": [
+    {
+     "type": "ImpulseArena.Map.Extent",
+     "properties": {
+      "order": 0,
+      "items": [
+       20,
+       45
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "30a0f52b-09b3-5e95-816d-fedae9a5ff81",
+   "name": "orbit 0",
+   "components": [
+    {
+     "type": "ImpulseArena.Map.Orbit",
+     "properties": {
+      "order": 0,
+      "items": [
+       0,
+       14,
+       -21
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

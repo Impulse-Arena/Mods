@@ -1,0 +1,8 @@
+{
+  "gun-machinegun": { "Files": ["gun_machinegun_0.ogg", "gun_machinegun_1.ogg", "gun_machinegun_2.ogg"], "Volume": 0.8, "PitchJitter": 0.05, "MaxDistance": 70, "Voices": 6 },
+  "gun-blade": { "Files": ["gun_blade_0.ogg", "gun_blade_1.ogg"], "Volume": 1.0, "PitchJitter": 0.04, "MaxDistance": 70, "Voices": 4 },
+  "blade-ricochet-1": { "Files": ["blade_ricochet_0.ogg", "blade_ricochet_1.ogg", "blade_ricochet_2.ogg"], "Volume": 0.85, "Pitch": 1.0, "PitchJitter": 0.03, "MaxDistance": 50, "Voices": 4 },
+  "blade-ricochet-2": { "Files": ["blade_ricochet_0.ogg", "blade_ricochet_1.ogg", "blade_ricochet_2.ogg"], "Volume": 0.9, "Pitch": 1.12, "PitchJitter": 0.03, "MaxDistance": 50, "Voices": 4 },
+  "blade-ricochet-3": { "Files": ["blade_ricochet_0.ogg", "blade_ricochet_1.ogg", "blade_ricochet_2.ogg"], "Volume": 1.0, "Pitch": 1.26, "PitchJitter": 0.03, "MaxDistance": 55, "Voices": 4 },
+  "blade-break": { "Files": ["blade_break_0.ogg"], "Volume": 1.0, "PitchJitter": 0.05, "MaxDistance": 60, "Voices": 3 }
+}

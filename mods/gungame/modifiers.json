@@ -1,0 +1,12 @@
+// The Gun Game mod's modifiers (docs/MODS.md). GUN GAME's ladder is the game's own rule (native/src/game/ladder.rs);
+// Its "death": every gun kill in it is a fire death (ArenaDeath; docs/MODS.md, "Death types").
+// BOUNTY is the mod's own rule script (mods/gungame/rules/bounty, cooked by tools/pack-mods.py).
+{
+  "modifiers": [
+    { "id": "gungame", "title": "GUN GAME", "hint": "EVERY FRAG MOVES YOU UP A GUN; A FRAG WITH THE BFG WINS",
+      "rule": "gungame", "modes": ["deathmatch", "tdm"], "excludes": ["rockets", "rail"],
+      "death": "fire" },
+    { "id": "bounty", "title": "BOUNTY", "hint": "WHOEVER LEADS ON FRAGS WEARS A RED SHELL EVERYONE CAN SEE",
+      "rule": "script:bounty", "modes": ["deathmatch", "tdm"], "excludes": ["juggernaut", "hunted"] }
+  ]
+}
