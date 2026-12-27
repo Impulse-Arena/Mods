@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "mods": [
+  {
+   "id": "gungame",
+   "kind": "mod",
+   "title": "Gun Game",
+   "author": "Impulse Arena",
+   "about": "Every frag moves you up a gun; a frag with the last one wins. Brings its own guns, the gun lineup map and the Shooting Range for offline practice.",
+   "repository": null,
+   "mature": false,
+   "approved": "2026-12-28",
+   "versions": []
+  }
+ ]
+}

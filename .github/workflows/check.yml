@@ -1,0 +1,11 @@
+# Every change to the list is checked before it can be merged.
+name: Check the manifest
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/manifest.py check
