@@ -1,0 +1,33 @@
+{
+  "id": "legacy",
+  "title": "LEGACY",
+  "version": "2.0.0",
+  "author": "Impulse Arena",
+  "about": "Where Impulse Arena began: the original male and female soldiers for everyone on your screen, and Midway V1, the first map made for the game.",
+  "api": 1,
+  "category": "skins",
+  "default": false,
+  "settings": [
+    {
+      "id": "soldiers",
+      "title": "Original soldiers",
+      "description": "Everyone on your screen is one of the first two soldiers. Off keeps today's fighters and only adds the map.",
+      "default": "on",
+      "options": [
+        {
+          "value": "on",
+          "label": "On"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    }
+  ],
+  "fighter": {
+    "soldier": "characters/ArenaSoldier",
+    "pieces": "characters/Gore",
+    "setting": "soldiers"
+  }
+}

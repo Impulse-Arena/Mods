@@ -1,7 +1,7 @@
 {
   "id": "gungame",
   "title": "GUN GAME",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Impulse Arena",
   "about": "Every frag moves you up a gun; a frag with the last one wins. Brings its own guns, the gun lineup map and the Shooting Range for offline practice.",
   "api": 1,
@@ -17,5 +17,24 @@
   ],
   "onlyWith": {
     "lineup": "gungame"
-  }
+  },
+  "menu": "menu/customise.rivetui",
+  "settings": [
+    {"id": "kills", "title": "Frags a gun", "description": "How many frags move you up a gun, in matches you start.", "scope": "server", "default": "1", "options": [{"value": "1", "label": "1"}, {"value": "2", "label": "2"}, {"value": "3", "label": "3"}, {"value": "5", "label": "5"}]},
+    {"id": "falls", "title": "Falls cost a gun", "description": "Whether a fall or your own rocket moves you down one.", "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_pistol", "title": "Pistol", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_machinegun", "title": "Machinegun", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_rifle", "title": "Rifle", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_shotgun", "title": "Shotgun", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_nail", "title": "Nail Gun", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_grenade", "title": "Grenade Launcher", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_rocket", "title": "Rocket Launcher", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_lightning", "title": "Lightning Gun", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_plasma", "title": "Plasma Gun", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_rail", "title": "Rail Gun", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_blade", "title": "Blade Launcher", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_sniper", "title": "Sniper Rifle", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_bfg", "title": "BFG", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]},
+    {"id": "gun_gauntlet", "title": "Rocket Gauntlet", "description": "Whether this gun is on the ladder.", "detail": true, "scope": "server", "default": "on", "options": [{"value": "on", "label": "On"}, {"value": "off", "label": "Off"}]}
+  ]
 }

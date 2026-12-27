@@ -1,0 +1,13 @@
+.page { flex-direction: row; flex-grow: 1; gap: 40px; padding: 26px; }
+#left { width: 760px; }
+#right { flex-grow: 1; }
+#ladder { flex-grow: 1; flex-direction: column; gap: 6px; }
+/* A panel is as tall as it is told to be. */
+#how { height: 164px; }
+#sum { height: 136px; }
+.step { width: 54px; padding: 8px 0px 8px 0px; text-align: center; }
+.number { width: 60px; font-family: display; font-size: 32px; text-align: center; }
+.count { font-family: display; font-size: 44px; color: var(--hot); }
+.rung { flex-direction: row; align-items: center; gap: 18px; height: 48px; padding: 4px 18px 4px 18px; background: #0b0c0fb0; border: 1px solid #ffffff1f; border-radius: 4px; }
+.place { width: 44px; font-family: display; font-size: 28px; color: var(--hot); }
+.out { opacity: 0.45; }

@@ -11,6 +11,17 @@
    "mature": false,
    "approved": "2026-12-28",
    "versions": []
+  },
+  {
+   "id": "legacy",
+   "kind": "mod",
+   "title": "Legacy",
+   "author": "Impulse Arena",
+   "about": "Where Impulse Arena began: the original male and female soldiers for everyone on your screen, and Midway V1, the first map made for the game.",
+   "repository": null,
+   "mature": false,
+   "approved": "2026-12-28",
+   "versions": []
   }
  ]
 }

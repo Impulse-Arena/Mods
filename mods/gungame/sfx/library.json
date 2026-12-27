@@ -1,4 +1,13 @@
 {
+  "gun-shotgun": { "Files": ["gun_shotgun_0.ogg", "gun_shotgun_1.ogg"], "Volume": 1.2, "PitchJitter": 0.04, "MaxDistance": 80, "Voices": 3 },
+  "gun-grenade": { "Files": ["gun_grenade_0.ogg", "gun_grenade_1.ogg"], "Volume": 1.0, "PitchJitter": 0.05, "MaxDistance": 60, "Voices": 3 },
+  "gun-lightning": { "Files": ["gun_lightning_0.ogg", "gun_lightning_1.ogg", "gun_lightning_2.ogg", "gun_lightning_3.ogg"], "Volume": 0.6, "PitchJitter": 0.06, "MaxDistance": 50, "Voices": 4 },
+  "gun-plasma": { "Files": ["gun_plasma_0.ogg", "gun_plasma_1.ogg", "gun_plasma_2.ogg"], "Volume": 0.8, "PitchJitter": 0.05, "MaxDistance": 60, "Voices": 6 },
+  "gun-bfg": { "Files": ["gun_bfg_0.ogg"], "Volume": 1.4, "PitchJitter": 0.03, "MaxDistance": 110, "Voices": 2 },
+  "gun-nail": { "Files": ["gun_nail_0.ogg", "gun_nail_1.ogg", "gun_nail_2.ogg", "gun_nail_3.ogg"], "Volume": 0.75, "PitchJitter": 0.06, "MaxDistance": 60, "Voices": 6 },
+  "gun-sniper": { "Files": ["gun_sniper_0.ogg", "gun_sniper_1.ogg"], "Volume": 1.3, "PitchJitter": 0.03, "MaxDistance": 140, "Voices": 2 },
+  "gun-rifle": { "Files": ["gun_rifle_0.ogg", "gun_rifle_1.ogg", "gun_rifle_2.ogg"], "Volume": 0.75, "PitchJitter": 0.05, "MaxDistance": 80, "Voices": 5 },
+  "gun-pistol": { "Files": ["gun_pistol_0.ogg", "gun_pistol_1.ogg", "gun_pistol_2.ogg"], "Volume": 0.85, "PitchJitter": 0.05, "MaxDistance": 70, "Voices": 4 },
   "gun-machinegun": { "Files": ["gun_machinegun_0.ogg", "gun_machinegun_1.ogg", "gun_machinegun_2.ogg"], "Volume": 0.8, "PitchJitter": 0.05, "MaxDistance": 70, "Voices": 6 },
   "gun-blade": { "Files": ["gun_blade_0.ogg", "gun_blade_1.ogg"], "Volume": 1.0, "PitchJitter": 0.04, "MaxDistance": 70, "Voices": 4 },
   "blade-ricochet-1": { "Files": ["blade_ricochet_0.ogg", "blade_ricochet_1.ogg", "blade_ricochet_2.ogg"], "Volume": 0.85, "Pitch": 1.0, "PitchJitter": 0.03, "MaxDistance": 50, "Voices": 4 },

@@ -18,3 +18,83 @@ map_Kd blaster-o_color_lo.png
 newmtl blaster-o_spin
 Kd 1 1 1
 map_Kd blaster-o_spin_color.png
+
+newmtl blaster-c
+Kd 1 1 1
+map_Kd blaster-c_color.png
+
+newmtl blaster-d
+Kd 1 1 1
+map_Kd blaster-d_color.png
+
+newmtl blaster-e
+Kd 1 1 1
+map_Kd blaster-e_color.png
+
+newmtl blaster-g
+Kd 1 1 1
+map_Kd blaster-g_color.png
+
+newmtl blaster-k
+Kd 1 1 1
+map_Kd blaster-k_color.png
+
+newmtl blaster-l
+Kd 1 1 1
+map_Kd blaster-l_color.png
+
+newmtl blaster-n
+Kd 1 1 1
+map_Kd blaster-n_color.png
+
+newmtl blaster-p
+Kd 1 1 1
+map_Kd blaster-p_color.png
+
+newmtl blaster-q
+Kd 1 1 1
+map_Kd blaster-q_color.png
+
+newmtl blaster-c_lo
+Kd 1 1 1
+map_Kd blaster-c_color_lo.png
+
+newmtl blaster-d_lo
+Kd 1 1 1
+map_Kd blaster-d_color_lo.png
+
+newmtl blaster-e_lo
+Kd 1 1 1
+map_Kd blaster-e_color_lo.png
+
+newmtl blaster-g_lo
+Kd 1 1 1
+map_Kd blaster-g_color_lo.png
+
+newmtl blaster-k_lo
+Kd 1 1 1
+map_Kd blaster-k_color_lo.png
+
+newmtl blaster-l_body
+Kd 1 1 1
+map_Kd blaster-l_body_color.png
+
+newmtl blaster-l_lo
+Kd 1 1 1
+map_Kd blaster-l_color_lo.png
+
+newmtl blaster-l_spin
+Kd 1 1 1
+map_Kd blaster-l_spin_color.png
+
+newmtl blaster-n_lo
+Kd 1 1 1
+map_Kd blaster-n_color_lo.png
+
+newmtl blaster-p_lo
+Kd 1 1 1
+map_Kd blaster-p_color_lo.png
+
+newmtl blaster-q_lo
+Kd 1 1 1
+map_Kd blaster-q_color_lo.png

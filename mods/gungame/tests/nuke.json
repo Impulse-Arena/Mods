@@ -1,0 +1,11 @@
+{
+  "about": "No nuke or rail lies on a map that has them",
+  "mutators": ["gungame"],
+  "map": "highgroundv2",
+  "bots": 4,
+  "players": 1,
+  "steps": [
+    {"play": 20},
+    {"expect": {"player": 1, "guns": 1}}
+  ]
+}

@@ -12,17 +12,26 @@ Mods for Impulse Arena, and the list of approved mods the game offers for downlo
 
 ## Status
 
-The game does not read the manifest yet: downloads, updates and warnings are still to be built. Until then, install Gun Game into a checkout of the game with:
+The game does not read the manifest yet: downloads, updates and warnings are still to be built. Until then, install the mods into a checkout of the game with:
 
 ```
-python tools/build.py gungame --install
+python tools/build.py gungame legacy --install
 ```
 
-Add `--into <folder>` to install it in a packaged game as well. The mod starts switched on when the game is next started. If the game was already running, switch it on in MODS.
+Add `--into <folder>` to install it in a packaged game as well. Gun Game starts switched on when the game is next started; if the game was already running, switch it on in MODS. Legacy starts off.
+
+## Our mods
+
+| Mod | What it is |
+|---|---|
+| `gungame` | Gun Game and Bounty, eleven guns, The Lineup and the Shooting Range. The example for everything a mod can do |
+| `legacy` | Where the game began: the first two soldiers and Midway V1 |
+
+`python tools/test.py gungame` builds a mod and plays its `tests/`.
 
 ## A mod's folder
 
-`mods/<id>/` holds `mod.json` and whatever the mod adds: `modifiers.json`, `weapons.json`, `guns/`, `sfx/`, `shaders/`, `rules/<rule>/` (scripts) and `maps/<map>/` (scenes). Rules and maps are cooked by the game's own tools, so building needs a checkout of Impulse Arena beside this one, or `--game <folder>`. A mod's `tools/` folder makes its content and is not released. The game's `docs/MODS.md` and `docs/CREATOR-API-V1.md` describe what a mod can do.
+`mods/<id>/` holds `mod.json` and whatever the mod adds: `modifiers.json`, `weapons.json`, `guns/`, `sfx/`, `shaders/`, `menu/` (its own page in MODS), `rules/<rule>/` (scripts) and `maps/<map>/` (scenes). Rules and maps are cooked by the game's own tools, so building needs a checkout of Impulse Arena beside this one, or `--game <folder>`. A mod's `tools/` folder makes its content and is not released. The game's `docs/MODS.md` and `docs/CREATOR-API-V1.md` describe what a mod can do.
 
 ## Releasing one of ours
 

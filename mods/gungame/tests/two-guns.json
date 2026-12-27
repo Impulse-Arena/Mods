@@ -1,0 +1,12 @@
+{
+  "about": "A ladder of two guns ends on the second",
+  "mutators": ["gungame"],
+  "settings": { "gungame": { "gun_pistol": "off", "gun_machinegun": "off", "gun_rifle": "off", "gun_shotgun": "off", "gun_nail": "off", "gun_grenade": "off", "gun_rocket": "off", "gun_lightning": "off", "gun_plasma": "off", "gun_blade": "off", "gun_sniper": "off", "gun_bfg": "off" } },
+  "steps": [
+    {"expect": {"winner": 0, "player": 1, "score": 1, "gun": "rail"}},
+    {"duel": [1, 2]},
+    {"expect": {"winner": 0, "player": 1, "score": 2, "gun": "gauntlet", "readout": "GUN 2 OF 2\nONE MORE FRAG WINS"}},
+    {"duel": [1, 2], "distance": 1.5},
+    {"expect": {"winner": 1}}
+  ]
+}

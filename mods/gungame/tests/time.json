@@ -1,0 +1,19 @@
+{
+  "about": "No frag limit; at time up whoever is furthest wins, then most frags",
+  "mutators": ["gungame"],
+  "frags": 2,
+  "players": 3,
+  "steps": [
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"expect": {"winner": 0, "player": 1, "score": 4}},
+    {"kill": 1, "how": "fell"},
+    {"kill": 1, "by": 3, "how": "railed"},
+    {"kill": 1, "by": 3, "how": "railed"},
+    {"kill": 1, "by": 3, "how": "railed"},
+    {"expect": {"player": 3, "score": 4}},
+    {"timeUp": true},
+    {"expect": {"winner": 3}}
+  ]
+}

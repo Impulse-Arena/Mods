@@ -1,0 +1,21 @@
+<!-- Gun Game's own page in MODS. customise.js fills the ladder in from the settings in mod.json. -->
+<panel class="page">
+    <panel id="left" class="column">
+        <label class="heading">HOW IT IS PLAYED</label>
+        <panel id="how" class="box">
+            <panel class="row"><label class="grow">FRAGS TO MOVE UP A GUN</label><button id="less" class="step">-</button><label id="kills" class="number"/><button id="more" class="step">+</button></panel>
+            <panel class="row"><label class="grow">A FALL OR YOUR OWN ROCKET COSTS A GUN</label><toggle id="falls"/></panel>
+        </panel>
+        <panel id="sum" class="box">
+            <label id="count" class="count"/>
+            <label id="path" class="dim"/>
+        </panel>
+        <panel class="grow"/>
+        <button id="reset">BACK TO HOW IT CAME</button>
+        <button id="done" class="main">DONE</button>
+    </panel>
+    <panel id="right" class="column">
+        <label class="heading">THE LADDER, FIRST GUN TO LAST</label>
+        <scrollview id="ladder"/>
+    </panel>
+</panel>

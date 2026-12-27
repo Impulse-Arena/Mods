@@ -1,0 +1,26 @@
+{
+  "about": "In team deathmatch the winner's side wins, and a frag on your own side earns nothing",
+  "mode": "tdm",
+  "mutators": ["gungame"],
+  "players": 4,
+  "steps": [
+    {"kill": 3, "by": 1, "how": "railed"},
+    {"expect": {"player": 1, "score": 1}},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"expect": {"winner": 0, "player": 3, "score": 14, "message": "LAST GUN"}},
+    {"kill": 2, "by": 3, "how": "railed"},
+    {"expect": {"winner": 1}}
+  ]
+}

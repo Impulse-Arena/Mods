@@ -1,0 +1,10 @@
+{
+  "about": "Bots climb",
+  "mutators": ["gungame"],
+  "bots": 6,
+  "players": 0,
+  "steps": [
+    {"play": 70},
+    {"expect": {"topScore": {"min": 4}, "frags": {"min": 10}}}
+  ]
+}

@@ -12,10 +12,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build'
-SOURCE_ONLY = {'rules', 'maps', 'tools', '__pycache__'}
+SOURCE_ONLY = {'rules', 'maps', 'tools', 'tests', '__pycache__'}
 # What the game accepts in a downloaded mod is checked again by the game. This stops a mistake before it is released.
 FORBIDDEN = {'.exe', '.dll', '.bat', '.cmd', '.ps1', '.py', '.js', '.vbs', '.msi', '.com', '.scr', '.so', '.dylib', '.lnk'}
-TEXT = {'.json', '.luau', '.wgsl', '.obj', '.mtl', '.md', '.txt'}
+TEXT = {'.json', '.luau', '.js', '.rivetui', '.rivetstyle', '.wgsl', '.obj', '.mtl', '.md', '.txt'}
 MAX_BYTES = 256 << 20
 ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,31}')
 VERSION = re.compile(r'\d+\.\d+\.\d+')
@@ -29,6 +29,18 @@ def info(mod):
     if data.get('id') != mod: raise SystemExit(f'{path}: id must be {mod}')
     if not VERSION.fullmatch(data.get('version', '')): raise SystemExit(f'{path}: version must be like 1.2.3')
     return data
+
+
+def unmade_materials(folder):
+    """Models that ask for a material their .mtl does not have: they would be drawn grey."""
+    for model in sorted(folder.rglob('*.obj')):
+        text = model.read_text(encoding='utf8')
+        made = set()
+        for name in re.findall(r'(?m)^mtllib (\S+)', text):
+            if (model.parent / name).is_file():
+                made |= set(re.findall(r'(?m)^newmtl (\S+)', (model.parent / name).read_text(encoding='utf8')))
+        for material in sorted(set(re.findall(r'(?m)^usemtl (\S+)', text)) - made):
+            yield f'{model.relative_to(folder).as_posix()}: {material}'
 
 
 def build(mod, game):
@@ -47,8 +59,12 @@ def build(mod, game):
         if path.suffix.lower() in TEXT: path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
     subprocess.run([sys.executable, str(packer), '--source', str(ROOT / 'mods'), '--out', str(BUILD), mod], check=True)
     files = sorted(p for p in out.rglob('*') if p.is_file())
-    bad = [p for p in files if p.suffix.lower() in FORBIDDEN]
+    # A mod's own page in the menu has a script. The game runs it shut in, and nothing else ever runs one.
+    page = lambda p: p.suffix == '.js' and p.relative_to(out).parts[0] == 'menu'
+    bad = [p for p in files if p.suffix.lower() in FORBIDDEN and not page(p)]
     if bad: raise SystemExit(f'Not allowed in a mod: {", ".join(str(p.relative_to(out)) for p in bad)}')
+    grey = list(unmade_materials(out))
+    if grey: raise SystemExit('Models without their material:\n  ' + '\n  '.join(grey))
     if sum(p.stat().st_size for p in files) > MAX_BYTES: raise SystemExit('The game takes at most 256 MiB a mod')
     target = BUILD / f'{mod}-{data["version"]}.zip'
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:

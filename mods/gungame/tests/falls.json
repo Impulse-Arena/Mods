@@ -1,0 +1,16 @@
+{
+  "about": "Down one for a fall or your own rocket, never below the first; gun kills burn",
+  "mutators": ["gungame"],
+  "steps": [
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"expect": {"player": 1, "score": 3, "gun": "rifle"}},
+    {"kill": 1, "how": "fell"},
+    {"expect": {"player": 1, "score": 2, "gun": "machinegun", "death": "void"}},
+    {"kill": 1, "by": 1, "how": "rocketed"},
+    {"kill": 1, "by": 1, "how": "rocketed"},
+    {"expect": {"player": 1, "score": 1, "gun": "pistol", "death": "fire"}},
+    {"kill": 2, "by": 1, "how": "beheaded"},
+    {"expect": {"player": 2, "death": "fire", "score": 1}}
+  ]
+}

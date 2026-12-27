@@ -1,0 +1,14 @@
+{
+  "about": "The host's choices: a shorter ladder, two frags a gun, and falls that cost nothing",
+  "mutators": ["gungame"],
+  "settings": { "gungame": { "kills": "2", "falls": "off", "gun_pistol": "off", "gun_nail": "off" } },
+  "steps": [
+    {"expect": {"player": 1, "score": 1, "gun": "machinegun", "readout": "GUN 1 OF 12\n2 MORE FRAGS: RIFLE"}},
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"expect": {"player": 1, "score": 1, "gun": "machinegun", "readout": "GUN 1 OF 12\nONE MORE FRAG: RIFLE"}},
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"expect": {"player": 1, "score": 2, "gun": "rifle"}},
+    {"kill": 1, "how": "fell"},
+    {"expect": {"player": 1, "score": 2, "gun": "rifle"}}
+  ]
+}

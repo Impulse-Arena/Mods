@@ -1,0 +1,1 @@
+{ "title": "GUN GAME", "uses": ["arena.scoring", "arena.score", "arena.loadout", "arena.death", "arena.winner", "arena.readout", "arena.message"] }

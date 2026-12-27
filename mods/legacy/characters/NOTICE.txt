@@ -1,0 +1,15 @@
+Low Poly Soldier with weapons
+Creator: Casti_131
+Source: https://opengameart.org/content/low-poly-soldier-with-weapons
+Download: https://opengameart.org/sites/default/files/low_poly_soldier.zip
+Licence: CC0 1.0 Universal / Public Domain Dedication, as listed by the author.
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/
+Retrieved: 7 October 2026.
+
+ArenaSoldier_Male and ArenaSoldier_Female are derived from the author's male/female meshes in soldier.blend, with the pack's grenade launcher attached for the combat pose. The source rig pose is baked into static meshes, triangulated, centered, uniformly scaled to 1.8 m body height, converted from Z-up to Y-up, and given portable relative OBJ/MTL texture references. Original textures soldier.png and gear.png are included. Player colours are applied at runtime.
+
+This is a game-maintained attribution/provenance notice, not a licence file supplied inside the archive. Original downloaded archive remains under artifacts/asset-import. Re-export script: tools/import-arena-players.py, run with Blender in background mode.
+
+The fighters' stances are posed on the author's rig by tools/import-arena-stances.py (the Run stance samples the author's walk cycle). No Quake/id Software assets are included.
+
+The .glb files are the same pack exported skinned, for the fighters in a match, by tools/import-arena-rig.py. It samples the author's rig onto a constraint-free copy of its skeleton with an added WEAPON bone. ArenaSoldier_<Male|Female>.glb is the body with the clips: the author's walk cycle (Walk), two cycles built on it (Run, with a longer stride and a forward lean, and CrouchWalk) and the stances above. ArenaSoldier_<Male|Female>_Pack.glb is the backpack, split from the author's body mesh and left untextured so it can wear a colour of its own. ArenaSoldier_<Male|Female>_Gun_<Name>.glb are the pack's eight guns, each placed where the rig holds its rifle. Centre, scale and axes match the static models. ArenaSoldier.rig.json lists the clips and guns. ArenaSoldier_<Male|Female>_Headless.glb and _Head.glb are the body with its head cut off and the head alone (unskinned, centred on itself), cut from the exported body by tools/split-soldier-head.py for rail headshots.

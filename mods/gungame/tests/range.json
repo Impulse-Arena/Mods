@@ -1,0 +1,12 @@
+{
+  "about": "The Shooting Range sets up its targets and counts hits",
+  "map": "range",
+  "practice": true,
+  "players": 1,
+  "steps": [
+    {"play": 0.2},
+    {"expect": {"targets": 15, "player": 1, "readout": "HITS", "gun": "rocket"}},
+    {"shootTarget": 1},
+    {"expect": {"player": 1, "readout": "HITS 1"}}
+  ]
+}

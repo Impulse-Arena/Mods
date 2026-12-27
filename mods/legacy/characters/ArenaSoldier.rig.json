@@ -1,0 +1,47 @@
+{
+  "source": "soldier.blend",
+  "framesPerSecond": 60,
+  "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "CrouchWalk",
+    "Fire",
+    "Crouch",
+    "Air",
+    "Blast",
+    "Victory",
+    "Skyward",
+    "RunBack",
+    "RunLeft",
+    "RunRight",
+    "CrouchBack",
+    "CrouchLeft",
+    "CrouchRight"
+  ],
+  "loops": [
+    "Walk",
+    "Run",
+    "CrouchWalk",
+    "RunBack",
+    "RunLeft",
+    "RunRight",
+    "CrouchBack",
+    "CrouchLeft",
+    "CrouchRight"
+  ],
+  "guns": [
+    "Grenade_Launcher",
+    "Assault_Rifle",
+    "Sniper_Rifle",
+    "Shotgun",
+    "Machinegun",
+    "Submachinegun",
+    "Machine_Pistol",
+    "Pistol"
+  ],
+  "walkSeconds": 0.6666666666666666,
+  "walkMetres": 0.984,
+  "runMetres": 1.427,
+  "modifications": "Skinned export by tools/import-arena-rig.py; rig sampled onto a constraint-free skeleton; backpack split from the body; guns on a WEAPON bone; game-made flag; standing model centre and 1.8m scale; Z-up to Y-up; direction clips (backpedal, strafe) made from Run and CrouchWalk by tools/build-move-clips.py"
+}

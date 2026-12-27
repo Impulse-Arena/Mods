@@ -1,0 +1,14 @@
+{
+  "about": "Joining late starts at the first gun; whoever leaves takes nothing down with them",
+  "mutators": ["gungame"],
+  "steps": [
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"players": 4},
+    {"expect": {"player": 4, "score": 1, "gun": "pistol", "guns": 1}},
+    {"kill": 1, "by": 4, "how": "railed"},
+    {"players": 1},
+    {"expect": {"player": 1, "score": 2}},
+    {"players": 2},
+    {"expect": {"player": 2, "score": 1, "gun": "pistol"}}
+  ]
+}

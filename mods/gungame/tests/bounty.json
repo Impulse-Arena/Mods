@@ -1,0 +1,12 @@
+{
+  "about": "The leader on frags is marked",
+  "mutators": ["bounty"],
+  "steps": [
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"expect": {"player": 1, "marked": true}},
+    {"kill": 1, "by": 2, "how": "railed"},
+    {"kill": 1, "by": 2, "how": "railed"},
+    {"expect": {"player": 2, "marked": true}},
+    {"expect": {"player": 1, "marked": false}}
+  ]
+}

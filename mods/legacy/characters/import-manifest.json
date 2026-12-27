@@ -1,0 +1,20 @@
+[
+  {
+    "model": "ArenaSoldier_Male",
+    "source": "soldier.blend",
+    "mesh": "Soldier_Male_Mesh",
+    "height": 1.8,
+    "width": 0.5881613340103397,
+    "depth": 0.8605269046195144,
+    "modifications": "Evaluated existing rig pose; triangulated; centered; uniformly scaled to 1.8m; Z-up to Y-up; relative material paths"
+  },
+  {
+    "model": "ArenaSoldier_Female",
+    "source": "soldier.blend",
+    "mesh": "Soldier_Female_Mesh",
+    "height": 1.8,
+    "width": 0.573680854809788,
+    "depth": 0.8662081735859638,
+    "modifications": "Evaluated existing rig pose; triangulated; centered; uniformly scaled to 1.8m; Z-up to Y-up; relative material paths"
+  }
+]
