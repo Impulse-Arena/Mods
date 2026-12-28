@@ -6,6 +6,7 @@
   "about": "Where Impulse Arena began: the original male and female soldiers for everyone on your screen, and Midway V1, the first map made for the game.",
   "api": 1,
   "category": "skins",
+  "local": true,
   "default": false,
   "settings": [
     {
