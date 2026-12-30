@@ -1,0 +1,10 @@
+{
+  "id": "packs",
+  "title": "HUNTING PACKS",
+  "version": "1.0.0",
+  "author": "Impulse Arena",
+  "about": "Bots on a side share what they have seen and close on it together. A worked example of a rule script rewriting bot behaviour (docs/MODS.md, Bots).",
+  "api": 1,
+  "category": "arenas",
+  "default": false
+}
