@@ -1,83 +1,85 @@
 newmtl curve0
-Kd 1 1 1
-map_Kd textures/exx_wall-metalrib01.png
+Kd 1.0 0.3 0.05
 newmtl curve1
 Kd 1 1 1
-map_Kd textures/exx_wall-bigrib02.png
+map_Kd textures/exx_wall-metalrib01.png
 newmtl curve2
 Kd 1 1 1
-map_Kd textures/exx_panel-metal01c.png
+map_Kd textures/exx_wall-bigrib02.png
 newmtl curve3
 Kd 1 1 1
-map_Kd textures/exx_trim-vert01.png
+map_Kd textures/exx_panel-metal01c.png
 newmtl curve4
 Kd 1 1 1
-map_Kd textures/exx_wall-metal01.png
+map_Kd textures/exx_trim-vert01.png
 newmtl curve5
 Kd 1 1 1
-map_Kd textures/exx_wall-metal01c.png
+map_Kd textures/exx_wall-metal01.png
 newmtl curve6
 Kd 1 1 1
-map_Kd textures/phillipk2x_natural-pk02_rock01.png
+map_Kd textures/exx_wall-metal01c.png
 newmtl curve7
 Kd 1 1 1
-map_Kd textures/exx_panel-rs01.png
+map_Kd textures/phillipk2x_natural-pk02_rock01.png
 newmtl curve8
 Kd 1 1 1
-map_Kd textures/exx_floor-metal02.png
+map_Kd textures/exx_panel-rs01.png
 newmtl curve9
 Kd 1 1 1
-map_Kd textures/exx_trim-psimple05.png
+map_Kd textures/exx_floor-metal02.png
 newmtl curve10
 Kd 1 1 1
-map_Kd textures/exx_floor-clang01.png
+map_Kd textures/exx_trim-psimple05.png
 newmtl curve11
 Kd 1 1 1
-map_Kd textures/exx_trim-metalsupp01.png
+map_Kd textures/exx_floor-clang01.png
 newmtl curve12
 Kd 1 1 1
-map_Kd textures/phillipk2x_natural-pk02_sand01.png
+map_Kd textures/exx_trim-metalsupp01.png
 newmtl curve13
 Kd 1 1 1
-map_Kd textures/exx_trim-baseboard02.png
+map_Kd textures/phillipk2x_natural-pk02_sand01.png
 newmtl curve14
 Kd 1 1 1
-map_Kd textures/exx_floor-tile03.png
+map_Kd textures/exx_trim-baseboard02.png
 newmtl curve15
 Kd 1 1 1
-map_Kd textures/exx_wall-metalb01.png
+map_Kd textures/exx_floor-tile03.png
 newmtl curve16
 Kd 1 1 1
-map_Kd textures/exx_floor-simplines.png
+map_Kd textures/exx_wall-metalb01.png
 newmtl curve17
 Kd 1 1 1
-map_Kd textures/exx_panel-q201.png
+map_Kd textures/exx_floor-simplines.png
 newmtl curve18
 Kd 1 1 1
-map_Kd textures/exx_wall-metal01b.png
+map_Kd textures/exx_panel-q201.png
 newmtl curve19
 Kd 1 1 1
-map_Kd textures/exx_panel-metal03.png
+map_Kd textures/exx_wall-metal01b.png
 newmtl curve20
 Kd 1 1 1
-map_Kd textures/exx_trim-baseboard.png
+map_Kd textures/exx_panel-metal03.png
 newmtl curve21
-Kd 0.68 0.64 0.57
-newmtl curve22
 Kd 1 1 1
-map_Kd textures/exx_floor-panel01.png
+map_Kd textures/exx_trim-baseboard.png
+newmtl curve22
+Kd 0.68 0.64 0.57
 newmtl curve23
 Kd 1 1 1
-map_Kd textures/exx_base-metal01.png
+map_Kd textures/exx_floor-panel01.png
 newmtl curve24
 Kd 1 1 1
-map_Kd textures/exx_panel-metal04.png
+map_Kd textures/exx_base-metal01.png
 newmtl curve25
 Kd 1 1 1
-map_Kd textures/exx_panel-metal02.png
+map_Kd textures/exx_panel-metal04.png
 newmtl curve26
 Kd 1 1 1
-map_Kd textures/exx_trim-horz01.png
+map_Kd textures/exx_panel-metal02.png
 newmtl curve27
+Kd 1 1 1
+map_Kd textures/exx_trim-horz01.png
+newmtl curve28
 Kd 1 1 1
 map_Kd textures/exx_floor-wrn01.png

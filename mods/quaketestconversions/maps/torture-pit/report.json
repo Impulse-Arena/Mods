@@ -11,9 +11,11 @@
     "z": -32.5
   },
   "did": {
+    "bump and shine maps": 1,
     "the author's textures": 15,
     "of them enlarged": 15,
-    "brushes": 605,
+    "brushes": 551,
+    "player clip brushes": 54,
     "teleporter surfaces replaced by portals": 2,
     "ramps laid over tall steps": 113,
     "teleporters": 2,
@@ -28,9 +30,6 @@
   },
   "degenerateBrushes": 0,
   "gaps": {
-    "player clip that also stops shots": {
-      "clip brush": 54
-    },
     "gun the game does not have": {
       "weapon_nailgun": 2,
       "weapon_supershotgun": 2,

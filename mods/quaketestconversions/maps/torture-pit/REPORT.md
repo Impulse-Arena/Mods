@@ -4,9 +4,11 @@ Size: 62 x 37 x 66.5 m.
 
 ## Carried over
 
+- bump and shine maps: 1
 - the author's textures: 15
 - of them enlarged: 15
-- brushes: 605
+- brushes: 551
+- player clip brushes: 54
 - teleporter surfaces replaced by portals: 2
 - ramps laid over tall steps: 113
 - teleporters: 2
@@ -21,5 +23,4 @@ Size: 62 x 37 x 66.5 m.
 
 ## Changed or missing
 
-- player clip that also stops shots: clip brush x54
 - gun the game does not have: weapon_nailgun x2, weapon_supershotgun x2, weapon_grenadelauncher x1

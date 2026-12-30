@@ -11,13 +11,18 @@
     "z": -28
   },
   "did": {
+    "bump and shine maps": 125,
     "the author's textures": 82,
     "of them enlarged": 36,
-    "brushes": 2635,
+    "brushes": 2322,
     "compiler hint brushes dropped": 23,
-    "curves": 485,
-    "ramps laid over tall steps": 223,
-    "curve triangles": 14904,
+    "player clip brushes": 320,
+    "textures with holes": 4,
+    "lava that burns": 7,
+    "curves": 494,
+    "doors, lifts and moving platforms": 2,
+    "ramps laid over tall steps": 221,
+    "curve triangles": 15136,
     "teleporters": 2,
     "pickups": 25,
     "jump pads": 1,
@@ -27,37 +32,23 @@
     "rocket launchers left out, everyone starts with one": 1,
     "spawns": 12,
     "cameras": 3,
-    "lamps": 13,
-    "lights in the original": 15
+    "lamps": 48,
+    "lights in the original": 115
   },
   "degenerateBrushes": 0,
   "gaps": {
     "texture not found, one of ours used": {
       "ex2x/base-chainlink": 1,
       "trak7x/wall-wallplain1": 1,
+      "liquids_lava/lava0": 1,
       "map_space-elevator/hangwires": 1,
       "trak5x/light-light2a": 1,
+      "liquids_lava/lava0_blue_flow_pipe": 1,
+      "liquids_lava/lava0_flow_pipe": 1,
       "logos/logo02_yellow_glowy": 1,
       "logos/logo02_blue_glowy": 1,
       "logos/logo02_red_glowy": 1,
       "effects_warpzone/blueedge": 1
-    },
-    "player clip that also stops shots": {
-      "clip brush": 324
-    },
-    "see-through texture drawn solid": {
-      "exx/floor-grate01-cull": 1,
-      "exx/floor-grate04-cull": 1,
-      "exx/floor-grate02": 1,
-      "exx/panel-grate01": 1
-    },
-    "liquid left out": {
-      "liquids_lava/lava0": 7,
-      "liquids_lava/lava0_blue_flow_pipe": 8,
-      "liquids_lava/lava0_flow_pipe": 1
-    },
-    "moves in the original, stands still here": {
-      "func_bobbing": 2
     },
     "jump pad arc worked out again for our gravity, needs a play": {
       "trigger_push": 1

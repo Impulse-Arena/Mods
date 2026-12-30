@@ -1,7 +1,7 @@
 {
   "id": "quaketestconversions",
   "title": "QUAKE TEST CONVERSIONS",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Impulse Arena",
   "about": "Two openly licensed Quake-family maps brought over with the Arena Editor's importer: Torture Pit from LibreQuake and Fuse from Xonotic. Each map keeps its author's name and its own licence: see LICENCES.",
   "api": 1,
