@@ -78,23 +78,21 @@ def problems(name, e):
     return out
 
 
-def combined():
+def combined(overrides=None):
     mods, bad = [], []
     for path in sorted(ENTRIES.glob('*.json')):
         try: entry = json.loads(path.read_text(encoding='utf-8'))
         except ValueError as exc: bad.append(f'{path.name}: {exc}'); continue
+        entry = (overrides or {}).get(path.stem, entry)
         bad += [f'{path.name}: {p}' for p in problems(path.stem, entry)]
         mods.append(entry)
     if bad: raise SystemExit('\n'.join(bad))
     return json.dumps({'format': FORMAT, 'mods': mods}, indent=1, ensure_ascii=False) + '\n'
 
 
-def add(mod, note):
-    path = ENTRIES / f'{mod}.json'
-    entry = json.loads(path.read_text(encoding='utf-8'))
-    if not entry.get('repository'): raise SystemExit(f'{path.name}: set "repository" (owner/name) first')
-    info = json.loads((ROOT / 'mods' / mod / 'mod.json').read_text(encoding='utf-8-sig'))
-    version, file = info['version'], ROOT / 'build' / f'{mod}-{info["version"]}.zip'
+def release(mod, entry, info, file, note):
+    version = info['version']
+    entry = dict(entry, versions=list(entry['versions']))
     if not file.is_file(): raise SystemExit(f'No {file}: run tools/build.py {mod}')
     if any(v['version'] == version for v in entry['versions']): raise SystemExit(f'{mod} {version} is already listed: raise the version in mod.json')
     data = file.read_bytes()
@@ -103,6 +101,16 @@ def add(mod, note):
         'url': f'https://github.com/{entry["repository"]}/releases/download/{mod}-v{version}/{file.name}',
         'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(), 'note': note})
     if bad := problems(mod, entry): raise SystemExit('\n'.join(bad))
+    return entry
+
+
+def add(mod, note):
+    path = ENTRIES / f'{mod}.json'
+    entry = json.loads(path.read_text(encoding='utf-8'))
+    if not entry.get('repository'): raise SystemExit(f'{path.name}: set "repository" (owner/name) first')
+    info = json.loads((ROOT / 'mods' / mod / 'mod.json').read_text(encoding='utf-8-sig'))
+    version, file = info['version'], ROOT / 'build' / f'{mod}-{info["version"]}.zip'
+    entry = release(mod, entry, info, file, note)
     path.write_text(json.dumps(entry, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     print(f'LISTED {mod} {version}')
 

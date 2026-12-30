@@ -7,6 +7,8 @@ Maps and mods for Impulse Arena, including the curated catalogue for creators wh
 | `manifest.json` | The list the game reads. Written by `tools/manifest.py`, never by hand |
 | `manifest/<id>.json` | One file for each approved mod, ours or someone else's |
 | `mods/<id>/` | Our own mods' source |
+| `maps/<id>/` | Standalone map source and release metadata |
+| `tools/release.py` | Watches files, previews new versions and publishes a named release |
 | `tools/build.py` | Builds a mod into a folder the game loads and a zip to release |
 | `TODO.md` | What is still to do |
 
@@ -44,12 +46,33 @@ Add `--into <folder>` to install it in a packaged game as well. Gun Game starts 
 
 `mods/<id>/` holds `mod.json` and whatever the mod adds: `modifiers.json`, `weapons.json`, `guns/`, `sfx/`, `shaders/`, `menu/` (its own page in MODS), `rules/<rule>/` (scripts) and `maps/<map>/` (scenes). Rules and maps are cooked by the game's own tools, so building needs a checkout of Impulse Arena beside this one, or `--game <folder>`. `mod.json` can list `licences` (`title`, `author`, `licence`, `source` and `file`, a text file of the mod's own), and a map can hold `CREDITS.txt`, `LICENCE.txt` and `rights.json`: the game shows them all under LICENCES in MODS and beside the map. A mod's `tools/` folder makes its content and is not released. The game's `docs/MODS.md` and `docs/CREATOR-API-V1.md` describe what a mod can do.
 
-## Releasing one of ours
+## Rebuilding and releasing our content
 
-1. Raise `version` in the mod's `mod.json`.
-2. `python tools/build.py <id>`. The same source always gives the same zip.
-3. `python tools/manifest.py add <id> --note "What changed"`.
-4. Create the GitHub release `<id>-v<version>` with the zip, and only then push the manifest, so the list never names a file that is not there.
+Run these commands from the Mods checkout with Python 3.10 or later. The local game checkout provides the cookers. Pass `--game <folder>` if it is elsewhere.
+
+```powershell
+python tools/release.py watch gungame
+```
+
+This builds once and rebuilds after edits settle, including changes to maps bundled in the mod. It stages the build before replacing the folder and ZIP under `build/`. Stop with Ctrl+C. Omit the ID to watch every local item present at startup. Restart the watcher after adding an item. Watching never installs, increments a version, publishes, or edits the live catalogue.
+
+### Prepare a release
+
+1. For a mod, raise `version` in `mods/<id>/mod.json`. Bundled maps follow the mod version. For a standalone map, put the scene and its inputs under `maps/<id>/` with `map.rivetscene` and a `release.json` like `{"id":"courtyard","version":"1.0.0","api":1}`. Only the cooked `courtyard.rivetpak` goes in its ZIP.
+2. For a new item, first add an approved `manifest/<id>.json` with `repository` set to `Impulse-Arena/Mods`, matching `kind` (`mod` or `map`) and an empty `versions` array. Run `python tools/manifest.py build`. The ID must be unique across both kinds.
+3. Stop the watcher before publishing. Run `python tools/release.py preview gungame --note "Updated weapon balance"` with your own ID and note. Omit the ID to find newer versions across all local items. Inspect the ZIP in `build/` and the proposed catalogue in `build/.preview/<id>-v<version>/`. Check the item in the game before publishing.
+
+### Publish one version
+
+Commit and push the source and version change to `main`. Use a clean checkout synced with GitHub and authenticate GitHub CLI with `gh auth login` using an account that can publish releases and push to this repository.
+
+```powershell
+python tools/release.py publish gungame --note "Updated weapon balance"
+```
+
+The command cooks the item, validates the proposed catalogue, creates the GitHub release tagged at the source commit, and downloads the asset to verify its SHA-256. Only then does it commit and push the item listing and combined manifest. Older entries stay available for rollback. A rerun can reuse a matching published ZIP. It never overwrites a different asset for an existing tag. If the final push fails, inspect the local manifest commit and retry the push after resolving the Git error.
+
+Run `python tools/test_release.py` for offline tests. GitHub Actions checks the combined manifest and runs those tests on pushes and pull requests.
 
 ## Adding someone else's mod
 

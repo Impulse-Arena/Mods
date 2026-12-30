@@ -7,7 +7,7 @@ Loose files (mod.json, guns, sounds, shaders...) are copied as they are. rules/ 
 tools/pack-mods.py. A mod's tools/ folder makes its content and is left out. The game's folder is ../ImpluseArena, or
 --game, or IMPULSE_ARENA.
 """
-import argparse, json, os, re, shutil, subprocess, sys, zipfile
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,12 +43,37 @@ def unmade_materials(folder):
             yield f'{model.relative_to(folder).as_posix()}: {material}'
 
 
+def staged(name, cook):
+    BUILD.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
+        stage = Path(tmp)
+        archive_path = cook(stage)
+        target = BUILD / archive_path.name
+        previous, current = stage / '.previous', BUILD / name
+        if current.exists():
+            current.rename(previous)
+        try:
+            (stage / name).rename(current)
+            archive_path.replace(target)
+        except OSError:
+            if current.exists():
+                current.rename(stage / name)
+            if previous.exists():
+                previous.rename(current)
+            raise
+        print(f'BUILT {target} ({target.stat().st_size / 1e6:.1f} MB)')
+        return target
+
+
 def build(mod, game):
+    return staged(mod, lambda stage: cook_mod(mod, game, stage))
+
+
+def cook_mod(mod, game, stage):
     data = info(mod)
-    source, out = ROOT / 'mods' / mod, BUILD / mod
+    source, out = ROOT / 'mods' / mod, stage / mod
     packer = game / 'tools' / 'pack-mods.py'
     if not packer.is_file(): raise SystemExit(f'No Impulse Arena checkout at {game}: give --game')
-    if out.exists(): shutil.rmtree(out)
     out.mkdir(parents=True)
     for item in sorted(source.iterdir()):
         if item.name in SOURCE_ONLY: continue
@@ -57,7 +82,7 @@ def build(mod, game):
     # The same bytes whatever line endings this checkout has.
     for path in out.rglob('*'):
         if path.suffix.lower() in TEXT: path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
-    subprocess.run([sys.executable, str(packer), '--source', str(ROOT / 'mods'), '--out', str(BUILD), mod], check=True)
+    subprocess.run([sys.executable, str(packer), '--source', str(ROOT / 'mods'), '--out', str(stage), mod], check=True)
     files = sorted(p for p in out.rglob('*') if p.is_file())
     # A mod's own page in the menu has a script. The game runs it shut in, and nothing else ever runs one.
     page = lambda p: p.suffix == '.js' and p.relative_to(out).parts[0] == 'menu'
@@ -66,15 +91,38 @@ def build(mod, game):
     grey = list(unmade_materials(out))
     if grey: raise SystemExit('Models without their material:\n  ' + '\n  '.join(grey))
     if sum(p.stat().st_size for p in files) > MAX_BYTES: raise SystemExit('The game takes at most 256 MiB a mod')
-    target = BUILD / f'{mod}-{data["version"]}.zip'
+    target = stage / f'{mod}-{data["version"]}.zip'
+    return archive(out, files, target)
+
+
+def archive(out, files, target):
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path in files:
             # Fixed date and mode: the same content is the same file, and so the same hash.
             entry = zipfile.ZipInfo(path.relative_to(out).as_posix(), (1980, 1, 1, 0, 0, 0))
             entry.compress_type, entry.external_attr, entry.create_system = zipfile.ZIP_DEFLATED, 0o644 << 16, 3
             z.writestr(entry, path.read_bytes())
-    print(f'BUILT {target} ({target.stat().st_size / 1e6:.1f} MB, {len(files)} files)')
     return target
+
+
+def build_map(name, game, version):
+    if not ID.fullmatch(name) or not VERSION.fullmatch(version):
+        raise SystemExit('Invalid map name or version')
+    return staged(name, lambda stage: cook_map(name, game, version, stage))
+
+
+def cook_map(name, game, version, stage):
+    source = ROOT / 'maps'
+    if not (source / name / 'map.rivetscene').is_file():
+        raise SystemExit(f'Missing maps/{name}/map.rivetscene')
+    out = stage / name
+    out.mkdir(parents=True, exist_ok=True)
+    package = out / f'{name}.rivetpak'
+    subprocess.run([sys.executable, str(game / 'tools/pack-maps.py'), '--force', '--work', str(stage / '.work'),
+                    '--source', str(source), '--out', str(out), name], check=True)
+    if not 0 < package.stat().st_size <= MAX_BYTES:
+        raise SystemExit('Invalid map package size')
+    return archive(out, [package], stage / f'{name}-{version}.zip')
 
 
 def install(mod, game):
