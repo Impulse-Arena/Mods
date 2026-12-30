@@ -5,8 +5,18 @@
   "author": "Impulse Arena",
   "about": "Two openly licensed Quake-family maps, converted: Torture Pit from LibreQuake and Fuse from Xonotic. Each keeps its author's name and its own licence.",
   "licence": "Torture Pit: BSD-3-Clause. Fuse: GPL-3.0-or-later",
-  "repository": null,
+  "repository": "Impulse-Arena/Mods",
   "mature": false,
   "approved": "2026-12-30",
-  "versions": []
+  "versions": [
+    {
+      "version": "0.1.0",
+      "released": "2026-12-30",
+      "api": 1,
+      "url": "https://github.com/Impulse-Arena/Mods/releases/download/quaketestconversions-v0.1.0/quaketestconversions-0.1.0.zip",
+      "bytes": 52947022,
+      "sha256": "630dc62a34c8dfb02906e3363d4932e50990f3cf7ee7bd92768eeef7b5f643c5",
+      "note": "Torture Pit and Fuse for the current game."
+    }
+  ]
 }

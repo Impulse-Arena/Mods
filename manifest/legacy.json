@@ -4,8 +4,18 @@
   "title": "Legacy",
   "author": "Impulse Arena",
   "about": "Where Impulse Arena began: the original male and female soldiers for everyone on your screen, and Midway V1, the first map made for the game.",
-  "repository": null,
+  "repository": "Impulse-Arena/Mods",
   "mature": false,
   "approved": "2026-12-28",
-  "versions": []
+  "versions": [
+    {
+      "version": "2.0.0",
+      "released": "2026-12-30",
+      "api": 1,
+      "url": "https://github.com/Impulse-Arena/Mods/releases/download/legacy-v2.0.0/legacy-2.0.0.zip",
+      "bytes": 7356600,
+      "sha256": "8af64073f52f20e5a878e2a2a24143687df309a0d971d45f2690900bd71ea094",
+      "note": "First GitHub release."
+    }
+  ]
 }

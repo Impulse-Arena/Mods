@@ -12,7 +12,9 @@ Mods for Impulse Arena, and the list of approved mods the game offers for downlo
 
 ## Status
 
-The game does not read the manifest yet: downloads, updates and warnings are still to be built. Until then, install the mods into a checkout of the game with:
+In clients with GitHub downloads, open MODS and select INSTALL on a missing official mod. The client reads the [raw manifest](https://raw.githubusercontent.com/Impulse-Arena/Mods/main/manifest.json), checks the release ZIP against its size and SHA-256 and enables the installed mod. Existing installations stay in place. Automatic updates and third-party downloads are still planned.
+
+For development, install from source into a checkout of the game with
 
 ```
 python tools/build.py gungame legacy --install

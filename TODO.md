@@ -2,7 +2,7 @@
 
 The aim: Gun Game, and mods like it, are made with nothing but what the game offers every modder. When a mod needs something, the game gets a general feature for it, never a special case. The design is in the game's `docs/MOD-MANIFEST.md`.
 
-Where it stands, 28 December 2026: Gun Game and Legacy are here, build into mods and need nothing special in the game. **The game does not read the manifest yet**, so they are installed by hand (`README.md`).
+The game reads the raw manifest and offers missing official mods in MODS. See `README.md` for installation from source.
 
 ## Done
 
@@ -18,10 +18,10 @@ Where it stands, 28 December 2026: Gun Game and Legacy are here, build into mods
 
 ## Getting mods to players
 
-- [ ] **D1. The repository's address.** Set `repository` in each file in `manifest/`, and give the game the manifest's address.
+- [x] **D1. The repository's address.** Set `repository` in each file in `manifest/`, and give the game the manifest's address.
 - [ ] **D2. One release command:** raise the version, build, check, publish to GitHub Releases, then update the manifest.
-- [ ] **D3. The game reads the manifest.** Keep the last good copy, ask only for changes, and carry on without a connection.
-- [ ] **D4. Download, check and install a version**, several side by side. A mod the player chose to download is switched on.
+- [x] **D3. The game reads the manifest.** Keep the last good copy, ask only for changes, and carry on without a connection.
+- [ ] **D4. Keep multiple versions side by side.** The client can already download, verify, install and enable a missing official mod.
 - [ ] **D5. Joining takes the server's version**, from the manifest when it is listed and from the host when not.
 - [ ] **D6. Updates between matches**, for players and servers, with the note shown in MODS.
 - [ ] **D7. Labels and warnings:** official, community, Workshop, unreviewed link, own folder.
@@ -39,3 +39,5 @@ Where it stands, 28 December 2026: Gun Game and Legacy are here, build into mods
 ## Order
 
 D1 to D6 once the repository has an address, then the tutorial.
+
+- [ ] Publish Quake Test Conversions 0.2.0 once the main game supports its map components, including ImpulseArena.Hurt. The listed 0.1.0 release uses the earlier maps.

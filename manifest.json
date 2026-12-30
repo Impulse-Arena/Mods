@@ -7,10 +7,20 @@
    "title": "Gun Game",
    "author": "Impulse Arena",
    "about": "Every frag moves you up a gun; a frag with the last one wins. Brings its own guns, the gun lineup map and the Shooting Range for offline practice.",
-   "repository": null,
+   "repository": "Impulse-Arena/Mods",
    "mature": false,
    "approved": "2026-12-28",
-   "versions": []
+   "versions": [
+    {
+     "version": "1.1.0",
+     "released": "2026-12-30",
+     "api": 1,
+     "url": "https://github.com/Impulse-Arena/Mods/releases/download/gungame-v1.1.0/gungame-1.1.0.zip",
+     "bytes": 13108234,
+     "sha256": "8877010b40e8be3868d85a92deda7b35bece4273fd74f02811271c07991a9555",
+     "note": "First GitHub release."
+    }
+   ]
   },
   {
    "id": "legacy",
@@ -18,10 +28,20 @@
    "title": "Legacy",
    "author": "Impulse Arena",
    "about": "Where Impulse Arena began: the original male and female soldiers for everyone on your screen, and Midway V1, the first map made for the game.",
-   "repository": null,
+   "repository": "Impulse-Arena/Mods",
    "mature": false,
    "approved": "2026-12-28",
-   "versions": []
+   "versions": [
+    {
+     "version": "2.0.0",
+     "released": "2026-12-30",
+     "api": 1,
+     "url": "https://github.com/Impulse-Arena/Mods/releases/download/legacy-v2.0.0/legacy-2.0.0.zip",
+     "bytes": 7356600,
+     "sha256": "8af64073f52f20e5a878e2a2a24143687df309a0d971d45f2690900bd71ea094",
+     "note": "First GitHub release."
+    }
+   ]
   },
   {
    "id": "quaketestconversions",
@@ -30,10 +50,20 @@
    "author": "Impulse Arena",
    "about": "Two openly licensed Quake-family maps, converted: Torture Pit from LibreQuake and Fuse from Xonotic. Each keeps its author's name and its own licence.",
    "licence": "Torture Pit: BSD-3-Clause. Fuse: GPL-3.0-or-later",
-   "repository": null,
+   "repository": "Impulse-Arena/Mods",
    "mature": false,
    "approved": "2026-12-30",
-   "versions": []
+   "versions": [
+    {
+     "version": "0.1.0",
+     "released": "2026-12-30",
+     "api": 1,
+     "url": "https://github.com/Impulse-Arena/Mods/releases/download/quaketestconversions-v0.1.0/quaketestconversions-0.1.0.zip",
+     "bytes": 52947022,
+     "sha256": "630dc62a34c8dfb02906e3363d4932e50990f3cf7ee7bd92768eeef7b5f643c5",
+     "note": "Torture Pit and Fuse for the current game."
+    }
+   ]
   }
  ]
 }
