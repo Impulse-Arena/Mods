@@ -16,6 +16,15 @@
   ],
   "versions": [
     {
+      "version": "0.2.0",
+      "released": "2026-12-30",
+      "api": 1,
+      "url": "https://github.com/Impulse-Arena/Mods/releases/download/quaketestconversions-v0.2.0/quaketestconversions-0.2.0.zip",
+      "bytes": 71344264,
+      "sha256": "2990fdb4e26b5eae5ff095ede0d46b4600c6b97959c5e2655ed872c7861a5e48",
+      "note": "Adds lava, player clipping, gratings, bump maps, moving parts and bot jumps to the Quake map conversions."
+    },
+    {
       "version": "0.1.0",
       "released": "2026-12-30",
       "api": 1,
