@@ -20,7 +20,7 @@ VERSION = re.compile(r'\d+\.\d+\.\d+')
 SHA = re.compile(r'[0-9a-f]{64}')
 DAY = re.compile(r'\d{4}-\d{2}-\d{2}')
 MAX_BYTES = 256 << 20
-FIELDS = {'id', 'kind', 'title', 'author', 'about', 'licence', 'repository', 'mature', 'approved', 'withdrawn', 'workshop', 'versions'}
+FIELDS = {'id', 'kind', 'title', 'author', 'about', 'licence', 'repository', 'mature', 'approved', 'withdrawn', 'workshop', 'versions', 'category', 'maps'}
 VERSION_FIELDS = {'version', 'released', 'api', 'url', 'bytes', 'sha256', 'note', 'withdrawn'}
 
 
@@ -38,6 +38,10 @@ def problems(name, e):
     need(not (extra := set(e) - FIELDS), f'unknown fields {sorted(extra)}')
     need(ID.fullmatch(str(e.get('id', ''))) and e['id'] == name, 'id must be the file name: a-z 0-9 _ -')
     need(e.get('kind') in ('mod', 'map'), 'kind is mod or map')
+    need('category' not in e or text(e['category'], 40), 'category: up to 40 characters')
+    maps = e.get('maps', [])
+    need(isinstance(maps, list) and len(maps) <= 64 and all(text(m, 80) for m in maps),
+         'maps: up to 64 map names or search terms, each up to 80 characters')
     need(text(e.get('title'), 40), 'title: up to 40 characters')
     need(text(e.get('author'), 40), 'author: up to 40 characters')
     need(text(e.get('about'), 300), 'about: up to 300 characters')

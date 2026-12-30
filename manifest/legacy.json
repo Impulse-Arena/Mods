@@ -7,6 +7,11 @@
   "repository": "Impulse-Arena/Mods",
   "mature": false,
   "approved": "2026-12-28",
+  "category": "skins",
+  "maps": [
+    "midway",
+    "Midway V1"
+  ],
   "versions": [
     {
       "version": "2.0.0",

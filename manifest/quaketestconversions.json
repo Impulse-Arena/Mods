@@ -8,6 +8,12 @@
   "repository": "Impulse-Arena/Mods",
   "mature": false,
   "approved": "2026-12-30",
+  "category": "maps",
+  "maps": [
+    "fuse",
+    "torture-pit",
+    "Torture Pit"
+  ],
   "versions": [
     {
       "version": "0.1.0",

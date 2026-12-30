@@ -7,6 +7,13 @@
   "repository": "Impulse-Arena/Mods",
   "mature": false,
   "approved": "2026-12-28",
+  "category": "arenas",
+  "maps": [
+    "lineup",
+    "The Lineup",
+    "range",
+    "Shooting Range"
+  ],
   "versions": [
     {
       "version": "1.1.0",

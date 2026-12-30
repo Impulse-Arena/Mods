@@ -1,6 +1,6 @@
 # Impulse Arena mods
 
-Mods for Impulse Arena, and the list of approved mods the game offers for download.
+Maps and mods for Impulse Arena, including the curated catalogue for creators who publish outside Steam Workshop.
 
 | Path | What it is |
 |---|---|
@@ -12,7 +12,15 @@ Mods for Impulse Arena, and the list of approved mods the game offers for downlo
 
 ## Status
 
-In clients with GitHub downloads, open MODS and select INSTALL on a missing official mod. The client reads the [raw manifest](https://raw.githubusercontent.com/Impulse-Arena/Mods/main/manifest.json), checks the release ZIP against its size and SHA-256 and enables the installed mod. Existing installations stay in place. Automatic updates and third-party downloads are still planned.
+In clients with the content browser, open **MODS → BROWSE**. Choose Steam Workshop, Impulse Arena, a custom catalogue or all enabled sources. Filter by type, installation status and category. A search for a map can also return the mod that includes it. Subscribe to Workshop items through Steam. Choose Install for [catalogue releases](https://raw.githubusercontent.com/Impulse-Arena/Mods/main/manifest.json). The client checks the size and SHA-256 of each ZIP and keeps existing files intact.
+
+### Publishing options
+
+- **Steam Workshop** is the primary route once the game has its own Steam App ID. Use the tag `map` or `mod`. A Workshop item contains `maps/<id>.rivetpak` or `mods/<id>/mod.json` and its files.
+- **Impulse Arena** accepts submissions through a pull request here. The author retains the repository and release assets.
+- **Independent catalogues** use the same format. Host the generated manifest.json at a public HTTPS URL and share that URL. Players use **MODS → SOURCES → ADD SOURCE**, supply a name and the URL, preview the catalogue and save. A custom listing is never marked official. Disable or remove the source to stop refreshes without deleting installed content.
+
+Use `kind` of `map` for a ZIP containing only `<id>.rivetpak` or `maps/<id>.rivetpak`. A `mod` ZIP has `mod.json` at its root. Both use the existing version fields and a GitHub release ZIP in the named repository. Optional `category` names a mod category. Optional `maps` lists included map IDs and titles for search. Set `workshop` to the numeric item ID when the same content is also published there. See the files in `manifest/` for examples. Run `python tools/manifest.py build` and `python tools/manifest.py check` before publishing the combined list.
 
 For development, install from source into a checkout of the game with
 
@@ -47,4 +55,4 @@ Add `--into <folder>` to install it in a packaged game as well. Gun Game starts 
 
 The author publishes a zip on a GitHub release of their own repository and opens a pull request here adding `manifest/<id>.json`. We play it and merge, which approves that mod from that repository. The checks refuse a download from anywhere else.
 
-`"withdrawn": "reason"` on a version, or on the whole entry, takes it out of use and tells players why.
+`"withdrawn": "reason"` on a version, or on the whole entry, hides it from new installations. Existing files are retained.
