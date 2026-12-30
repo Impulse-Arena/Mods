@@ -26,12 +26,13 @@ Add `--into <folder>` to install it in a packaged game as well. Gun Game starts 
 |---|---|
 | `gungame` | Gun Game and Bounty, eleven guns, The Lineup and the Shooting Range. The example for everything a mod can do |
 | `legacy` | Where the game began: the first two soldiers and Midway V1. Only for the player who has it: nobody else ever needs it |
+| `quaketestconversions` | Two openly licensed Quake-family maps made with the Arena Editor's importer: Torture Pit (BSD 3-clause) and Fuse (GPL 3 or later) |
 
 `python tools/test.py gungame` builds a mod and plays its `tests/`.
 
 ## A mod's folder
 
-`mods/<id>/` holds `mod.json` and whatever the mod adds: `modifiers.json`, `weapons.json`, `guns/`, `sfx/`, `shaders/`, `menu/` (its own page in MODS), `rules/<rule>/` (scripts) and `maps/<map>/` (scenes). Rules and maps are cooked by the game's own tools, so building needs a checkout of Impulse Arena beside this one, or `--game <folder>`. A mod's `tools/` folder makes its content and is not released. The game's `docs/MODS.md` and `docs/CREATOR-API-V1.md` describe what a mod can do.
+`mods/<id>/` holds `mod.json` and whatever the mod adds: `modifiers.json`, `weapons.json`, `guns/`, `sfx/`, `shaders/`, `menu/` (its own page in MODS), `rules/<rule>/` (scripts) and `maps/<map>/` (scenes). Rules and maps are cooked by the game's own tools, so building needs a checkout of Impulse Arena beside this one, or `--game <folder>`. `mod.json` can list `licences` (`title`, `author`, `licence`, `source` and `file`, a text file of the mod's own), and a map can hold `CREDITS.txt`, `LICENCE.txt` and `rights.json`: the game shows them all under LICENCES in MODS and beside the map. A mod's `tools/` folder makes its content and is not released. The game's `docs/MODS.md` and `docs/CREATOR-API-V1.md` describe what a mod can do.
 
 ## Releasing one of ours
 

@@ -1,0 +1,15 @@
+{
+  "basis": "licence",
+  "author": "Ferdinand 'cityy' List (Xonotic)",
+  "source": "https://github.com/xonotic/xonotic-maps.pk3dir",
+  "converter": "Impulse Arena",
+  "licence": "GPL-3.0-or-later",
+  "confirmed": true,
+  "statement": "The map's author released it under the open licence named here, and I will keep to its terms. I am responsible for this conversion. I have the right to make it, I have named the author and the source truthfully, and I will honour the terms the map was released under. This covers the textures as well as the map.",
+  "date": "2026-12-30",
+  "original": "fuse.map",
+  "originalSha256": "11c5bd4418512850c9306968757041306022d22d1238e35e7171d3df7a248085",
+  "changed": true,
+  "source_required": true,
+  "share_alike": true
+}

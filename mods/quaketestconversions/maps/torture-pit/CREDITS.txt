@@ -1,0 +1,5 @@
+Converted from lqdm2.map by ZungryWare.
+Source: https://github.com/lavenderdotpet/LibreQuake
+Converted for Impulse Arena by Impulse Arena on 2026-12-30. It has been changed from the original:
+scale, texture sizes, lighting, pickups, jump pads and teleporters.
+The original is under BSD-3-Clause; its text is in LICENCE.txt.

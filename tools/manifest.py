@@ -20,7 +20,7 @@ VERSION = re.compile(r'\d+\.\d+\.\d+')
 SHA = re.compile(r'[0-9a-f]{64}')
 DAY = re.compile(r'\d{4}-\d{2}-\d{2}')
 MAX_BYTES = 256 << 20
-FIELDS = {'id', 'kind', 'title', 'author', 'about', 'repository', 'mature', 'approved', 'withdrawn', 'workshop', 'versions'}
+FIELDS = {'id', 'kind', 'title', 'author', 'about', 'licence', 'repository', 'mature', 'approved', 'withdrawn', 'workshop', 'versions'}
 VERSION_FIELDS = {'version', 'released', 'api', 'url', 'bytes', 'sha256', 'note', 'withdrawn'}
 
 
@@ -41,6 +41,7 @@ def problems(name, e):
     need(text(e.get('title'), 40), 'title: up to 40 characters')
     need(text(e.get('author'), 40), 'author: up to 40 characters')
     need(text(e.get('about'), 300), 'about: up to 300 characters')
+    need('licence' not in e or text(e['licence'], 200), 'licence: who may do what with it, up to 200 characters')
     need(isinstance(e.get('mature'), bool), 'mature is true or false')
     need(DAY.fullmatch(str(e.get('approved', ''))), 'approved is a day, 2026-12-28')
     need('withdrawn' not in e or text(e['withdrawn'], 200), 'withdrawn is the reason, up to 200 characters')

@@ -1,0 +1,7 @@
+Converted from fuse.map by Ferdinand 'cityy' List (Xonotic).
+Source: https://github.com/xonotic/xonotic-maps.pk3dir
+Converted for Impulse Arena by Impulse Arena on 2026-12-30. It has been changed from the original:
+scale, texture sizes, lighting, pickups, jump pads and teleporters.
+The original is under GPL-3.0-or-later; its text is in LICENCE.txt.
+This converted map is under GPL-3.0-or-later too.
+The editable original is source/fuse.map.txt; the editable conversion is map.rivetscene.

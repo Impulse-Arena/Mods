@@ -1,0 +1,40 @@
+{
+  "title": "Torture Pit",
+  "size": {
+    "x": 62,
+    "y": 37,
+    "z": 66.5
+  },
+  "low": {
+    "x": -21,
+    "y": -9,
+    "z": -32.5
+  },
+  "did": {
+    "the author's textures": 15,
+    "of them enlarged": 15,
+    "brushes": 605,
+    "teleporter surfaces replaced by portals": 2,
+    "ramps laid over tall steps": 113,
+    "teleporters": 2,
+    "pickups": 13,
+    "ammo boxes": 6,
+    "ammo boxes in the original": 11,
+    "rail guns": 1,
+    "spawns": 8,
+    "cameras": 4,
+    "lamps": 39,
+    "lights in the original": 69
+  },
+  "degenerateBrushes": 0,
+  "gaps": {
+    "player clip that also stops shots": {
+      "clip brush": 54
+    },
+    "gun the game does not have": {
+      "weapon_nailgun": 2,
+      "weapon_supershotgun": 2,
+      "weapon_grenadelauncher": 1
+    }
+  }
+}

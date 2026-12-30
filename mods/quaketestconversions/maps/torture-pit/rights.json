@@ -1,0 +1,15 @@
+{
+  "basis": "licence",
+  "author": "ZungryWare",
+  "source": "https://github.com/lavenderdotpet/LibreQuake",
+  "converter": "Impulse Arena",
+  "licence": "BSD-3-Clause",
+  "confirmed": true,
+  "statement": "The map's author released it under the open licence named here, and I will keep to its terms. I am responsible for this conversion. I have the right to make it, I have named the author and the source truthfully, and I will honour the terms the map was released under. This covers the textures as well as the map.",
+  "date": "2026-12-30",
+  "original": "lqdm2.map",
+  "originalSha256": "913829a8b7ee55da4d5e3f3ea30178aa0784dbe4d226c12913730afb33beb972",
+  "changed": true,
+  "source_required": false,
+  "share_alike": false
+}
