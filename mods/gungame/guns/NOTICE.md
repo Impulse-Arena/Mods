@@ -21,6 +21,6 @@ The saw it fires and holds is not part of the model. It is `saw.obj` here, lit a
 To rebuild:
 
     python -I tools/build-guns.py artifacts/blaster-kit/built blade
-    artifacts\asset-import\blender\blender-4.2.3-windows-x64\blender.exe -b -P tools\bake-guns.py -- <full path of artifacts\blaster-kit\built> <full path of this folder> blaster-s
+    artifacts\asset-import\blender\blender-5.3.1-windows-x64\blender.exe -b -P tools\bake-guns.py -- <full path of artifacts\blaster-kit\built> <full path of this folder> blaster-s
 
 Run these in the game's folder. The bake copies every built gun's bounds into `blasters.json`: keep only this folder's guns.
