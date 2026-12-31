@@ -1,0 +1,32 @@
+[
+  {
+    "pack": "essentials",
+    "model": "Prop_Crate_Large",
+    "original_min": [
+      -1.733024,
+      0.001477,
+      -0.75
+    ],
+    "original_max": [
+      1.733024,
+      1.501478,
+      0.75
+    ],
+    "modification": "Triangulated; centered and normalized vertices to [-1,1]; adjusted normals; relative texture paths"
+  },
+  {
+    "pack": "megakit",
+    "model": "Platform_Metal",
+    "original_min": [
+      -2.0,
+      0.0,
+      -2.0
+    ],
+    "original_max": [
+      2.0,
+      0.0,
+      2.0
+    ],
+    "modification": "Triangulated; centered and normalized vertices to [-1,1]; adjusted normals; relative texture paths"
+  }
+]

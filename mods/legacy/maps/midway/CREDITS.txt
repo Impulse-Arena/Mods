@@ -1,0 +1,16 @@
+Midway V1
+The first map of Impulse Arena, October 2026, by Impulse Arena, as it first looked.
+
+The two soldiers
+Low Poly Soldier with weapons by Casti_131 (CC0 1.0).
+https://opengameart.org/content/low-poly-soldier-with-weapons
+Rigged, posed and exported for the game: characters/NOTICE.txt.
+
+Crates and floor plates
+Sci-Fi Essentials Kit and Modular Sci-Fi MegaKit, Standard editions, by Quaternius (CC0 1.0).
+https://quaternius.com/packs/scifiessentialskit.html
+https://quaternius.com/packs/modularscifimegakit.html
+Turned into triangles and scaled for the game. Their licence files are beside them.
+
+The teleporters
+Original work of Impulse Arena, drawn from the numbers in the game's first version.

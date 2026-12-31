@@ -10,7 +10,7 @@ from mathutils import Matrix, Vector
 mod = Path(__file__).resolve().parents[1]
 root = Path(__import__('os').environ.get('IMPULSE_ARENA') or mod.parents[2]/'ImpluseArena')
 source = root / 'artifacts/asset-import/low-poly-soldier/low_poly_soldier'
-dest = mod/'characters'
+dest = mod/'maps/midway/characters'
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 preview = Path(argv[argv.index('--preview') + 1]) if '--preview' in argv else None
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))  # right, forward, up in the source file

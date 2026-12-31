@@ -121,6 +121,28 @@
          0.15,
          0.18
         ]
+       },
+       "gate-plate": {
+        "colour": [
+         0.06,
+         0.08,
+         0.1
+        ]
+       },
+       "gate-pylon": {
+        "colour": [
+         0.13,
+         0.15,
+         0.18
+        ]
+       },
+       "gate-glow": {
+        "colour": [
+         0.25,
+         0.95,
+         1
+        ],
+        "unshaded": true
        }
       },
       "weapons": {
@@ -143,7 +165,69 @@
        "y": 70,
        "z": 60
       },
-      "voidY": -46
+      "voidY": -46,
+      "fighter": {
+       "soldier": "characters/ArenaSoldier",
+       "pieces": "characters/Gore"
+      },
+      "modelFinishes": {
+       "gates/entry-column.obj": {
+        "shader": "gates/column.wgsl",
+        "blend": "additive",
+        "parameters": {
+         "colors": {
+          "glow": {
+           "x": 0.3,
+           "y": 0.95,
+           "z": 1.0,
+           "a": 1
+          }
+         }
+        }
+       },
+       "gates/entry-rings.obj": {
+        "shader": "gates/ring.wgsl",
+        "blend": "additive",
+        "parameters": {
+         "colors": {
+          "glow": {
+           "x": 0.3,
+           "y": 0.95,
+           "z": 1.0,
+           "a": 1
+          }
+         }
+        }
+       },
+       "gates/exit-column.obj": {
+        "shader": "gates/column.wgsl",
+        "blend": "additive",
+        "parameters": {
+         "colors": {
+          "glow": {
+           "x": 0.3,
+           "y": 0.95,
+           "z": 1.0,
+           "a": 0.45
+          }
+         }
+        }
+       },
+       "gates/exit-rings.obj": {
+        "shader": "gates/ring.wgsl",
+        "blend": "additive",
+        "parameters": {
+         "colors": {
+          "glow": {
+           "x": 0.3,
+           "y": 0.95,
+           "z": 1.0,
+           "a": 0
+          }
+         }
+        }
+       }
+      }
      }
     }
    ]
@@ -18449,7 +18533,8 @@
     {
      "type": "ImpulseArena.TeleportExit",
      "properties": {
-      "fixedExit": true
+      "fixedExit": true,
+      "view": "none"
      }
     }
    ]
@@ -18477,7 +18562,9 @@
    "components": [
     {
      "type": "ImpulseArena.Teleporter",
-     "properties": {},
+     "properties": {
+      "view": "none"
+     },
      "references": {
       "Exit": "3a1992e6-cbdb-58bc-9d29-10b1faa305d2"
      }
@@ -18508,7 +18595,8 @@
     {
      "type": "ImpulseArena.TeleportExit",
      "properties": {
-      "fixedExit": true
+      "fixedExit": true,
+      "view": "none"
      }
     }
    ]
@@ -18536,7 +18624,9 @@
    "components": [
     {
      "type": "ImpulseArena.Teleporter",
-     "properties": {},
+     "properties": {
+      "view": "none"
+     },
      "references": {
       "Exit": "ce7a8f20-c654-54ad-b3c2-3e54ca6f381e"
      }
@@ -18567,7 +18657,8 @@
     {
      "type": "ImpulseArena.TeleportExit",
      "properties": {
-      "fixedExit": true
+      "fixedExit": true,
+      "view": "none"
      }
     }
    ]
@@ -18595,7 +18686,9 @@
    "components": [
     {
      "type": "ImpulseArena.Teleporter",
-     "properties": {},
+     "properties": {
+      "view": "none"
+     },
      "references": {
       "Exit": "52b796e8-9c6d-5d2f-a621-dcd7706d525b"
      }
@@ -18626,7 +18719,8 @@
     {
      "type": "ImpulseArena.TeleportExit",
      "properties": {
-      "fixedExit": true
+      "fixedExit": true,
+      "view": "none"
      }
     }
    ]
@@ -18654,7 +18748,9 @@
    "components": [
     {
      "type": "ImpulseArena.Teleporter",
-     "properties": {},
+     "properties": {
+      "view": "none"
+     },
      "references": {
       "Exit": "e90a7115-0eb2-515e-b603-f26c31edc43d"
      }
@@ -18685,7 +18781,8 @@
     {
      "type": "ImpulseArena.TeleportExit",
      "properties": {
-      "fixedExit": true
+      "fixedExit": true,
+      "view": "none"
      }
     }
    ]
@@ -18713,7 +18810,9 @@
    "components": [
     {
      "type": "ImpulseArena.Teleporter",
-     "properties": {},
+     "properties": {
+      "view": "none"
+     },
      "references": {
       "Exit": "6588f1a7-7a24-53dd-9e38-d1cb4a25fc10"
      }
@@ -32161,6 +32260,2891 @@
     "bakedSourceHash": "3C7DF279A36E7F13825C7A048429B934F648D0864A9F3D347BA047BF63DEEF41",
     "bakedEnvironmentHash": "5EDB4A3EBD1FEF00B7DDD4E3A02DF627DD236A01174B6548209F4678420BDB4D"
    }
+  },
+  {
+   "id": "9d7abfb9-6896-5c3b-89bb-80f165df70c7",
+   "name": "Gate look 1 plate",
+   "localTransform": {
+    "position": {
+     "x": 1.5,
+     "y": 14.03,
+     "z": -35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0.1,
+       "z": 2
+      },
+      "material": "gate-plate",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "5965011c-f02e-58ea-bc52-dd2542b17cf8",
+   "name": "Gate look 1 rim",
+   "localTransform": {
+    "position": {
+     "x": 1.5,
+     "y": 14.06,
+     "z": -35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0,
+       "z": 2
+      },
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "93a262ee-c86e-5059-9e7d-5cd01ef181d6",
+   "name": "Gate look 1 pylon 1",
+   "localTransform": {
+    "position": {
+     "x": 0.58,
+     "y": 14.3,
+     "z": -35.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ef5e071b-b48d-59ad-9483-1ac08c6a37a3",
+   "name": "Gate look 1 pylon light 1",
+   "localTransform": {
+    "position": {
+     "x": 0.58,
+     "y": 14.63,
+     "z": -35.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "a147546c-5095-5d1f-991b-ba27d17555e8",
+   "name": "Gate look 1 pylon 2",
+   "localTransform": {
+    "position": {
+     "x": 0.58,
+     "y": 14.3,
+     "z": -34.08
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "1cc103d3-b907-53b5-b47a-eda7b15ae694",
+   "name": "Gate look 1 pylon light 2",
+   "localTransform": {
+    "position": {
+     "x": 0.58,
+     "y": 14.63,
+     "z": -34.08
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "b3d16acb-e793-5dd3-8e70-4572a5212f03",
+   "name": "Gate look 1 pylon 3",
+   "localTransform": {
+    "position": {
+     "x": 2.42,
+     "y": 14.3,
+     "z": -35.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "9a3bc7a5-5a9e-5b40-b2ed-768364bbd57a",
+   "name": "Gate look 1 pylon light 3",
+   "localTransform": {
+    "position": {
+     "x": 2.42,
+     "y": 14.63,
+     "z": -35.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "cecf6ca3-e939-5036-9495-a965cc1a7df7",
+   "name": "Gate look 1 pylon 4",
+   "localTransform": {
+    "position": {
+     "x": 2.42,
+     "y": 14.3,
+     "z": -34.08
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "c3d707c5-93dd-5971-ae20-5a90cf93fc3f",
+   "name": "Gate look 1 pylon light 4",
+   "localTransform": {
+    "position": {
+     "x": 2.42,
+     "y": 14.63,
+     "z": -34.08
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "b7568405-e25f-5ed0-88fd-a117cddd827e",
+   "name": "Gate look 1 lamp",
+   "localTransform": {
+    "position": {
+     "x": 1.5,
+     "y": 15.4,
+     "z": -35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 2.5,
+      "range": 7,
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cc685525-fe64-52d0-bd2d-3c54231336c9",
+   "name": "Gate look 1 column",
+   "localTransform": {
+    "position": {
+     "x": 1.5,
+     "y": 14.08,
+     "z": -35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ed62e2a7-0095-592e-8b81-ea33bd56f95b",
+   "name": "Gate look 1 rings",
+   "localTransform": {
+    "position": {
+     "x": 1.5,
+     "y": 14,
+     "z": -35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "98c8c8cb-350c-5a02-b0ae-ef4282c6eb46",
+   "name": "Gate look 1 exit rim",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 0,
+     "z": -22.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 1.6,
+       "y": 0,
+       "z": 1.6
+      },
+      "colour": {
+       "x": 0.1,
+       "y": 0.45,
+       "z": 0.5
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "1d8237d6-2969-5a5d-915b-14fdc068f093",
+   "name": "Gate look 1 exit column",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 0.05,
+     "z": -22.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "468fe172-7fe4-5c7e-ad66-21c63eed4c16",
+   "name": "Gate look 1 exit rings",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 0,
+     "z": -22.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "85c36434-40f5-5524-8300-010be52c3fe8",
+   "name": "Gate look 2 plate",
+   "localTransform": {
+    "position": {
+     "x": -38.2,
+     "y": 0.03,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0.1,
+       "z": 2
+      },
+      "material": "gate-plate",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "e066946c-fd14-5a02-96fe-5bf7a87b0d3a",
+   "name": "Gate look 2 rim",
+   "localTransform": {
+    "position": {
+     "x": -38.2,
+     "y": 0.06,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0,
+       "z": 2
+      },
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "5beb9ebf-07cf-50c9-987d-481152e276da",
+   "name": "Gate look 2 pylon 1",
+   "localTransform": {
+    "position": {
+     "x": -39.12,
+     "y": 0.3,
+     "z": -0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "00f6b446-776f-582b-bf47-019024d21e40",
+   "name": "Gate look 2 pylon light 1",
+   "localTransform": {
+    "position": {
+     "x": -39.12,
+     "y": 0.63,
+     "z": -0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "933b84a7-e581-5185-9008-3ee4fb1e34f2",
+   "name": "Gate look 2 pylon 2",
+   "localTransform": {
+    "position": {
+     "x": -39.12,
+     "y": 0.3,
+     "z": 0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "dc49d589-0647-57bb-ba1c-c51aa644ce60",
+   "name": "Gate look 2 pylon light 2",
+   "localTransform": {
+    "position": {
+     "x": -39.12,
+     "y": 0.63,
+     "z": 0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "19754014-2ede-5437-b843-d54cf3f0c94b",
+   "name": "Gate look 2 pylon 3",
+   "localTransform": {
+    "position": {
+     "x": -37.28,
+     "y": 0.3,
+     "z": -0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "64360aaa-ecf5-510d-832c-68ca1333df87",
+   "name": "Gate look 2 pylon light 3",
+   "localTransform": {
+    "position": {
+     "x": -37.28,
+     "y": 0.63,
+     "z": -0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "885a1708-c49e-5c4f-9123-bb3c29b3c9ca",
+   "name": "Gate look 2 pylon 4",
+   "localTransform": {
+    "position": {
+     "x": -37.28,
+     "y": 0.3,
+     "z": 0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "a38b5527-cacd-55bb-9a5b-6c3245b8aa3f",
+   "name": "Gate look 2 pylon light 4",
+   "localTransform": {
+    "position": {
+     "x": -37.28,
+     "y": 0.63,
+     "z": 0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "59e57f98-d270-5f7c-8c6f-3135d3884674",
+   "name": "Gate look 2 lamp",
+   "localTransform": {
+    "position": {
+     "x": -38.2,
+     "y": 1.4,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 2.5,
+      "range": 7,
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "8748aa1e-a87f-5ab0-8b74-f666d45a9fbc",
+   "name": "Gate look 2 column",
+   "localTransform": {
+    "position": {
+     "x": -38.2,
+     "y": 0.08,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "f7d00d7a-53a8-5e0b-8c4b-8ce4033864bb",
+   "name": "Gate look 2 rings",
+   "localTransform": {
+    "position": {
+     "x": -38.2,
+     "y": 0,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ad885a7f-1770-5306-b2ce-e14031104b19",
+   "name": "Gate look 2 exit rim",
+   "localTransform": {
+    "position": {
+     "x": 30,
+     "y": 3,
+     "z": 22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 1.6,
+       "y": 0,
+       "z": 1.6
+      },
+      "colour": {
+       "x": 0.1,
+       "y": 0.45,
+       "z": 0.5
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "2f322430-4873-55b1-a12f-45c77df69e12",
+   "name": "Gate look 2 exit column",
+   "localTransform": {
+    "position": {
+     "x": 30,
+     "y": 3.05,
+     "z": 22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ac176fc1-1c25-530c-9930-bfb03fdd85a3",
+   "name": "Gate look 2 exit rings",
+   "localTransform": {
+    "position": {
+     "x": 30,
+     "y": 3,
+     "z": 22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "9ebb06bc-d9ea-58bc-aa2d-99c740dc5224",
+   "name": "Gate look 3 plate",
+   "localTransform": {
+    "position": {
+     "x": -1.5,
+     "y": 14.03,
+     "z": 35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0.1,
+       "z": 2
+      },
+      "material": "gate-plate",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "a68d0341-97a7-56c8-8afc-2b1fa0ce0d7d",
+   "name": "Gate look 3 rim",
+   "localTransform": {
+    "position": {
+     "x": -1.5,
+     "y": 14.06,
+     "z": 35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0,
+       "z": 2
+      },
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ea7f332d-baf2-599e-a1c6-d34dacaa5731",
+   "name": "Gate look 3 pylon 1",
+   "localTransform": {
+    "position": {
+     "x": -2.42,
+     "y": 14.3,
+     "z": 34.08
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "465f2ecf-9e97-5df3-b136-9938df71883b",
+   "name": "Gate look 3 pylon light 1",
+   "localTransform": {
+    "position": {
+     "x": -2.42,
+     "y": 14.63,
+     "z": 34.08
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "07270a0c-b367-51b7-886d-ea85c359e6ca",
+   "name": "Gate look 3 pylon 2",
+   "localTransform": {
+    "position": {
+     "x": -2.42,
+     "y": 14.3,
+     "z": 35.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "0db2cf7d-54a0-5614-b38d-3e706eed3050",
+   "name": "Gate look 3 pylon light 2",
+   "localTransform": {
+    "position": {
+     "x": -2.42,
+     "y": 14.63,
+     "z": 35.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "633a1471-ecd9-55c8-a363-d7cc324bf3aa",
+   "name": "Gate look 3 pylon 3",
+   "localTransform": {
+    "position": {
+     "x": -0.58,
+     "y": 14.3,
+     "z": 34.08
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "57ba113b-2508-5bc2-98ff-d1268767f165",
+   "name": "Gate look 3 pylon light 3",
+   "localTransform": {
+    "position": {
+     "x": -0.58,
+     "y": 14.63,
+     "z": 34.08
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "0466e0fc-1a9a-592c-a89f-bdeb3d34caa3",
+   "name": "Gate look 3 pylon 4",
+   "localTransform": {
+    "position": {
+     "x": -0.58,
+     "y": 14.3,
+     "z": 35.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "fb50eed5-c72f-5802-9add-5de19e2910f1",
+   "name": "Gate look 3 pylon light 4",
+   "localTransform": {
+    "position": {
+     "x": -0.58,
+     "y": 14.63,
+     "z": 35.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "43a8751d-9d91-5b54-9d09-90140d459f18",
+   "name": "Gate look 3 lamp",
+   "localTransform": {
+    "position": {
+     "x": -1.5,
+     "y": 15.4,
+     "z": 35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 2.5,
+      "range": 7,
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "168b53fc-a767-5c64-be21-eb8670fe38a7",
+   "name": "Gate look 3 column",
+   "localTransform": {
+    "position": {
+     "x": -1.5,
+     "y": 14.08,
+     "z": 35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "07227503-a752-5915-b51b-418926faf085",
+   "name": "Gate look 3 rings",
+   "localTransform": {
+    "position": {
+     "x": -1.5,
+     "y": 14,
+     "z": 35
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c283ae99-775e-5403-9700-452a73c55cc8",
+   "name": "Gate look 3 exit rim",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 0,
+     "z": 22.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 1.6,
+       "y": 0,
+       "z": 1.6
+      },
+      "colour": {
+       "x": 0.1,
+       "y": 0.45,
+       "z": 0.5
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "32ca0ac8-769f-5b0b-acb9-d59cb91c57ce",
+   "name": "Gate look 3 exit column",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 0.05,
+     "z": 22.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "4dda0eaa-5b9a-5fb9-af95-769992b00342",
+   "name": "Gate look 3 exit rings",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 0,
+     "z": 22.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "1007c403-2e80-5c28-800d-6b4d09753711",
+   "name": "Gate look 4 plate",
+   "localTransform": {
+    "position": {
+     "x": 38.2,
+     "y": 0.03,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0.1,
+       "z": 2
+      },
+      "material": "gate-plate",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "b426e03a-828a-5c5c-aa25-0adf2b2931ba",
+   "name": "Gate look 4 rim",
+   "localTransform": {
+    "position": {
+     "x": 38.2,
+     "y": 0.06,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0,
+       "z": 2
+      },
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "cb0074da-75d8-5396-b144-11add12fd978",
+   "name": "Gate look 4 pylon 1",
+   "localTransform": {
+    "position": {
+     "x": 37.28,
+     "y": 0.3,
+     "z": -0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "ef18026d-e1ee-5853-89f7-c7b32c3823b8",
+   "name": "Gate look 4 pylon light 1",
+   "localTransform": {
+    "position": {
+     "x": 37.28,
+     "y": 0.63,
+     "z": -0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "41ff5907-44d0-5944-98c0-7f90e5c1835d",
+   "name": "Gate look 4 pylon 2",
+   "localTransform": {
+    "position": {
+     "x": 37.28,
+     "y": 0.3,
+     "z": 0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "fb9e58aa-0b94-5432-adc5-013aa0a14455",
+   "name": "Gate look 4 pylon light 2",
+   "localTransform": {
+    "position": {
+     "x": 37.28,
+     "y": 0.63,
+     "z": 0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "3dbae0f0-e571-524f-86b3-630ada443225",
+   "name": "Gate look 4 pylon 3",
+   "localTransform": {
+    "position": {
+     "x": 39.12,
+     "y": 0.3,
+     "z": -0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "5259ef01-25fd-5d3b-b6c1-af866b3b255f",
+   "name": "Gate look 4 pylon light 3",
+   "localTransform": {
+    "position": {
+     "x": 39.12,
+     "y": 0.63,
+     "z": -0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "710cf382-7fb1-58c6-867b-1af08c7246da",
+   "name": "Gate look 4 pylon 4",
+   "localTransform": {
+    "position": {
+     "x": 39.12,
+     "y": 0.3,
+     "z": 0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "6f8c910e-dbb9-5bfd-ae47-ca8179ac1b2f",
+   "name": "Gate look 4 pylon light 4",
+   "localTransform": {
+    "position": {
+     "x": 39.12,
+     "y": 0.63,
+     "z": 0.92
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "2cfce9ab-b28e-54c5-b833-d38b57936fa9",
+   "name": "Gate look 4 lamp",
+   "localTransform": {
+    "position": {
+     "x": 38.2,
+     "y": 1.4,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 2.5,
+      "range": 7,
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "7ebee3ea-6994-5ec6-9ada-3b6ac4a0371e",
+   "name": "Gate look 4 column",
+   "localTransform": {
+    "position": {
+     "x": 38.2,
+     "y": 0.08,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "4f8b49f7-908d-582e-9004-c57d8005e3ff",
+   "name": "Gate look 4 rings",
+   "localTransform": {
+    "position": {
+     "x": 38.2,
+     "y": 0,
+     "z": 0
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "67b105bf-1cac-5924-b7c3-3f8c1c9670e7",
+   "name": "Gate look 4 exit rim",
+   "localTransform": {
+    "position": {
+     "x": -30,
+     "y": 3,
+     "z": -22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 1.6,
+       "y": 0,
+       "z": 1.6
+      },
+      "colour": {
+       "x": 0.1,
+       "y": 0.45,
+       "z": 0.5
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "90d94085-f998-513d-ba3e-118c15b1365b",
+   "name": "Gate look 4 exit column",
+   "localTransform": {
+    "position": {
+     "x": -30,
+     "y": 3.05,
+     "z": -22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "407e88d2-d158-5d25-8dac-787375f4176c",
+   "name": "Gate look 4 exit rings",
+   "localTransform": {
+    "position": {
+     "x": -30,
+     "y": 3,
+     "z": -22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "89c6f879-f3f4-5057-87db-ef90ebb613a5",
+   "name": "Gate look 5 plate",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": -1.47,
+     "z": -8.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0.1,
+       "z": 2
+      },
+      "material": "gate-plate",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "7d2d53c9-a1d1-5427-a58b-967cf52bca66",
+   "name": "Gate look 5 rim",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": -1.44,
+     "z": -8.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 2,
+       "y": 0,
+       "z": 2
+      },
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "28343a12-f706-59c7-8504-392bc6b21f73",
+   "name": "Gate look 5 pylon 1",
+   "localTransform": {
+    "position": {
+     "x": -0.92,
+     "y": -1.2,
+     "z": -9.42
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "8133d428-69b7-51cc-90a6-563e2f45babf",
+   "name": "Gate look 5 pylon light 1",
+   "localTransform": {
+    "position": {
+     "x": -0.92,
+     "y": -0.87,
+     "z": -9.42
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "59119cbd-da3f-5942-970e-56cfcc10f150",
+   "name": "Gate look 5 pylon 2",
+   "localTransform": {
+    "position": {
+     "x": -0.92,
+     "y": -1.2,
+     "z": -7.58
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "a04b8919-c188-5827-8060-9a493279febb",
+   "name": "Gate look 5 pylon light 2",
+   "localTransform": {
+    "position": {
+     "x": -0.92,
+     "y": -0.87,
+     "z": -7.58
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "b6df4149-e00a-53aa-905e-fb7c06476111",
+   "name": "Gate look 5 pylon 3",
+   "localTransform": {
+    "position": {
+     "x": 0.92,
+     "y": -1.2,
+     "z": -9.42
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "c45d00bb-09ab-54c9-8f16-6f94f0f2f379",
+   "name": "Gate look 5 pylon light 3",
+   "localTransform": {
+    "position": {
+     "x": 0.92,
+     "y": -0.87,
+     "z": -9.42
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "3268c2b4-ff8a-51ea-864c-7e6519135d51",
+   "name": "Gate look 5 pylon 4",
+   "localTransform": {
+    "position": {
+     "x": 0.92,
+     "y": -1.2,
+     "z": -7.58
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.6,
+       "z": 0.2
+      },
+      "material": "gate-pylon",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "5b92c654-3e2c-5a38-8b69-b2e11ee5d0b2",
+   "name": "Gate look 5 pylon light 4",
+   "localTransform": {
+    "position": {
+     "x": 0.92,
+     "y": -0.87,
+     "z": -7.58
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Block",
+     "properties": {
+      "size": {
+       "x": 0.2,
+       "y": 0.08,
+       "z": 0.2
+      },
+      "material": "gate-glow",
+      "solid": false,
+      "drawn": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "10f701aa-512e-5af5-b93e-81a00992cf17",
+   "name": "Gate look 5 lamp",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": -0.1,
+     "z": -8.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Lamp",
+     "properties": {
+      "intensity": 2.5,
+      "range": 7,
+      "colour": {
+       "x": 0.25,
+       "y": 0.95,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "51a96628-c6a8-54de-a4e1-51fd81b391c4",
+   "name": "Gate look 5 column",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": -1.42,
+     "z": -8.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "0e47179e-faf5-5203-b6d4-700eb6885e01",
+   "name": "Gate look 5 rings",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": -1.5,
+     "z": -8.5
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/entry-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "6b2fbfce-0f8e-5e28-8803-e0f511d73468",
+   "name": "Gate look 5 exit rim",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 9,
+     "z": 22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Outline",
+     "properties": {
+      "size": {
+       "x": 1.6,
+       "y": 0,
+       "z": 1.6
+      },
+      "colour": {
+       "x": 0.1,
+       "y": 0.45,
+       "z": 0.5
+      },
+      "inner": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "854d6497-f2e9-51e2-999c-f96a3c66fb4e",
+   "name": "Gate look 5 exit column",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 9.05,
+     "z": 22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-column.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fc5b3e37-262f-551f-9618-9c3f1e4c0287",
+   "name": "Gate look 5 exit rings",
+   "localTransform": {
+    "position": {
+     "x": 0,
+     "y": 9,
+     "z": 22
+    },
+    "rotationEulerDegrees": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "scale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "components": [
+    {
+     "type": "ImpulseArena.Prop",
+     "properties": {
+      "model": "gates/exit-rings.obj",
+      "solid": false,
+      "half": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     }
+    }
+   ]
   }
  ]
 }

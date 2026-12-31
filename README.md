@@ -37,7 +37,7 @@ Add `--into <folder>` to install it in a packaged game as well. Gun Game starts 
 | Mod | What it is |
 |---|---|
 | `gungame` | Gun Game and Bounty, eleven guns, The Lineup and the Shooting Range. The example for everything a mod can do |
-| `legacy` | Where the game began: the first two soldiers and Midway V1. Only for the player who has it: nobody else ever needs it |
+| `legacy` | Where the game began: Midway V1 as it first looked. Everyone on that map is one of the first two soldiers, for that match only. Only for the player who has it: the map brings all it needs to whoever joins |
 | `quaketestconversions` | Two openly licensed Quake-family maps made with the Arena Editor's importer: Torture Pit (BSD 3-clause) and Fuse (GPL 3 or later) |
 
 `python tools/test.py gungame` builds a mod and plays its `tests/`.

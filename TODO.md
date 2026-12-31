@@ -41,3 +41,13 @@ The game reads the raw manifest and offers missing official mods in MODS. See `R
 D1 to D6 once the repository has an address, then the tutorial.
 
 - [ ] Publish Quake Test Conversions 0.2.0 once the main game supports its map components, including ImpulseArena.Hurt. The listed 0.1.0 release uses the earlier maps.
+
+## Legacy 2.1.0
+
+Midway V1 as it first looked, with everyone a first soldier on that map alone. The source is here; players still have 2.0.0.
+
+- [ ] Wait for a game release that has "Original props and Legacy Midway" in it. Older games refuse the new map.
+- [ ] In `manifest/legacy.json` set `category` to `maps` and `about` to: "Where Impulse Arena began: Midway V1, the first map made for the game, as it first looked. Everyone who plays it is one of the first two soldiers, for that match only."
+- [ ] Update 2.0.0 to 2.1.0 in a released game, on a profile that has Legacy on, and check a normal map before and after.
+- [ ] Publish 2.1.0 with `python tools/release.py publish legacy`.
+- [ ] Drop `mods/legacy/tools/settle-models.py` once the engine has LIB-12.

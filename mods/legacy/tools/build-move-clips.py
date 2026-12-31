@@ -9,7 +9,7 @@
 import json, math, struct
 from pathlib import Path
 
-dest = Path(__file__).resolve().parents[1] / 'characters'
+dest = Path(__file__).resolve().parents[1] / 'maps/midway/characters'
 SIDE = .6
 BASES = dict(Run='Run', Crouch='CrouchWalk')
 MADE = [f'{p}{d}' for p in BASES for d in ('Back', 'Left', 'Right')]

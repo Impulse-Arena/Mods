@@ -9,7 +9,7 @@ import json, struct
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-source_dir = dest = root / 'characters'
+source_dir = dest = root / 'maps/midway/characters'
 dest.mkdir(parents=True, exist_ok=True)
 
 PIECES = {  # piece: (bones, mass kg)

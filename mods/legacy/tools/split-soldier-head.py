@@ -8,7 +8,7 @@
 import json, struct
 from pathlib import Path
 
-dest = Path(__file__).resolve().parents[1] / 'characters'
+dest = Path(__file__).resolve().parents[1] / 'maps/midway/characters'
 
 
 def read(path):

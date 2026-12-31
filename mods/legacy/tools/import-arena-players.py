@@ -5,7 +5,7 @@ from mathutils import Vector
 mod=Path(__file__).resolve().parents[1]
 root=Path(__import__('os').environ.get('IMPULSE_ARENA') or mod.parents[2]/'ImpluseArena')
 source=root/'artifacts/asset-import/low-poly-soldier/low_poly_soldier'
-dest=mod/'characters'; dest.mkdir(parents=True,exist_ok=True)
+dest=mod/'maps/midway/characters'; dest.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(source/'soldier.blend'),load_ui=False,use_scripts=False)
 bpy.context.view_layer.update()
 for image in bpy.data.images:
