@@ -15,6 +15,7 @@ In the game, open **MODS > BROWSE**, choose one and press **INSTALL**. The game 
 | Mod | What it is |
 |---|---|
 | Gun Game | Every frag moves you up a gun. Eleven guns, The Lineup and the Shooting Range |
+| Hunting Packs | Bots that play as a team: they call out enemies, share out jobs and answer each other |
 | Legacy | Where the game began: the first two soldiers and Midway V1 |
 | Quake Test Conversions | Torture Pit and Fuse, two openly licensed Quake-family maps |
 
@@ -56,7 +57,7 @@ We play it, and merging the pull request puts it in the game for everyone. [CONT
 
 ## Something wrong?
 
-For a mod in the list, open an issue on its author's repository. For Gun Game, Legacy, Quake Test Conversions or the list itself, [open one here](https://github.com/Impulse-Arena/Mods/issues).
+For a mod in the list, open an issue on its author's repository. For Gun Game, Hunting Packs, Legacy, Quake Test Conversions or the list itself, [open one here](https://github.com/Impulse-Arena/Mods/issues).
 
 ## Licence
 
@@ -64,7 +65,7 @@ You may copy, change and share what we made here, Gun Game included, and use it 
 
 | What | Licence |
 |---|---|
-| The tools, examples and guides, and our own work in Gun Game and Legacy | [MIT](LICENSE), unless a notice beside the files says otherwise |
+| The tools, examples and guides, and our own work in Gun Game, Hunting Packs and Legacy | [MIT](LICENSE), unless a notice beside the files says otherwise |
 | Gun Game's guns, targets and sounds, by us, Kenney and others | [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Sources are in the notices for the [guns](mods/gungame/guns/NOTICE.md), [targets](mods/gungame/maps/range/NOTICE.md) and [sounds](mods/gungame/sfx/NOTICE.md) |
 | Legacy's soldiers, from a pack by Casti_131 | [CC0](mods/legacy/characters/NOTICE.txt) |
 | Torture Pit, by ZungryWare, from LibreQuake | [BSD 3-clause](mods/quaketestconversions/maps/torture-pit/LICENCE.txt) |

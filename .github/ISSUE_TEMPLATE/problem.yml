@@ -1,5 +1,5 @@
 name: Something is wrong
-description: A problem with the list, or with Gun Game, Legacy or Quake Test Conversions
+description: A problem with the list, or with Gun Game, Hunting Packs, Legacy or Quake Test Conversions
 body:
   - type: textarea
     id: what
