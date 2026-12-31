@@ -6,6 +6,7 @@ Maps and mods for Impulse Arena. This is the list the game shows under **MODS > 
 - [Make your own](#make-your-own)
 - [Get it into the game's list](#get-it-into-the-games-list)
 - [Share it without us](#share-it-without-us)
+- [Licence](#licence)
 
 ## Get mods
 
@@ -56,5 +57,19 @@ We play it, and merging the pull request puts it in the game for everyone. [CONT
 ## Something wrong?
 
 For a mod in the list, open an issue on its author's repository. For Gun Game, Legacy, Quake Test Conversions or the list itself, [open one here](https://github.com/Impulse-Arena/Mods/issues).
+
+## Licence
+
+You may copy, change and share what we made here, Gun Game included, and use it in your own mods. It is under the [MIT licence](LICENSE): keep its notice with what you copy. Other people's work keeps the licence they gave it.
+
+| What | Licence |
+|---|---|
+| The tools, examples and guides, and our own work in Gun Game and Legacy | [MIT](LICENSE), unless a notice beside the files says otherwise |
+| Gun Game's guns, targets and sounds, by us, Kenney and others | [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Sources are in the notices for the [guns](mods/gungame/guns/NOTICE.md), [targets](mods/gungame/maps/range/NOTICE.md) and [sounds](mods/gungame/sfx/NOTICE.md) |
+| Legacy's soldiers, from a pack by Casti_131 | [CC0](mods/legacy/characters/NOTICE.txt) |
+| Torture Pit, by ZungryWare, from LibreQuake | [BSD 3-clause](mods/quaketestconversions/maps/torture-pit/LICENCE.txt) |
+| Fuse, by Ferdinand 'cityy' List, from Xonotic | [GPL 3 or later](mods/quaketestconversions/maps/fuse/LICENCE.txt) |
+
+Mods by other authors live in their own repositories, under the licence each author chose. The game itself, and the Impulse Arena name and logo, are not covered.
 
 Looking after this repository? See [MAINTAINING.md](MAINTAINING.md).

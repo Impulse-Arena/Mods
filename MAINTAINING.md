@@ -26,6 +26,10 @@ Building our mods needs a checkout of the game beside this one, or `--game <fold
 
 `"withdrawn": "reason"` on a version, or on the whole entry, hides it from new installations. Existing files are kept.
 
+## Licences
+
+Our own work is under the [MIT licence](LICENSE). When you add someone else's file, record its author, source and licence in a `NOTICE.md` beside it, and update the table in the [README](README.md#licence).
+
 ## Install from source
 
 ```

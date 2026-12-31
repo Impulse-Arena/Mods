@@ -87,4 +87,8 @@ Set `"category": "localisation"`, `"language": "de"` and `"languageName": "Deuts
 - The folder's name and the `id` must be the same.
 - **MODS** shows a mod it cannot load, with the reason.
 
+## Starting from one of ours
+
+You may copy from the starter mod and [Gun Game](../mods/gungame) into your own mod, under the [licence](../README.md#licence). Give it an `id` and title of its own.
+
 Finished? [Submit it](../CONTRIBUTING.md).

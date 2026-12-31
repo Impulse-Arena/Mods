@@ -6,6 +6,7 @@ Your mod stays in your own GitHub repository, with its zip on a release there. A
 
 - It runs in the current game and you have played it.
 - You made everything in it, or have the right to share it. Name other people's work and its licence in a `CREDITS.txt` or `NOTICE.md` in the mod.
+- Your repository says what licence your own work is under. The choice is yours, and submitting it here does not change it.
 - Its `id` is not taken: look in [`manifest/`](manifest). It is up to 32 of `a-z 0-9 _ -`, and it can never change.
 - It has no adult content. The game does not offer that from a list yet. A mod with adult content must say `"mature": true` in `mod.json`, and players can still unpack it by hand.
 - The zip is at most 256 MiB.
