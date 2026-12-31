@@ -1,0 +1,7 @@
+{
+  "modifiers": [
+    { "id": "heavyboots", "title": "HEAVY BOOTS", "hint": "TWICE THE PULL, SHORTER JUMPS",
+      "set": { "gravity": 2, "jumpSpeed": 0.9 },
+      "amount": { "of": "gravity", "min": 1.25, "max": 3, "label": "GRAVITY" } }
+  ]
+}

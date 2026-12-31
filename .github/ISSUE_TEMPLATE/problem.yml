@@ -1,0 +1,10 @@
+name: Something is wrong
+description: A problem with the list, or with Gun Game, Legacy or Quake Test Conversions
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "Which mod and version, what you did, and what you expected." }
+    validations: { required: true }
+  - type: input
+    id: game
+    attributes: { label: Game version, description: It is at the bottom of the main menu., placeholder: "v0.1.0 build 156" }

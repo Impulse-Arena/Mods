@@ -1,0 +1,29 @@
+name: Submit a mod or map
+description: Ask for your mod or map to be in the game's list
+title: "Mod: "
+body:
+  - type: markdown
+    attributes:
+      value: The steps are in [CONTRIBUTING.md](https://github.com/Impulse-Arena/Mods/blob/main/CONTRIBUTING.md). Open this first, then the pull request.
+  - type: input
+    id: name
+    attributes: { label: Name and id, placeholder: "My Mod (mymod)" }
+    validations: { required: true }
+  - type: textarea
+    id: about
+    attributes: { label: What it does, description: A picture or a clip helps. }
+    validations: { required: true }
+  - type: input
+    id: repository
+    attributes: { label: Your repository, placeholder: "https://github.com/you/mymod" }
+  - type: textarea
+    id: credits
+    attributes: { label: Other people's work in it, description: "What it is, who made it, and its licence. Write None if it is all yours." }
+    validations: { required: true }
+  - type: checkboxes
+    id: sure
+    attributes:
+      label: Before you submit
+      options:
+        - { label: I made everything in it or have the right to share it, required: true }
+        - { label: It has no adult content, required: true }
