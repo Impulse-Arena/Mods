@@ -56,6 +56,18 @@
    ]
   },
   {
+   "id": "packs",
+   "kind": "mod",
+   "title": "Hunting Packs",
+   "author": "Impulse Arena",
+   "about": "Bots that play as a team. They call out the enemies they see, share out jobs and come to each other's help, in Team Deathmatch and Capture the Flag. Calls take a moment and can come too late. Optional: whoever hosts the match does extra work for every bot. Standard bots are unchanged.",
+   "repository": "Impulse-Arena/Mods",
+   "mature": false,
+   "approved": "2026-12-31",
+   "category": "arenas",
+   "versions": []
+  },
+  {
    "id": "quaketestconversions",
    "kind": "mod",
    "title": "Quake Test Conversions",

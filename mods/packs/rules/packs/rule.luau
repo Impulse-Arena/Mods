@@ -1,57 +1,57 @@
 --!strict
--- HUNTING PACKS, the Packs mod's rule script (docs/MODS.md, "Bots"): a worked example of a mod rewriting what bots do.
--- The game still moves them, aims for them and decides when they shoot; this script only takes where they go.
---
--- Each side's bots share what they know. While any of them has seen, heard or been told of an enemy in the last few
--- seconds (botThink's sees and knows: only what the bots themselves perceive, never where everyone really is), the
--- side's bots take the freshest and close on it together, spread round it so they come at it from more than one side.
--- With nobody to hunt, the script hands the goal back and the bots play as the game would have them.
+-- HUNTING PACKS: bots of a side talk to each other. radio.luau has what they say and do about it; this carries it to and
+-- from the game. The game still moves, aims and fires them, and keeps every flag job. A bot with no order plays exactly
+-- as it does without this mod.
+local radio = require("radio")
 
-local FRESH = 6        -- seconds a sighting is worth hunting
-local RING = 5         -- metres round the quarry the pack spreads to
+local HOLD = 1.5     -- seconds an order stands unless it is given again: a script that stopped leaves nobody led about
+local BOMB = 24      -- seconds from a bomb button to the all clear, when bots have a bunker to get to
+local WORDS = { contact = "%s: ENEMY SEEN", help = "%s: NEED HELP" }
 
 local rules = {}
-local hunting: { [number]: boolean } = {}
+local state = radio.new(nil)
+local teams = 0
+local text = false
+local names: { [number]: string } = {}
+local shown: { [number]: number } = {}
 
-function rules.start(_e)
-	hunting = {}
-	-- Hear about every bot without taking anything yet.
-	rivet.emit("arena.botControl", { parts = { "listen" }, on = true })
+local function clear(team: number)
+	if shown[team] then
+		shown[team] = nil
+		rivet.emit("arena.readout", { team = team, text = "" })
+	end
 end
 
+function rules.start(e)
+	state = radio.new(e.mode)
+	teams = e.teams or 0
+	text = e.settings ~= nil and e.settings.radio == "on"
+	names, shown = {}, {}
+	-- To hear what each bot perceives, side by side, so that one who joins later is heard too. Nothing is taken over.
+	for team = 0, teams - 1 do rivet.emit("arena.botControl", { team = team, parts = { "listen" }, on = true }) end
+end
+
+function rules.flag(e) radio.flag(state, e.action, e.player, e.flagTeam) end
+function rules.kill(e) radio.fell(state, e.victim) end
+function rules.playerLeft(e) radio.left(state, e.player) end
+function rules.press(e) radio.hush(state, e.time + BOMB) end
+
 function rules.botThink(e)
-	local quarry: { [number]: { at: { number }, age: number } } = {}
-	local packs: { [number]: { any } } = {}
-	for _, b in ipairs(e.bots) do
-		if b.alive and (b.team == 0 or b.team == 1) then
-			packs[b.team] = packs[b.team] or {}
-			table.insert(packs[b.team], b)
-			local best = quarry[b.team]
-			for _, s in ipairs(b.sees) do
-				if s.enemy and (best == nil or best.age > 0) then best = { at = s.at, age = 0 } end
-			end
-			for _, k in ipairs(b.knows) do
-				if k.enemy and k.age < FRESH and (best == nil or k.age < best.age) then best = { at = k.at, age = k.age } end
-			end
-			quarry[b.team] = best
+	for _, b in ipairs(e.bots) do names[b.id] = b.name end
+	local orders, calls = radio.think(state, e.time, e.bots)
+	for _, o in ipairs(orders) do
+		if o.at then
+			rivet.emit("arena.botGoal", { player = o.player, at = o.at, deadline = HOLD })
+		else
+			rivet.emit("arena.botGoal", { player = o.player, clear = true })
 		end
 	end
-	for team = 0, 1 do
-		local q, pack = quarry[team], packs[team]
-		if q ~= nil and pack ~= nil then
-			if not hunting[team] then
-				hunting[team] = true
-				rivet.emit("arena.botControl", { team = team, parts = { "goal" }, on = true })
-			end
-			for i, b in ipairs(pack) do
-				local a = (i / #pack) * math.pi * 2
-				rivet.emit("arena.botDo", { player = b.id, goal = { q.at[1] + math.cos(a) * RING, q.at[2], q.at[3] + math.sin(a) * RING } })
-			end
-		elseif hunting[team] then
-			hunting[team] = false
-			rivet.emit("arena.botControl", { team = team, parts = { "goal" }, on = false })
-		end
+	if not text then return end
+	for _, c in ipairs(calls) do
+		shown[c.team] = e.time + 3
+		rivet.emit("arena.readout", { team = c.team, text = string.format((WORDS :: any)[c.kind], names[c.from] or "BOT") })
 	end
+	for team, till in pairs(shown) do if e.time >= till then clear(team) end end
 end
 
 return rules

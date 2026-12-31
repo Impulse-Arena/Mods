@@ -1,8 +1,8 @@
-// The Packs mod's modifier (docs/MODS.md). HUNTING PACKS is the mod's rule script (mods/packs/rules/packs, cooked by
-// tools/pack-mods.py): it takes where each side's bots go, from what they have seen, and leaves the rest to the game.
+// HUNTING PACKS is the mod's rule script (rules/packs). It reads what each bot perceives and answers with orders the
+// game's own bots weigh, so it is offered only in the modes where that has been tried.
 {
   "modifiers": [
-    { "id": "packs", "title": "HUNTING PACKS", "hint": "BOTS SHARE WHAT THEY SEE AND HUNT TOGETHER",
-      "rule": "script:packs", "modes": ["tdm"] }
+    { "id": "packs", "title": "HUNTING PACKS", "hint": "BOTS OF A SIDE CALL OUT ENEMIES AND ANSWER EACH OTHER",
+      "rule": "script:packs", "modes": ["tdm", "ctf"] }
   ]
 }

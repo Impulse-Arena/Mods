@@ -1,0 +1,12 @@
+{
+  "about": "Capture the flag with the mod on",
+  "map": "midwayv3",
+  "mode": "ctf",
+  "mutators": ["packs"],
+  "bots": 6,
+  "players": 0,
+  "steps": [
+    {"play": 90},
+    {"expect": {"mutators": ["packs"], "frags": {"min": 4}}}
+  ]
+}
