@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>On screen and in the ears, Impulse Arena Luau API</title>
+<title>Messages and audio, Impulse Arena Creator Guide</title>
 <meta name="description" content="Words go through the game&#x27;s translations as whole lines, so keep a sentence in one piece.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -11,16 +11,16 @@
 </head>
 <body>
 <header>
-<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>CREATOR GUIDE</em></a>
 <div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
 <a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
 </header>
 <div class="all">
 <details class="nav" open><summary>Contents</summary><nav>
-<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html" aria-current=page>On screen and in the ears</a><ul><li><a href="#message"><code>message</code></a></li><li><a href="#readout"><code>readout</code></a></li><li><a href="#status"><code>status</code></a></li><li><a href="#alert"><code>alert</code></a></li><li><a href="#say"><code>say</code></a></li><li><a href="#label"><code>label</code></a></li><li><a href="#removelabel"><code>removeLabel</code></a></li><li><a href="#sound"><code>sound</code></a></li><li><a href="#effect"><code>effect</code></a></li><li><a href="#highlight"><code>highlight</code></a></li><li><a href="#shot"><code>shot</code></a></li></ul></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+<ul><li><a href="index.html">Start here</a></li><li><a href="maps.html">Making maps</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">Match and scoring</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html" aria-current=page>Messages and audio</a><ul><li><a href="#message"><code>message</code></a></li><li><a href="#readout"><code>readout</code></a></li><li><a href="#status"><code>status</code></a></li><li><a href="#alert"><code>alert</code></a></li><li><a href="#say"><code>say</code></a></li><li><a href="#label"><code>label</code></a></li><li><a href="#removelabel"><code>removeLabel</code></a></li><li><a href="#sound"><code>sound</code></a></li><li><a href="#effect"><code>effect</code></a></li><li><a href="#highlight"><code>highlight</code></a></li><li><a href="#shot"><code>shot</code></a></li></ul></li><li><a href="objects.html">Scripted objects</a></li><li><a href="works.html">Map objects</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">World events</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
 </nav></details>
 <main>
-<h1>On screen and in the ears</h1>
+<h1>Messages and audio</h1>
 <p>Words go through the game's translations as whole lines, so keep a sentence in one piece.</p>
 <h2 id="message"><code>arena.message</code><a class="here" href="#message" aria-label="Link to this">#</a></h2>
 <p>A banner in the middle of the screen. For everyone, or give <code>player</code> or <code>team</code>, not both. Empty text clears it.</p>

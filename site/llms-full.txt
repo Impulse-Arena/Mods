@@ -1,3 +1,53 @@
+# Making Impulse Arena maps
+
+The Arena Editor makes and imports maps for Impulse Arena. It requires an installed game. Download the Windows editor from the [Mods releases](https://github.com/Impulse-Arena/Mods/releases), extract the entire archive and run `ImpulseArenaEditor.exe`. Choose the game when asked. An editor download may not be available yet; use a version compatible with your game build.
+
+## Start and test
+
+1. Choose NEW MAP for a playable walled arena, or IMPORT A MAP for a `.map` file. Only import work you have the right to use. Imports preserve credits and record conversion limitations in `REPORT.md`.
+2. Choose EDIT. Shape floors, walls and ramps with brushes and place game entities from the Impulse Arena categories. Save before external tools change the scene; do not edit the same scene in two programs at once.
+3. Run Check for Problems (F7) and resolve reported issues. Run Map saves and plays a preview; F5 plays from the editor. Use PLAY in the first window to put the finished map in the game and start a match with bots.
+4. Source maps live under `Documents/Impulse Arena Maps/maps/<id>/`. A finished map is a `.rivetpak` in the game's `community/maps/`. Keep the source folder to edit later. The folder ID uses lowercase letters, digits, hyphens or underscores, at most 32 characters.
+
+## Map data and features
+
+`map.rivetscene` is JSON containing entities, transforms, brushes and components. Positions use metres, Y is up, and north is negative Z. An entity's `localTransform.position` has `x`, `y`, `z`; component properties belong to its `type`. Brush size is the full size and its position is its centre. Start from an editor-created scene or a working example, preserve its structure and IDs, and inspect actual existing entities rather than inventing a scene format.
+
+The [component schemas](https://impulse-arena.github.io/Mods/map-schemas.json) list available Impulse Arena component names, properties, types and enumerated values. A schema describes structure, not every gameplay constraint or default. Check the editor and game for validation and behaviour.
+
+- **Layout:** brushes make collision floors, walls and ramps; props, trees and boulders add scenery. Materials and light are configured on the map. Landscape scatter is visual, not collision.
+- **Players and modes:** place at least two spawns above solid floor. Team modes need appropriate team spawns: 0 is BLUE and 1 is RED. Flags, Onslaught cores and control points, and Nuclear Football settings supply mode-specific objectives. Check mode availability and placement with validation.
+- **Movement:** jump pads launch players; teleporters link to exit entities. Select a teleporter's Exit in the inspector after placing the exit. One-way fields and ground surfaces change traversal.
+- **Bots:** navigation follows walkable floors. Add directed Bot Links for jumps and drops, and optional Bot Place, Bot Snipe, Bot Approach and Bot Cover hints. A double jump link has `jump` and `double` true; add a separate reverse link if needed.
+- **Interactive works:** movers make doors and lifts; triggers, lamps, sounds, effects, push and hurt volumes can be linked or controlled by scripts. Give script-controlled components their own nonempty `name` property. A Volume with a name can define a script zone.
+- **Presentation:** place lamps and cameras and configure sky, music and materials. Check the running game for its final lighting, materials, collision and scripts; the editor viewport is an authoring view.
+
+The map's `ImpulseArena.Map` component holds settings such as title, author, player count, sky, materials and script. Some settings require editing JSON with the scene closed. The schema is the field reference; begin from a working map and change only understood fields.
+
+## Practical map objects
+
+### Teleporter
+
+Place a Teleporter where players enter, and a Teleport Exit at a safe destination above a floor. Select the Teleporter and choose that exit in its `Exit` reference in the inspector. Turn the exit to set its facing; options include `twoWay`, `fixedExit` and the destination `view`. Check the approach and landing with F7 and play the map. A named teleporter can also be controlled by a script; see [Map objects](https://impulse-arena.github.io/Mods/works.html).
+
+### Vehicle
+
+Place a Vehicle entity on open, level ground with room to enter and drive away. Turn it around Y to set its heading. The `kind` may be omitted or set to `buggy`: the Kestrel is the available vehicle. Set `lights` to `auto`, `on` or `off`. Save, validate and play to check the vehicle and its clearance.
+
+### Door and trigger
+
+Create a mover for the door and give its `ImpulseArena.Mover` component a unique `name`. Place a Trigger and use its inspector references to connect it to the object it should operate. Choose the mover's motion and trigger action, then validate and play the result. A script can operate a named mover using `arena.mover`; see [Map objects](https://impulse-arena.github.io/Mods/works.html).
+
+## Luau and AI assistants
+
+Choose SCRIPT to set up a map script and its editor support. The [Luau reference](https://impulse-arena.github.io/Mods/index.html) documents commands and callbacks; [everything in one file](https://impulse-arena.github.io/Mods/llms-full.txt) combines this guide and that reference. Scripts run on the match authority. Use real entity names and positions, and do not invent commands or properties. The map script's `uses` list declares capabilities; the editor's pack step adds commands it detects.
+
+For an assistant making geometry as well as scripts, give it the map folder, this guide and the schema. It should inspect the scene and a working example, make a backup, close the scene in the editor before editing JSON, and validate and play the result. The SCRIPT starter instructions are deliberately conservative about editing a scene that may be open. `.api/test.cmd`, when provided by SCRIPT, tests script execution with bots; it does not prove interactive use, visual quality or multiplayer behaviour.
+
+Map files and any imported textures, models, sounds and licences needed by them must be included when cooking. Check imported rights and credits before sharing. For a catalogue submission, see the [Mods repository](https://github.com/Impulse-Arena/Mods).
+
+---
+
 # Writing a script for this Impulse Arena map
 
 Instructions for an AI assistant, and for anyone else. Impulse Arena is a fast first-person arena shooter. This folder is one map, and `main.luau` is its script, written in Luau. The script runs on the match's server and decides rules: zones, scores, things to carry, doors, bots, messages.
@@ -215,7 +265,7 @@ Every command a script can give and every callback it can hear, for map and rule
 
 - [Set up your editor](#set-up-your-editor)
 - [How a script works](#how-a-script-works)
-- Commands: [the match](#the-match), [players](#players), [guns and power-ups](#guns-and-power-ups), [on screen and in the ears](#on-screen-and-in-the-ears), [things a script makes](#things-a-script-makes), [things the map places](#things-the-map-places), [vehicles](#vehicles), [bots](#bots), [shelters and the button](#shelters-and-the-button)
+- Commands: [match and scoring](#match-and-scoring), [players](#players), [guns and power-ups](#guns-and-power-ups), [messages and audio](#messages-and-audio), [scripted objects](#scripted-objects), [map objects](#map-objects), [vehicles](#vehicles), [bots](#bots), [world events](#world-events)
 - [Callbacks](#callbacks)
 - [Shapes](#shapes)
 
@@ -281,7 +331,7 @@ return rules
 
 A script may use 16 MB of memory, give 512 commands in one callback, and take 20 milliseconds of a step together with the match's other scripts. One that keeps going over its time is stopped.
 
-## The match
+## Match and scoring
 
 The clock, the score and who wins. SCRIPTED is the mode a map's own script runs as a game of its own.
 
@@ -656,7 +706,7 @@ arena.spawnWeapon({gun = "rifle", at = {3, 1, 6}, amount = 12, max = 40, initial
 | `triggerId` | `string` | Hides it until `arena.setEnabled` with kind "pickup" and this id. Up to 64 characters. |
 | `vehiclePickup` | `boolean` | Somebody in a vehicle can take it too. Default: false. |
 
-## On screen and in the ears
+## Messages and audio
 
 Words go through the game's translations as whole lines, so keep a sentence in one piece.
 
@@ -822,7 +872,7 @@ arena.shot({at = {0, 2, 0}, radius = 20, seconds = 3, speed = 10})
 | `seconds` | `number` | **Required.** For how long. 0.2 to 10, or an error. |
 | `speed` | `number` | How fast what it shows spreads, metres a second. 0 to 200, or an error. Default: 0. |
 
-## Things a script makes
+## Scripted objects
 
 Each has an `id` of your own, up to 64 characters. Making one again under the same id replaces it. It belongs to the script that made it: give `shared=true` to let other scripts change it.
 
@@ -1077,7 +1127,7 @@ arena.setEnabled({kind = "item", id = "core", enabled = false})
 | `id` | `string` | **Required.** Its id. Up to 64 characters. |
 | `enabled` | `boolean` | **Required.** On or off. Drop a carried item before switching it off. |
 
-## Things the map places
+## Map objects
 
 Doors, lamps, sounds, effects, wind, lava, teleporters and triggers, by the name they have in the Arena Editor. Every one of that name answers. A name nothing has stops the script.
 
@@ -1318,9 +1368,9 @@ arena.removeBotHint({id = "nest"})
 |---|---|---|
 | `id` | `string` | **Required.** Its id. Up to 64 characters. |
 
-## Shelters and the button
+## World events
 
-For maps with Bunker and BombButton pieces, such as Midway.
+Shelter and button events for maps with Bunker and BombButton pieces, such as Midway.
 
 ### `arena.button`
 
@@ -1670,7 +1720,7 @@ Ten times a second, just before `tick`, while you control part of a bot (`arena.
 | `time` | `number` | Seconds since the match began. |
 | `bots` | list of [`Bot`](#bot) | Each bot you control part of. |
 
-### Shelters and the button: callbacks
+### World events: callbacks
 
 #### `press`
 

@@ -17,6 +17,14 @@ For the people who run the list and release the mods whose source is here. To su
 
 Building our mods needs a checkout of the game beside this one, or `--game <folder>`.
 
+## Releasing the Arena Editor
+
+The editor is a separate Windows application, not a mod or a catalogue entry. Build it in the private game checkout with `scripts/build-editor.ps1` (or the game's packaged build with `-Editor`), with checks enabled. Use a clean, reviewed game revision and record the game and engine revisions and compatible game build in release notes. The standalone editor script stamps the latest recorded game build even when built from newer source; make sure the stamp accurately identifies the tested game before release. Test the resulting editor with that packaged game, including New Map, validation and Play.
+
+ZIP the entire resulting `build/ImpulseArenaEditor/` directory, preserving its executables, `data`, README and `licences`. Do not redistribute only the launcher. Some third-party licences require source archives in `licences`; retain everything the packaging script supplies and review licence obligations before distribution. The game and editor source remain in the private checkout; the generated archive is not committed here.
+
+Create a distinct GitHub release tag such as `editor-v0.1.0-build-123` in this repository and attach the ZIP plus a SHA-256 checksum file. Include compatibility, installation, and changes in the notes. Sign the binaries with a trusted Windows code-signing certificate if available, and verify the uploaded archive and checksum. Use a draft for review, then publish. Do not use the mod release tool or add the executable to `manifest.json`: downloadable mods prohibit executables. GitHub's automatically generated source archives contain this public Mods repository at the tag, not the private game/editor source. Publishing an executable still exposes it to inspection and reverse engineering.
+
 ## Reviewing a submission
 
 1. The check on the pull request is green, and it changes only its own `manifest/<id>.json` and `manifest.json`.

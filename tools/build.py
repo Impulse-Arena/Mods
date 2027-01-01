@@ -21,11 +21,19 @@ ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,31}')
 VERSION = re.compile(r'\d+\.\d+\.\d+')
 
 
+def game_requirements(data):
+    if 'minGameVersion' in data and (not isinstance(data['minGameVersion'], str) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', data['minGameVersion']) or any(int(n) > 4294967295 for n in data['minGameVersion'].split('.'))):
+        raise SystemExit('minGameVersion must be three numeric components, for example 0.1.0')
+    if 'minGameBuild' in data and (type(data['minGameBuild']) is not int or not 0 < data['minGameBuild'] <= 18446744073709551615):
+        raise SystemExit('minGameBuild must be a positive integer')
+
+
 def info(mod):
     if not ID.fullmatch(mod): raise SystemExit(f'Invalid mod id {mod}')
     path = ROOT / 'mods' / mod / 'mod.json'
     if not path.is_file(): raise SystemExit(f'No mod at {path}')
     data = json.loads(path.read_text(encoding='utf-8-sig'))
+    game_requirements(data)
     if data.get('id') != mod: raise SystemExit(f'{path}: id must be {mod}')
     if not VERSION.fullmatch(data.get('version', '')): raise SystemExit(f'{path}: version must be like 1.2.3')
     return data

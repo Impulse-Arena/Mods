@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The match, Impulse Arena Luau API</title>
+<title>Match and scoring, Impulse Arena Creator Guide</title>
 <meta name="description" content="The clock, the score and who wins. SCRIPTED is the mode a map&#x27;s own script runs as a game of its own.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -11,16 +11,16 @@
 </head>
 <body>
 <header>
-<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>CREATOR GUIDE</em></a>
 <div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
 <a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
 </header>
 <div class="all">
 <details class="nav" open><summary>Contents</summary><nav>
-<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html" aria-current=page>The match</a><ul><li><a href="#timer"><code>timer</code></a></li><li><a href="#scoring"><code>scoring</code></a></li><li><a href="#score"><code>score</code></a></li><li><a href="#win"><code>win</code></a></li><li><a href="#winner"><code>winner</code></a></li><li><a href="#reset"><code>reset</code></a></li><li><a href="#ring"><code>ring</code></a></li></ul></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+<ul><li><a href="index.html">Start here</a></li><li><a href="maps.html">Making maps</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html" aria-current=page>Match and scoring</a><ul><li><a href="#timer"><code>timer</code></a></li><li><a href="#scoring"><code>scoring</code></a></li><li><a href="#score"><code>score</code></a></li><li><a href="#win"><code>win</code></a></li><li><a href="#winner"><code>winner</code></a></li><li><a href="#reset"><code>reset</code></a></li><li><a href="#ring"><code>ring</code></a></li></ul></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">Messages and audio</a></li><li><a href="objects.html">Scripted objects</a></li><li><a href="works.html">Map objects</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">World events</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
 </nav></details>
 <main>
-<h1>The match</h1>
+<h1>Match and scoring</h1>
 <p>The clock, the score and who wins. SCRIPTED is the mode a map's own script runs as a game of its own.</p>
 <h2 id="timer"><code>arena.timer</code><a class="here" href="#timer" aria-label="Link to this">#</a></h2>
 <p>Sets how much time is left. Only in SCRIPTED; other modes ignore it.</p>

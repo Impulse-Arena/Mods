@@ -5,7 +5,7 @@ Every command a script can give and every callback it can hear, for map and rule
 
 - [Set up your editor](#set-up-your-editor)
 - [How a script works](#how-a-script-works)
-- Commands: [the match](#the-match), [players](#players), [guns and power-ups](#guns-and-power-ups), [on screen and in the ears](#on-screen-and-in-the-ears), [things a script makes](#things-a-script-makes), [things the map places](#things-the-map-places), [vehicles](#vehicles), [bots](#bots), [shelters and the button](#shelters-and-the-button)
+- Commands: [match and scoring](#match-and-scoring), [players](#players), [guns and power-ups](#guns-and-power-ups), [messages and audio](#messages-and-audio), [scripted objects](#scripted-objects), [map objects](#map-objects), [vehicles](#vehicles), [bots](#bots), [world events](#world-events)
 - [Callbacks](#callbacks)
 - [Shapes](#shapes)
 
@@ -71,7 +71,7 @@ return rules
 
 A script may use 16 MB of memory, give 512 commands in one callback, and take 20 milliseconds of a step together with the match's other scripts. One that keeps going over its time is stopped.
 
-## The match
+## Match and scoring
 
 The clock, the score and who wins. SCRIPTED is the mode a map's own script runs as a game of its own.
 
@@ -446,7 +446,7 @@ arena.spawnWeapon({gun = "rifle", at = {3, 1, 6}, amount = 12, max = 40, initial
 | `triggerId` | `string` | Hides it until `arena.setEnabled` with kind "pickup" and this id. Up to 64 characters. |
 | `vehiclePickup` | `boolean` | Somebody in a vehicle can take it too. Default: false. |
 
-## On screen and in the ears
+## Messages and audio
 
 Words go through the game's translations as whole lines, so keep a sentence in one piece.
 
@@ -612,7 +612,7 @@ arena.shot({at = {0, 2, 0}, radius = 20, seconds = 3, speed = 10})
 | `seconds` | `number` | **Required.** For how long. 0.2 to 10, or an error. |
 | `speed` | `number` | How fast what it shows spreads, metres a second. 0 to 200, or an error. Default: 0. |
 
-## Things a script makes
+## Scripted objects
 
 Each has an `id` of your own, up to 64 characters. Making one again under the same id replaces it. It belongs to the script that made it: give `shared=true` to let other scripts change it.
 
@@ -867,7 +867,7 @@ arena.setEnabled({kind = "item", id = "core", enabled = false})
 | `id` | `string` | **Required.** Its id. Up to 64 characters. |
 | `enabled` | `boolean` | **Required.** On or off. Drop a carried item before switching it off. |
 
-## Things the map places
+## Map objects
 
 Doors, lamps, sounds, effects, wind, lava, teleporters and triggers, by the name they have in the Arena Editor. Every one of that name answers. A name nothing has stops the script.
 
@@ -1108,9 +1108,9 @@ arena.removeBotHint({id = "nest"})
 |---|---|---|
 | `id` | `string` | **Required.** Its id. Up to 64 characters. |
 
-## Shelters and the button
+## World events
 
-For maps with Bunker and BombButton pieces, such as Midway.
+Shelter and button events for maps with Bunker and BombButton pieces, such as Midway.
 
 ### `arena.button`
 
@@ -1460,7 +1460,7 @@ Ten times a second, just before `tick`, while you control part of a bot (`arena.
 | `time` | `number` | Seconds since the match began. |
 | `bots` | list of [`Bot`](#bot) | Each bot you control part of. |
 
-### Shelters and the button: callbacks
+### World events: callbacks
 
 #### `press`
 

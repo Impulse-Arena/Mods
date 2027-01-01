@@ -23,6 +23,14 @@ To install one by hand, unpack its zip into `community/mods/<id>/` in the game's
 
 ## Make your own
 
+### Make a map
+
+The Arena Editor creates and imports maps for the installed game. See the [map creation guide](https://impulse-arena.github.io/Mods/maps.html) and [editor releases](https://github.com/Impulse-Arena/Mods/releases). An editor download may not be available yet. Extract the complete editor ZIP and run `ImpulseArenaEditor.exe`; its companion tools, data and licences must stay beside it.
+
+For an AI assistant, the [combined map and Luau guide](https://impulse-arena.github.io/Mods/llms-full.txt) describes the workflow and the [component schemas](https://impulse-arena.github.io/Mods/map-schemas.json) specify supported map fields.
+
+### Make a mod
+
 A mod is a folder with a `mod.json` that says what it is, and whatever it adds beside it. The quickest start is the one in [`examples/heavyboots`](examples/heavyboots): two small text files that add a mutator.
 
 1. Copy `examples/heavyboots` to `community/mods/mymod` in the game's folder.

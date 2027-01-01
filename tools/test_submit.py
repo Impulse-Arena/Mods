@@ -31,6 +31,19 @@ class Submissions(unittest.TestCase):
         (self.mod / 'lang').mkdir(); (self.mod / 'lang/de.json').write_text('{}'); self.run_it(self.mod)
         with zipfile.ZipFile(build.BUILD / 'heavyboots-1.0.0.zip') as z: self.assertEqual(z.namelist(), ['lang/de.json', 'mod.json', 'modifiers.json'])
 
+    def test_optional_game_minimums_are_validated_and_packed(self):
+        path = self.mod / 'mod.json'
+        info = json.loads(path.read_text())
+        info.update(minGameVersion='0.1.0', minGameBuild=157)
+        path.write_text(json.dumps(info))
+        self.run_it(self.mod)
+        with zipfile.ZipFile(build.BUILD / 'heavyboots-1.0.0.zip') as archive:
+            self.assertEqual(json.loads(archive.read('mod.json'))['minGameBuild'], 157)
+        for field, value in [('minGameVersion', '1.2'), ('minGameVersion', '4294967296.0.0'), ('minGameBuild', True), ('minGameBuild', 0)]:
+            bad = dict(info, **{field: value})
+            path.write_text(json.dumps(bad))
+            with self.subTest(field=field, value=value), self.assertRaises(SystemExit): self.run_it(self.mod, '--version', '2.0.0')
+
     def test_a_map(self):
         packed = self.root / 'courtyard.rivetpak'; packed.write_bytes(b'map')
         self.run_it(packed, '--version', '1.0.0', '--title', 'Courtyard', '--author', 'You', '--about', 'Small.', repository='you/courtyard')

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making maps, Impulse Arena Creator Guide</title>
+<meta name="description" content="Make and validate Impulse Arena maps with the Arena Editor.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>CREATOR GUIDE</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="maps.html" aria-current=page>Making maps</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">Match and scoring</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">Messages and audio</a></li><li><a href="objects.html">Scripted objects</a></li><li><a href="works.html">Map objects</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">World events</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>Making Impulse Arena maps</h1>
+<p>The Arena Editor makes and imports maps for Impulse Arena. It requires an installed game. Download the Windows editor from the <a href="https://github.com/Impulse-Arena/Mods/releases">Mods releases</a>, extract the entire archive and run <code>ImpulseArenaEditor.exe</code>. Choose the game when asked. An editor download may not be available yet; use a version compatible with your game build.</p>
+<h2 id="start-and-test">Start and test<a class="here" href="#start-and-test" aria-label="Link to this">#</a></h2>
+<ol><li>Choose NEW MAP for a playable walled arena, or IMPORT A MAP for a <code>.map</code> file. Only import work you have the right to use. Imports preserve credits and record conversion limitations in <code>REPORT.md</code>.</li><li>Choose EDIT. Shape floors, walls and ramps with brushes and place game entities from the Impulse Arena categories. Save before external tools change the scene; do not edit the same scene in two programs at once.</li><li>Run Check for Problems (F7) and resolve reported issues. Run Map saves and plays a preview; F5 plays from the editor. Use PLAY in the first window to put the finished map in the game and start a match with bots.</li><li>Source maps live under <code>Documents/Impulse Arena Maps/maps/&lt;id&gt;/</code>. A finished map is a <code>.rivetpak</code> in the game's <code>community/maps/</code>. Keep the source folder to edit later. The folder ID uses lowercase letters, digits, hyphens or underscores, at most 32 characters.</li></ol>
+<h2 id="map-data-and-features">Map data and features<a class="here" href="#map-data-and-features" aria-label="Link to this">#</a></h2>
+<p><code>map.rivetscene</code> is JSON containing entities, transforms, brushes and components. Positions use metres, Y is up, and north is negative Z. An entity's <code>localTransform.position</code> has <code>x</code>, <code>y</code>, <code>z</code>; component properties belong to its <code>type</code>. Brush size is the full size and its position is its centre. Start from an editor-created scene or a working example, preserve its structure and IDs, and inspect actual existing entities rather than inventing a scene format.</p>
+<p>The <a href="map-schemas.json">component schemas</a> list available Impulse Arena component names, properties, types and enumerated values. A schema describes structure, not every gameplay constraint or default. Check the editor and game for validation and behaviour.</p>
+<ul><li><strong>Layout:</strong> brushes make collision floors, walls and ramps; props, trees and boulders add scenery. Materials and light are configured on the map. Landscape scatter is visual, not collision.</li><li><strong>Players and modes:</strong> place at least two spawns above solid floor. Team modes need appropriate team spawns: 0 is BLUE and 1 is RED. Flags, Onslaught cores and control points, and Nuclear Football settings supply mode-specific objectives. Check mode availability and placement with validation.</li><li><strong>Movement:</strong> jump pads launch players; teleporters link to exit entities. Select a teleporter's Exit in the inspector after placing the exit. One-way fields and ground surfaces change traversal.</li><li><strong>Bots:</strong> navigation follows walkable floors. Add directed Bot Links for jumps and drops, and optional Bot Place, Bot Snipe, Bot Approach and Bot Cover hints. A double jump link has <code>jump</code> and <code>double</code> true; add a separate reverse link if needed.</li><li><strong>Interactive works:</strong> movers make doors and lifts; triggers, lamps, sounds, effects, push and hurt volumes can be linked or controlled by scripts. Give script-controlled components their own nonempty <code>name</code> property. A Volume with a name can define a script zone.</li><li><strong>Presentation:</strong> place lamps and cameras and configure sky, music and materials. Check the running game for its final lighting, materials, collision and scripts; the editor viewport is an authoring view.</li></ul>
+<p>The map's <code>ImpulseArena.Map</code> component holds settings such as title, author, player count, sky, materials and script. Some settings require editing JSON with the scene closed. The schema is the field reference; begin from a working map and change only understood fields.</p>
+<h2 id="practical-map-objects">Practical map objects<a class="here" href="#practical-map-objects" aria-label="Link to this">#</a></h2>
+<h3 id="teleporter">Teleporter<a class="here" href="#teleporter" aria-label="Link to this">#</a></h3>
+<p>Place a Teleporter where players enter, and a Teleport Exit at a safe destination above a floor. Select the Teleporter and choose that exit in its <code>Exit</code> reference in the inspector. Turn the exit to set its facing; options include <code>twoWay</code>, <code>fixedExit</code> and the destination <code>view</code>. Check the approach and landing with F7 and play the map. A named teleporter can also be controlled by a script; see <a href="works.html">Map objects</a>.</p>
+<h3 id="vehicle">Vehicle<a class="here" href="#vehicle" aria-label="Link to this">#</a></h3>
+<p>Place a Vehicle entity on open, level ground with room to enter and drive away. Turn it around Y to set its heading. The <code>kind</code> may be omitted or set to <code>buggy</code>: the Kestrel is the available vehicle. Set <code>lights</code> to <code>auto</code>, <code>on</code> or <code>off</code>. Save, validate and play to check the vehicle and its clearance.</p>
+<h3 id="door-and-trigger">Door and trigger<a class="here" href="#door-and-trigger" aria-label="Link to this">#</a></h3>
+<p>Create a mover for the door and give its <code>ImpulseArena.Mover</code> component a unique <code>name</code>. Place a Trigger and use its inspector references to connect it to the object it should operate. Choose the mover's motion and trigger action, then validate and play the result. A script can operate a named mover using <code>arena.mover</code>; see <a href="works.html">Map objects</a>.</p>
+<h2 id="luau-and-ai-assistants">Luau and AI assistants<a class="here" href="#luau-and-ai-assistants" aria-label="Link to this">#</a></h2>
+<p>Choose SCRIPT to set up a map script and its editor support. The <a href="index.html">Luau reference</a> documents commands and callbacks; <a href="llms-full.txt">everything in one file</a> combines this guide and that reference. Scripts run on the match authority. Use real entity names and positions, and do not invent commands or properties. The map script's <code>uses</code> list declares capabilities; the editor's pack step adds commands it detects.</p>
+<p>For an assistant making geometry as well as scripts, give it the map folder, this guide and the schema. It should inspect the scene and a working example, make a backup, close the scene in the editor before editing JSON, and validate and play the result. The SCRIPT starter instructions are deliberately conservative about editing a scene that may be open. <code>.api/test.cmd</code>, when provided by SCRIPT, tests script execution with bots; it does not prove interactive use, visual quality or multiplayer behaviour.</p>
+<p>Map files and any imported textures, models, sounds and licences needed by them must be included when cooking. Check imported rights and credits before sharing. For a catalogue submission, see the <a href="https://github.com/Impulse-Arena/Mods">Mods repository</a>.</p>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

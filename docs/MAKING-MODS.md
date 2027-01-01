@@ -47,11 +47,15 @@ The game runs a rule only from a packed `.rivetpak`, and the tool that packs one
 | `about` | Up to 300 characters |
 | `version` | Three numbers. Raise it with every release |
 | `api` | Always `1` for now |
+| `minGameVersion` | Optional minimum game version, for example `"0.1.0"`. Use only when the mod needs features from that version |
+| `minGameBuild` | Optional minimum game build number, for example `157`. Builds increase even when the version stays the same |
 | `category` | `arenas` (game modes and mutators), `maps`, `skins`, `audio`, `textures`, `localisation` or `other` |
 | `default` | Whether it is on when first installed by hand |
 | `local` | `true` when it changes only the player's own screen or sound. Others in the match then do not need it |
 | `requires` | Mods it needs: `[{ "id": "gungame", "version": "1.1" }]` |
 | `licences` | Other people's work in it: `[{ "title": "...", "author": "...", "licence": "...", "source": "https://..." }]` |
+
+The minimums are independent: when both are supplied, both must be satisfied. Newer packaged games check them when loading the mod and report an unmet requirement. Development builds have no stamped version or build, so cannot compare them. Older game builds do not understand these fields and cannot enforce them. The catalogue does not filter releases by these fields before download. Leave them out if you do not know the minimum; a minimum is not a promise that every later game version is compatible.
 
 ## A mutator
 

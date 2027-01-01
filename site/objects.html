@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Things a script makes, Impulse Arena Luau API</title>
+<title>Scripted objects, Impulse Arena Creator Guide</title>
 <meta name="description" content="Each has an id of your own, up to 64 characters. Making one again under the same id replaces it. It belongs to the script that made it: give shared=true to let other scripts change it.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -11,16 +11,16 @@
 </head>
 <body>
 <header>
-<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>CREATOR GUIDE</em></a>
 <div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
 <a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
 </header>
 <div class="all">
 <details class="nav" open><summary>Contents</summary><nav>
-<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html" aria-current=page>Things a script makes</a><ul><li><a href="#zone"><code>zone</code></a></li><li><a href="#removezone"><code>removeZone</code></a></li><li><a href="#item"><code>item</code></a></li><li><a href="#carry"><code>carry</code></a></li><li><a href="#drop"><code>drop</code></a></li><li><a href="#removeitem"><code>removeItem</code></a></li><li><a href="#target"><code>target</code></a></li><li><a href="#removetarget"><code>removeTarget</code></a></li><li><a href="#rock"><code>rock</code></a></li><li><a href="#removerock"><code>removeRock</code></a></li><li><a href="#cloth"><code>cloth</code></a></li><li><a href="#removecloth"><code>removeCloth</code></a></li><li><a href="#attach"><code>attach</code></a></li><li><a href="#detach"><code>detach</code></a></li><li><a href="#moveobject"><code>moveObject</code></a></li><li><a href="#setenabled"><code>setEnabled</code></a></li></ul></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+<ul><li><a href="index.html">Start here</a></li><li><a href="maps.html">Making maps</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">Match and scoring</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">Messages and audio</a></li><li><a href="objects.html" aria-current=page>Scripted objects</a><ul><li><a href="#zone"><code>zone</code></a></li><li><a href="#removezone"><code>removeZone</code></a></li><li><a href="#item"><code>item</code></a></li><li><a href="#carry"><code>carry</code></a></li><li><a href="#drop"><code>drop</code></a></li><li><a href="#removeitem"><code>removeItem</code></a></li><li><a href="#target"><code>target</code></a></li><li><a href="#removetarget"><code>removeTarget</code></a></li><li><a href="#rock"><code>rock</code></a></li><li><a href="#removerock"><code>removeRock</code></a></li><li><a href="#cloth"><code>cloth</code></a></li><li><a href="#removecloth"><code>removeCloth</code></a></li><li><a href="#attach"><code>attach</code></a></li><li><a href="#detach"><code>detach</code></a></li><li><a href="#moveobject"><code>moveObject</code></a></li><li><a href="#setenabled"><code>setEnabled</code></a></li></ul></li><li><a href="works.html">Map objects</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">World events</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
 </nav></details>
 <main>
-<h1>Things a script makes</h1>
+<h1>Scripted objects</h1>
 <p>Each has an <code>id</code> of your own, up to 64 characters. Making one again under the same id replaces it. It belongs to the script that made it: give <code>shared=true</code> to let other scripts change it.</p>
 <h2 id="zone"><code>arena.zone</code><a class="here" href="#zone" aria-label="Link to this">#</a></h2>
 <p>A box that calls <code>zone</code> when a living player comes in and <code>zoneExit</code> when they leave. Nobody sees it. 32 at most. Give <code>min</code> and <code>max</code>, or <code>volume</code>.</p>

@@ -47,6 +47,7 @@ def main():
         path = item / 'mod.json'
         if not path.is_file(): raise SystemExit(f'No mod.json in {item}')
         info, kind, files, base = json.loads(path.read_text(encoding='utf-8-sig')), 'mod', contents(item), item
+        build.game_requirements(info)
         name = str(info.get('id', ''))
     elif item.suffix == '.rivetpak' and item.is_file():
         info, kind, files, base, name = {'api': 1}, 'map', [item], item.parent, item.stem
