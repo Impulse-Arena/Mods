@@ -1,0 +1,22 @@
+{
+  "about": "Midway V1 plays, puts the first two soldiers on everyone, and its two halls have reflections of their own",
+  "map": "midway",
+  "players": 2,
+  "bots": 2,
+  "client": {
+    "fighters": true,
+    "fighterPieces": [
+      "Male_head", "Male_chest", "Male_hips", "Male_upper_arm_l", "Male_forearm_l", "Male_upper_arm_r",
+      "Male_forearm_r", "Male_thigh_l", "Male_shin_l", "Male_thigh_r", "Male_shin_r", "Female_head",
+      "Female_chest", "Female_hips", "Female_upper_arm_l", "Female_forearm_l", "Female_upper_arm_r", "Female_forearm_r",
+      "Female_thigh_l", "Female_shin_l", "Female_thigh_r", "Female_shin_r"
+    ],
+    "reflections": 2
+  },
+  "steps": [
+    {"play": 2},
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"expect": {"player": 1, "frags": {"min": 1}}},
+    {"play": 1}
+  ]
+}

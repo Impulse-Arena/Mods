@@ -40,7 +40,7 @@ Add `--into <folder>` to install it in a packaged game as well. Gun Game starts 
 | `legacy` | Where the game began: Midway V1 as it first looked. Everyone on that map is one of the first two soldiers, for that match only. Only for the player who has it: the map brings all it needs to whoever joins |
 | `quaketestconversions` | Two openly licensed Quake-family maps made with the Arena Editor's importer: Torture Pit (BSD 3-clause) and Fuse (GPL 3 or later) |
 
-`python tools/test.py gungame` builds a mod and plays its `tests/`.
+`python tools/test.py gungame` builds a mod and plays its `tests/`. A mod is tested here, never by the game: Legacy's are `python tools/test.py legacy`, and check its map, its two soldiers and their pieces.
 
 ## A mod's folder
 
