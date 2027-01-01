@@ -1,0 +1,94 @@
+# Making a mod
+
+A mod is a folder in the game's `community/mods/`, named by its `id`, with a `mod.json` and whatever it adds. The game notices changes while you are in its menus.
+
+## What you can make today
+
+| You want to add | You need |
+|---|---|
+| A mutator that changes numbers such as gravity or speed | A text editor. Copy [`examples/heavyboots`](../examples/heavyboots) |
+| A translation | A text editor: `lang/<code>.json` |
+| Sounds, music or an announcer | Your recordings, in `sfx/`, `music/` or `announcer/` |
+| Guns | Models and `weapons.json`. Read [Gun Game's](../mods/gungame/weapons.json) |
+| Maps | The Arena Editor, a program of its own beside the game. It makes the `.rivetpak` |
+| New rules in Luau, such as a game mode | Not possible with the game alone yet: see below |
+
+**Rule scripts.** The game runs a rule only from a packed `.rivetpak`, and the tool that packs one is not published yet. You can read how they are written in [Gun Game's rules](../mods/gungame/rules). If you have an idea for one, [open an issue](https://github.com/Impulse-Arena/Mods/issues).
+
+## mod.json
+
+```json
+{
+  "id": "mymod",
+  "title": "My Mod",
+  "version": "1.0.0",
+  "author": "You",
+  "about": "One or two sentences on what it does.",
+  "api": 1,
+  "category": "arenas",
+  "default": false
+}
+```
+
+| Field | What it is |
+|---|---|
+| `id` | The folder's name: up to 32 of `a-z 0-9 _ -`. It never changes |
+| `title`, `author` | Up to 40 characters each |
+| `about` | Up to 300 characters |
+| `version` | Three numbers. Raise it with every release |
+| `api` | Always `1` for now |
+| `category` | `arenas` (game modes and mutators), `maps`, `skins`, `audio`, `textures`, `localisation` or `other` |
+| `default` | Whether it is on when first installed by hand |
+| `local` | `true` when it changes only the player's own screen or sound. Others in the match then do not need it |
+| `requires` | Mods it needs: `[{ "id": "gungame", "version": "1.1" }]` |
+| `licences` | Other people's work in it: `[{ "title": "...", "author": "...", "licence": "...", "source": "https://..." }]` |
+
+## A mutator
+
+`modifiers.json` lists the mutators your mod adds. Each number in `set` multiplies the game's own.
+
+```json
+{
+  "modifiers": [
+    { "id": "heavyboots", "title": "HEAVY BOOTS", "hint": "TWICE THE PULL, SHORTER JUMPS",
+      "set": { "gravity": 2, "jumpSpeed": 0.9 },
+      "amount": { "of": "gravity", "min": 1.25, "max": 3, "label": "GRAVITY" } }
+  ]
+}
+```
+
+- `set` takes `gravity`, `jumpSpeed`, `moveSpeed`, `maxSpeed`, `groundAcceleration`, `respawnSeconds`, `fallRespawnSeconds`, `damage`, `blastCooldown`, `explosionImpulse` and `blastImpulse`. `airJumps` is multiplied too, to at most 3 jumps.
+- `amount` is optional. It lets the player step one of those numbers between `min` and `max`.
+- `modes` limits it to some modes, such as `["deathmatch", "tdm"]`.
+- `excludes` names mutators it cannot be played with, such as `["lowgrav"]`.
+
+Everyone in the match needs the mod. Someone who joins without it is asked whether to download it, once it is in a list.
+
+## A translation
+
+Set `"category": "localisation"`, `"language": "de"` and `"languageName": "Deutsch"` in `mod.json`, and put the lines in `lang/de.json`, with the English as the game draws it first:
+
+```json
+{
+  "HEALTH": "GESUNDHEIT",
+  "{0} WINS": "{0} GEWINNT"
+}
+```
+
+`{0}` stands for a name or number. A line you leave out stays in English. Players choose the language under **SETTINGS > GAMEPLAY**.
+
+## Files a mod may hold
+
+`.json .rivetpak .luau .obj .mtl .glb .gltf .bin .png .jpg .jpeg .ktx2 .ogg .wav .mp3 .flac .wgsl .csv .md .txt`, at most 256 MiB and 4096 files. A `menu/` folder may also hold `.js`, `.rivetui` and `.rivetstyle` files for the mod's own page. Anything else, programs included, is refused.
+
+## When it does not show up
+
+- `mod.json` must be directly inside `community/mods/<id>/`, not one folder further down.
+- The folder's name and the `id` must be the same.
+- **MODS** shows a mod it cannot load, with the reason.
+
+## Starting from one of ours
+
+You may copy from the starter mod and [Gun Game](../mods/gungame) into your own mod, under the [licence](../README.md#licence). Give it an `id` and title of its own.
+
+Finished? [Submit it](../CONTRIBUTING.md).

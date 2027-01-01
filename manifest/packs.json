@@ -1,0 +1,22 @@
+{
+  "id": "packs",
+  "kind": "mod",
+  "title": "Hunting Packs",
+  "author": "Impulse Arena",
+  "about": "Bots that play as a team. They call out the enemies they see, share out jobs and come to each other's help, in Team Deathmatch and Capture the Flag. Calls take a moment and can come too late. Optional: whoever hosts the match does extra work for every bot. Standard bots are unchanged.",
+  "repository": "Impulse-Arena/Mods",
+  "mature": false,
+  "approved": "2026-12-31",
+  "category": "arenas",
+  "versions": [
+    {
+      "version": "2.0.0",
+      "released": "2026-12-31",
+      "api": 1,
+      "url": "https://github.com/Impulse-Arena/Mods/releases/download/packs-v2.0.0/packs-2.0.0.zip",
+      "bytes": 13618,
+      "sha256": "fb26d154310b1a95d021a70b1ab256c7f64179d1969047c3e5185e0b53bd9298",
+      "note": "Bots play as a team: they call out enemies they see, share out jobs and answer each other. Now a download of its own."
+    }
+  ]
+}

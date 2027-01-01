@@ -1,0 +1,17 @@
+{
+  "about": "People come and go, take bots' places and die, while the bots talk",
+  "map": "midwayv3",
+  "mode": "tdm",
+  "mutators": ["packs"],
+  "bots": 3,
+  "players": 1,
+  "steps": [
+    {"play": 10},
+    {"players": 3},
+    {"kill": 2, "by": 1, "how": "railed"},
+    {"play": 15},
+    {"players": 1},
+    {"play": 15},
+    {"expect": {"mutators": ["packs"], "frags": {"min": 2}}}
+  ]
+}

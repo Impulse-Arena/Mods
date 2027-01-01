@@ -1,0 +1,10 @@
+{
+  "id": "heavyboots",
+  "title": "Heavy Boots",
+  "version": "1.0.0",
+  "author": "Your name",
+  "about": "A starter mod to copy. Adds one mutator: stronger gravity and shorter jumps.",
+  "api": 1,
+  "category": "arenas",
+  "default": false
+}

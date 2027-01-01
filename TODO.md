@@ -2,7 +2,7 @@
 
 The aim: Gun Game, and mods like it, are made with nothing but what the game offers every modder. When a mod needs something, the game gets a general feature for it, never a special case. The design is in the game's `docs/MOD-MANIFEST.md`.
 
-The game reads the raw manifest and offers missing official mods in MODS. See `README.md` for installation from source.
+The game reads the raw manifest and offers missing official mods in MODS. See `MAINTAINING.md` for installation from source.
 
 ## Done
 

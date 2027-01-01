@@ -1,81 +1,76 @@
 # Impulse Arena mods
 
-Maps and mods for Impulse Arena, including the curated catalogue for creators who publish outside Steam Workshop.
+Maps and mods for Impulse Arena. This is the list the game shows under **MODS > BROWSE**, and anyone can ask to be on it.
 
-| Path | What it is |
-|---|---|
-| `manifest.json` | The list the game reads. Written by `tools/manifest.py`, never by hand |
-| `manifest/<id>.json` | One file for each approved mod, ours or someone else's |
-| `mods/<id>/` | Our own mods' source |
-| `maps/<id>/` | Standalone map source and release metadata |
-| `tools/release.py` | Watches files, previews new versions and publishes a named release |
-| `tools/build.py` | Builds a mod into a folder the game loads and a zip to release |
-| `TODO.md` | What is still to do |
+- [Get mods](#get-mods)
+- [Make your own](#make-your-own)
+- [Get it into the game's list](#get-it-into-the-games-list)
+- [Share it without us](#share-it-without-us)
+- [Licence](#licence)
 
-## Status
+## Get mods
 
-In clients with the content browser, open **MODS → BROWSE**. Choose Steam Workshop, Impulse Arena, a custom catalogue or all enabled sources. Filter by type, installation status and category. A search for a map can also return the mod that includes it. Subscribe to Workshop items through Steam. Choose Install for [catalogue releases](https://raw.githubusercontent.com/Impulse-Arena/Mods/main/manifest.json). The client checks the size and SHA-256 of each ZIP and keeps existing files intact.
-
-### Publishing options
-
-- **Steam Workshop** is the primary route once the game has its own Steam App ID. Use the tag `map` or `mod`. A Workshop item contains `maps/<id>.rivetpak` or `mods/<id>/mod.json` and its files.
-- **Impulse Arena** accepts submissions through a pull request here. The author retains the repository and release assets.
-- **Independent catalogues** use the same format. Host the generated manifest.json at a public HTTPS URL and share that URL. Players use **MODS → SOURCES → ADD SOURCE**, supply a name and the URL, preview the catalogue and save. A custom listing is never marked official. Disable or remove the source to stop refreshes without deleting installed content.
-
-Use `kind` of `map` for a ZIP containing only `<id>.rivetpak` or `maps/<id>.rivetpak`. A `mod` ZIP has `mod.json` at its root. Both use the existing version fields and a GitHub release ZIP in the named repository. Optional `category` names a mod category. Optional `maps` lists included map IDs and titles for search. Set `workshop` to the numeric item ID when the same content is also published there. See the files in `manifest/` for examples. Run `python tools/manifest.py build` and `python tools/manifest.py check` before publishing the combined list.
-
-For development, install from source into a checkout of the game with
-
-```
-python tools/build.py gungame legacy --install
-```
-
-Add `--into <folder>` to install it in a packaged game as well. Gun Game starts switched on when the game is next started; if the game was already running, switch it on in MODS. Legacy starts off.
-
-## Our mods
+In the game, open **MODS > BROWSE**, choose one and press **INSTALL**. The game downloads it from its author's GitHub release, checks that it is exactly the file listed here, and adds it to your mods. For a mod made by someone else, it first asks whether you trust its author. Switch mods on and off in **MODS**.
 
 | Mod | What it is |
 |---|---|
-| `gungame` | Gun Game and Bounty, eleven guns, The Lineup and the Shooting Range. The example for everything a mod can do |
-| `legacy` | Where the game began: Midway V1 as it first looked. Everyone on that map is one of the first two soldiers, for that match only. Only for the player who has it: the map brings all it needs to whoever joins |
-| `quaketestconversions` | Two openly licensed Quake-family maps made with the Arena Editor's importer: Torture Pit (BSD 3-clause) and Fuse (GPL 3 or later) |
+| Gun Game | Every frag moves you up a gun. Eleven guns, The Lineup and the Shooting Range |
+| Hunting Packs | Bots that play as a team: they call out enemies, share out jobs and answer each other |
+| Legacy | Where the game began: the first two soldiers and Midway V1 |
+| Quake Test Conversions | Torture Pit and Fuse, two openly licensed Quake-family maps |
 
-`python tools/test.py gungame` builds a mod and plays its `tests/`. A mod is tested here, never by the game: Legacy's are `python tools/test.py legacy`, and check its map, its two soldiers and their pieces.
+To install one by hand, unpack its zip into `community/mods/<id>/` in the game's folder, so that `mod.json` is directly inside. A map is one `.rivetpak` file in `community/maps/`.
 
-## A mod's folder
+## Make your own
 
-`mods/<id>/` holds `mod.json` and whatever the mod adds: `modifiers.json`, `weapons.json`, `guns/`, `sfx/`, `shaders/`, `menu/` (its own page in MODS), `rules/<rule>/` (scripts) and `maps/<map>/` (scenes). Rules and maps are cooked by the game's own tools, so building needs a checkout of Impulse Arena beside this one, or `--game <folder>`. `mod.json` can list `licences` (`title`, `author`, `licence`, `source` and `file`, a text file of the mod's own), and a map can hold `CREDITS.txt`, `LICENCE.txt` and `rights.json`: the game shows them all under LICENCES in MODS and beside the map. A mod's `tools/` folder makes its content and is not released. The game's `docs/MODS.md` and `docs/CREATOR-API-V1.md` describe what a mod can do.
+A mod is a folder with a `mod.json` that says what it is, and whatever it adds beside it. The quickest start is the one in [`examples/heavyboots`](examples/heavyboots): two small text files that add a mutator.
 
-## Rebuilding and releasing our content
+1. Copy `examples/heavyboots` to `community/mods/mymod` in the game's folder.
+2. In `mod.json`, change `id` to `mymod` and fill in the title, author and description. The `id` must match the folder's name. In `modifiers.json`, give the mutator an `id` and title of its own.
+3. Start the game, switch the mod on in **MODS**, and pick your mutator under **MUTATORS** when you set up a match.
 
-Run these commands from the Mods checkout with Python 3.10 or later. The local game checkout provides the cookers. Pass `--game <folder>` if it is elsewhere.
+[Making a mod](docs/MAKING-MODS.md) says what else a mod can hold, with examples to read, and what you can and cannot make today.
 
-```powershell
-python tools/release.py watch gungame
-```
+## Get it into the game's list
 
-This builds once and rebuilds after edits settle, including changes to maps bundled in the mod. It stages the build before replacing the folder and ZIP under `build/`. Stop with Ctrl+C. Omit the ID to watch every local item present at startup. Restart the watcher after adding an item. Watching never installs, increments a version, publishes, or edits the live catalogue.
+You keep your mod in your own GitHub repository. This list only points at your release, so you stay its owner.
 
-### Prepare a release
+1. **Tell us about it.** Open a [mod submission issue](https://github.com/Impulse-Arena/Mods/issues/new?template=submit-mod.yml). Do this first if you would like an opinion before you finish it.
+2. **Fork this repository** and clone your fork.
+3. **Pack and list it.** With Python 3.10 or later, from your fork:
 
-1. For a mod, raise `version` in `mods/<id>/mod.json`. Bundled maps follow the mod version. For a standalone map, put the scene and its inputs under `maps/<id>/` with `map.rivetscene` and a `release.json` like `{"id":"courtyard","version":"1.0.0","api":1}`. Only the cooked `courtyard.rivetpak` goes in its ZIP.
-2. For a new item, first add an approved `manifest/<id>.json` with `repository` set to `Impulse-Arena/Mods`, matching `kind` (`mod` or `map`) and an empty `versions` array. Run `python tools/manifest.py build`. The ID must be unique across both kinds.
-3. Stop the watcher before publishing. Run `python tools/release.py preview gungame --note "Updated weapon balance"` with your own ID and note. Omit the ID to find newer versions across all local items. Inspect the ZIP in `build/` and the proposed catalogue in `build/.preview/<id>-v<version>/`. Check the item in the game before publishing.
+   ```
+   python tools/submit.py path/to/mymod --repository you/mymod --note "First release"
+   ```
 
-### Publish one version
+   This makes the zip and writes your entry, `manifest/mymod.json`. It uploads nothing.
+4. **Publish the zip** as a release on your own repository, under the tag the command prints.
+5. **Open a pull request** here with the changed `manifest/mymod.json` and `manifest.json`, and link your issue.
 
-Commit and push the source and version change to `main`. Use a clean checkout synced with GitHub and authenticate GitHub CLI with `gh auth login` using an account that can publish releases and push to this repository.
+We play it, and merging the pull request puts it in the game for everyone. [CONTRIBUTING.md](CONTRIBUTING.md) has each step in full, what we look for, and how to release an update.
 
-```powershell
-python tools/release.py publish gungame --note "Updated weapon balance"
-```
+## Share it without us
 
-The command cooks the item, validates the proposed catalogue, creates the GitHub release tagged at the source commit, and downloads the asset to verify its SHA-256. Only then does it commit and push the item listing and combined manifest. Older entries stay available for rollback. A rerun can reuse a matching published ZIP. It never overwrites a different asset for an existing tag. If the final push fails, inspect the local manifest commit and retry the push after resolving the Git error.
+- **Your own list.** Host a `manifest.json` in this format at any public HTTPS address. Players add it under **SOURCES** in **MODS** and get your mods and updates from you.
+- **A zip.** Players can unpack it into `community/mods` themselves.
+- **Steam Workshop** will be another way once the game has its own Steam page.
 
-Run `python tools/test_release.py` for offline tests. GitHub Actions checks the combined manifest and runs those tests on pushes and pull requests.
+## Something wrong?
 
-## Adding someone else's mod
+For a mod in the list, open an issue on its author's repository. For Gun Game, Hunting Packs, Legacy, Quake Test Conversions or the list itself, [open one here](https://github.com/Impulse-Arena/Mods/issues).
 
-The author publishes a zip on a GitHub release of their own repository and opens a pull request here adding `manifest/<id>.json`. We play it and merge, which approves that mod from that repository. The checks refuse a download from anywhere else.
+## Licence
 
-`"withdrawn": "reason"` on a version, or on the whole entry, hides it from new installations. Existing files are retained.
+You may copy, change and share what we made here, Gun Game included, and use it in your own mods. It is under the [MIT licence](LICENSE): keep its notice with what you copy. Other people's work keeps the licence they gave it.
+
+| What | Licence |
+|---|---|
+| The tools, examples and guides, and our own work in Gun Game, Hunting Packs and Legacy | [MIT](LICENSE), unless a notice beside the files says otherwise |
+| Gun Game's guns, targets and sounds, by us, Kenney and others | [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Sources are in the notices for the [guns](mods/gungame/guns/NOTICE.md), [targets](mods/gungame/maps/range/NOTICE.md) and [sounds](mods/gungame/sfx/NOTICE.md) |
+| Legacy's soldiers, from a pack by Casti_131 | [CC0](mods/legacy/maps/midway/characters/NOTICE.txt) |
+| Torture Pit, by ZungryWare, from LibreQuake | [BSD 3-clause](mods/quaketestconversions/maps/torture-pit/LICENCE.txt) |
+| Fuse, by Ferdinand 'cityy' List, from Xonotic | [GPL 3 or later](mods/quaketestconversions/maps/fuse/LICENCE.txt) |
+
+Mods by other authors live in their own repositories, under the licence each author chose. The game itself, and the Impulse Arena name and logo, are not covered.
+
+Looking after this repository? See [MAINTAINING.md](MAINTAINING.md).

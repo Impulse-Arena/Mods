@@ -1,0 +1,1 @@
+{ "title": "HUNTING PACKS", "uses": ["arena.botControl", "arena.botGoal", "arena.readout"], "modules": { "radio": "radio.luau" } }

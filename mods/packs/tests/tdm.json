@@ -1,0 +1,12 @@
+{
+  "about": "Two sides of bots talk and fight for a minute, and the script is still running",
+  "map": "highgroundv2",
+  "mode": "tdm",
+  "mutators": ["packs"],
+  "bots": 6,
+  "players": 0,
+  "steps": [
+    {"play": 60},
+    {"expect": {"mutators": ["packs"], "frags": {"min": 4}}}
+  ]
+}

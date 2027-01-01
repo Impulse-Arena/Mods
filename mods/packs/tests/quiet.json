@@ -1,0 +1,13 @@
+{
+  "about": "With the calls not shown nothing is written on anyone's screen",
+  "map": "highgroundv2",
+  "mode": "tdm",
+  "mutators": ["packs"],
+  "settings": {"packs": {"radio": "off"}},
+  "bots": 5,
+  "players": 1,
+  "steps": [
+    {"play": 30},
+    {"expect": {"player": 1, "readout": ""}}
+  ]
+}
