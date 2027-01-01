@@ -14,7 +14,7 @@ Every command a script can give and every callback it can hear, for map and rule
 Any text editor works. Visual Studio Code can also suggest commands and fields as you type, show their help, and mark mistakes before you start the game:
 
 1. Install the extension **Luau Language Server** (`JohnnyMorganz.luau-lsp`).
-2. Copy what is in the [`luau`](../luau) folder into your map's folder: `arena.luau`, `rivet.d.luau`, the `.vscode` folder and `main.luau`, a small script to start from. Open your map's folder in Visual Studio Code.
+2. Copy what is in the [`luau`](../luau) folder into your map's folder: `arena.luau`, `main.luau` (a small script to start from), and the `.vscode` and `.api` folders. Keep `.api` as it is: the game packs everything in a map's folder except what starts with a point, and refuses a map that carries the definitions in it. Open your map's folder in Visual Studio Code.
 3. Close the map in the Arena Editor and open its `map.rivetscene` in the text editor. Find the component `ImpulseArena.Map` and add the script to its `properties`:
 
    ```json

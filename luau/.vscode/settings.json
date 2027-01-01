@@ -1,4 +1,4 @@
 {
   "luau-lsp.platform.type": "standard",
-  "luau-lsp.types.definitionFiles": { "@rivet": "rivet.d.luau" }
+  "luau-lsp.types.definitionFiles": { "@rivet": ".api/rivet.d.luau" }
 }
