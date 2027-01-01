@@ -4,6 +4,7 @@
   "players": 2,
   "bots": 2,
   "client": {
+    "walls": true,
     "fighters": true,
     "fighterPieces": [
       "Male_head", "Male_chest", "Male_hips", "Male_upper_arm_l", "Male_forearm_l", "Male_upper_arm_r",

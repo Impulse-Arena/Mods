@@ -1,0 +1,9 @@
+{
+  "about": "torture-pit opens, and no wall of it is seen through by whoever walks into it",
+  "map": "torture-pit",
+  "players": 2,
+  "client": {"walls": true},
+  "steps": [
+    {"play": 1}
+  ]
+}

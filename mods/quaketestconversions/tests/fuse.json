@@ -1,0 +1,9 @@
+{
+  "about": "fuse opens, and no wall of it is seen through by whoever walks into it",
+  "map": "fuse",
+  "players": 2,
+  "client": {"walls": true},
+  "steps": [
+    {"play": 1}
+  ]
+}
