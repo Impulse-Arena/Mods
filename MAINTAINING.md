@@ -25,6 +25,8 @@ ZIP the entire resulting `build/ImpulseArenaEditor/` directory, preserving its e
 
 Use a tag such as `editor-v0.1.0-build-123`, release title `Impulse Arena Editor v0.1.0 - Build 123`, ZIP `ImpulseArenaEditor-v0.1.0-build-123-win64.zip` and matching `.zip.sha256` file. Include compatibility, installation, and changes in the notes. Sign the binaries with a trusted Windows code-signing certificate if available, and verify the uploaded archive and checksum. Use a draft for review, then publish. Do not use the mod release tool or add the executable to `manifest.json`: downloadable mods prohibit executables. GitHub's automatically generated source archives contain this public Mods repository at the tag, not the private game/editor source. Publishing an executable still exposes it to inspection and reverse engineering.
 
+After publishing a new editor release, update its links in the game checkout's `tools/creator_site.py` and `docs/CREATOR-MAPS.md`, regenerate this site with `python tools/creator-api.py --publish <Mods folder>`, and update the link in this repository's README.
+
 ## Reviewing a submission
 
 1. The check on the pull request is green, and it changes only its own `manifest/<id>.json` and `manifest.json`.

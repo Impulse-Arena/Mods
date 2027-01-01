@@ -25,7 +25,7 @@ To install one by hand, unpack its zip into `community/mods/<id>/` in the game's
 
 ### Make a map
 
-The Arena Editor creates and imports maps for the installed game. See the [map creation guide](https://impulse-arena.github.io/Mods/maps.html) and [editor releases](https://github.com/Impulse-Arena/Mods/releases). An editor download may not be available yet. Extract the complete editor ZIP and run `ImpulseArenaEditor.exe`; its companion tools, data and licences must stay beside it.
+The Arena Editor creates and imports maps for the installed game. See the [map creation guide](https://impulse-arena.github.io/Mods/maps.html) and [current editor release](https://github.com/Impulse-Arena/Mods/releases/tag/editor-v0.1.0-build-158). Extract the complete editor ZIP and run `ImpulseArenaEditor.exe`; its companion tools, data and licences must stay beside it. Check the release notes for game compatibility.
 
 For an AI assistant, the [combined map and Luau guide](https://impulse-arena.github.io/Mods/llms-full.txt) describes the workflow and the [component schemas](https://impulse-arena.github.io/Mods/map-schemas.json) specify supported map fields.
 

@@ -1,6 +1,6 @@
 # Making Impulse Arena maps
 
-The Arena Editor makes and imports maps for Impulse Arena. It requires an installed game. Download the Windows editor from the [Mods releases](https://github.com/Impulse-Arena/Mods/releases), extract the entire archive and run `ImpulseArenaEditor.exe`. Choose the game when asked. An editor download may not be available yet; use a version compatible with your game build.
+The Arena Editor makes and imports maps for Impulse Arena. It requires an installed game. Download the Windows editor from the [current editor release](https://github.com/Impulse-Arena/Mods/releases/tag/editor-v0.1.0-build-158), extract the entire archive and run `ImpulseArenaEditor.exe`. Choose the game when asked, and check the release notes for game compatibility.
 
 ## Start and test
 
