@@ -80,6 +80,8 @@ class Releases(unittest.TestCase):
                 commands.append(args[2])
                 if args[2] == 'view':
                     return subprocess.CompletedProcess(args, 1)
+                if args[2] == 'create':
+                    self.assertEqual(args[args.index('--title') + 1], 'Demo v1.0.0')
                 if args[2] == 'download':
                     dest = Path(args[args.index('--dir')+1]) / archive.name
                     dest.write_bytes(archive.read_bytes() if valid else b'wrong')

@@ -23,7 +23,7 @@ The editor is a separate Windows application, not a mod or a catalogue entry. Bu
 
 ZIP the entire resulting `build/ImpulseArenaEditor/` directory, preserving its executables, `data`, README and `licences`. Do not redistribute only the launcher. Some third-party licences require source archives in `licences`; retain everything the packaging script supplies and review licence obligations before distribution. The game and editor source remain in the private checkout; the generated archive is not committed here.
 
-Create a distinct GitHub release tag such as `editor-v0.1.0-build-123` in this repository and attach the ZIP plus a SHA-256 checksum file. Include compatibility, installation, and changes in the notes. Sign the binaries with a trusted Windows code-signing certificate if available, and verify the uploaded archive and checksum. Use a draft for review, then publish. Do not use the mod release tool or add the executable to `manifest.json`: downloadable mods prohibit executables. GitHub's automatically generated source archives contain this public Mods repository at the tag, not the private game/editor source. Publishing an executable still exposes it to inspection and reverse engineering.
+Use a tag such as `editor-v0.1.0-build-123`, release title `Impulse Arena Editor v0.1.0 - Build 123`, ZIP `ImpulseArenaEditor-v0.1.0-build-123-win64.zip` and matching `.zip.sha256` file. Include compatibility, installation, and changes in the notes. Sign the binaries with a trusted Windows code-signing certificate if available, and verify the uploaded archive and checksum. Use a draft for review, then publish. Do not use the mod release tool or add the executable to `manifest.json`: downloadable mods prohibit executables. GitHub's automatically generated source archives contain this public Mods repository at the tag, not the private game/editor source. Publishing an executable still exposes it to inspection and reverse engineering.
 
 ## Reviewing a submission
 
@@ -78,6 +78,8 @@ python tools/release.py publish gungame --note "Updated weapon balance"
 ```
 
 The command cooks the item, validates the proposed catalogue, creates the GitHub release tagged at the source commit, and downloads the asset to verify its SHA-256. Only then does it commit and push the item listing and combined manifest. Older entries stay available for rollback. A rerun can reuse a matching published ZIP. It never overwrites a different asset for an existing tag. If the final push fails, inspect the local manifest commit and retry the push after resolving the Git error.
+
+Release titles use the catalogue title and version, for example `Hunting Packs v2.0.0`; tags and assets retain their stable IDs. Before removing a superseded release, remove its version from the catalogue and publish that change first. Removing the release means old clients and hosts cannot download that version, even if they still have a cached listing.
 
 Run `python tools/test_release.py` and `python tools/test_submit.py` for offline tests. GitHub Actions checks the combined manifest and runs those tests on pushes and pull requests.
 

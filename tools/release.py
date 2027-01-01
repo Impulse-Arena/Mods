@@ -98,7 +98,7 @@ def github_cli():
     raise SystemExit('Install GitHub CLI and run gh auth login to publish.')
 
 
-def upload(tag, archive, release, head):
+def upload(tag, archive, release, head, title):
     gh = github_cli()
     def run(*args, **kwargs):
         return subprocess.run([gh, 'release', *args, '--repo', REPO], cwd=ROOT, **kwargs)
@@ -107,7 +107,7 @@ def upload(tag, archive, release, head):
     if view.returncode:
         if git('ls-remote', 'origin', f'refs/tags/{tag}'):
             raise SystemExit(f'{tag} already exists. Inspect the release before retrying.')
-        run('create', tag, str(archive), '--target', head, '--title', tag,
+        run('create', tag, str(archive), '--target', head, '--title', f'{title} v{release["version"]}',
             '--notes', release['note'], check=True)
     elif any(json.loads(view.stdout).values()):
         raise SystemExit(f'{tag} is a draft or prerelease')
@@ -160,7 +160,7 @@ def prepare(name, path, game, note, publish):
         return
     if ready() != head:
         raise SystemExit('Sources changed while cooking')
-    upload(tag, archive, release, head)
+    upload(tag, archive, release, head, entry['title'])
     if ready() != head:
         raise SystemExit('Checkout changed during upload. Retry from a clean, synced main.')
     listing.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
