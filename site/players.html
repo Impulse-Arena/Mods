@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Players, Impulse Arena Luau API</title>
+<meta name="description" content="player is an id from a callback. People have positive ids and bots negative ones. An id is only good while that player is in the match, and the next person to join can be given it. Sides count from 0 (BLUE) and 1 (RED).">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html" aria-current=page>Players</a><ul><li><a href="#setteam"><code>setTeam</code></a></li><li><a href="#stats"><code>stats</code></a></li><li><a href="#respawn"><code>respawn</code></a></li><li><a href="#freeze"><code>freeze</code></a></li><li><a href="#mark"><code>mark</code></a></li><li><a href="#place"><code>place</code></a></li><li><a href="#teleport"><code>teleport</code></a></li><li><a href="#push"><code>push</code></a></li><li><a href="#hurt"><code>hurt</code></a></li><li><a href="#heal"><code>heal</code></a></li><li><a href="#kill"><code>kill</code></a></li><li><a href="#blast"><code>blast</code></a></li><li><a href="#damage"><code>damage</code></a></li><li><a href="#death"><code>death</code></a></li></ul></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>Players</h1>
+<p><code>player</code> is an id from a callback. People have positive ids and bots negative ones. An id is only good while that player is in the match, and the next person to join can be given it. Sides count from 0 (BLUE) and 1 (RED).</p>
+<h2 id="setteam"><code>arena.setTeam</code><a class="here" href="#setteam" aria-label="Link to this">#</a></h2>
+<p>Moves a player to another side where they stand. They drop a flag they carry.</p>
+<pre><code><span class="a">arena.setTeam</span>({player = <span class="n">1</span>, team = <span class="n">1</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td><strong>Required.</strong> A side this match has, from 0.</td></tr></tbody></table></div>
+<h2 id="stats"><code>arena.stats</code><a class="here" href="#stats" aria-label="Link to this">#</a></h2>
+<p>Changes how fast, heavy and tough players are. Name a player or a side; with neither, everybody in the match. For a side it also holds for whoever joins it later.</p>
+<pre><code><span class="a">arena.stats</span>({team = <span class="n">1</span>, speed = <span class="n">1.25</span>, health = <span class="n">200</span>})
+<span class="a">arena.stats</span>({player = <span class="n">1</span>, gravity = <span class="n">0.5</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td>One player.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>A whole side.</td></tr><tr><td><code>speed</code></td><td><code>number</code></td><td>Times the usual speed. At once. 0.2 to 3.</td></tr><tr><td><code>gravity</code></td><td><code>number</code></td><td>Times the usual weight. At once. 0.1 to 3.</td></tr><tr><td><code>health</code></td><td><code>number</code></td><td>What they spawn with, a whole number. From their next spawn. 1 to 500.</td></tr></tbody></table></div>
+<h2 id="respawn"><code>arena.respawn</code><a class="here" href="#respawn" aria-label="Link to this">#</a></h2>
+<p>Holds a player out of the match, or lets them back in.</p>
+<pre><code><span class="a">arena.respawn</span>({player = <span class="n">1</span>, allowed = <span class="k">false</span>})
+<span class="a">arena.respawn</span>({player = <span class="n">1</span>, allowed = <span class="k">true</span>, seconds = <span class="n">3</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>allowed</code></td><td><code>boolean</code></td><td><code>false</code> keeps them out until you allow it again. Default: true.</td></tr><tr><td><code>seconds</code></td><td><code>number</code></td><td>For somebody dead now: how long until they are back. Ignored with one life a round. 0 to 60.</td></tr></tbody></table></div>
+<h2 id="freeze"><code>arena.freeze</code><a class="here" href="#freeze" aria-label="Link to this">#</a></h2>
+<p>Freezes a player where they stand, or frees them.</p>
+<pre><code><span class="a">arena.freeze</span>({player = <span class="n">1</span>, on = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>on</code></td><td><code>boolean</code></td><td><strong>Required.</strong> Anything but <code>true</code> frees them.</td></tr></tbody></table></div>
+<h2 id="mark"><code>arena.mark</code><a class="here" href="#mark" aria-label="Link to this">#</a></h2>
+<p>Gives a player a glow everyone can see, for a leader, a target or a bounty.</p>
+<pre><code><span class="a">arena.mark</span>({player = <span class="n">1</span>, on = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>on</code></td><td><code>boolean</code></td><td><strong>Required.</strong> Anything but <code>true</code> takes it off.</td></tr></tbody></table></div>
+<h2 id="place"><code>arena.place</code><a class="here" href="#place" aria-label="Link to this">#</a></h2>
+<p>Puts a living player somewhere and stops them, with no effect shown.</p>
+<pre><code><span class="a">arena.place</span>({player = <span class="n">1</span>, at = {<span class="n">13</span>, <span class="n">5</span>, <span class="n">14</span>}})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td><strong>Required.</strong> Where their feet go. Nothing checks that there is room.</td></tr></tbody></table></div>
+<h2 id="teleport"><code>arena.teleport</code><a class="here" href="#teleport" aria-label="Link to this">#</a></h2>
+<p>Teleports a living player, with the effect at both ends. Kills an enemy standing there. An error for somebody in a vehicle.</p>
+<pre><code><span class="a">arena.teleport</span>({player = <span class="n">1</span>, to = {<span class="n">3</span>, <span class="n">5</span>, <span class="n">4</span>}, yaw = <span class="n">90</span>, speed = <span class="n">8</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>to</code></td><td><code>Point</code></td><td><strong>Required.</strong> Where their feet go. Nothing checks that there is room.</td></tr><tr><td><code>yaw</code></td><td><code>number</code></td><td>Which way they face, in degrees. Default: the way they look.</td></tr><tr><td><code>speed</code></td><td><code>number</code></td><td>Metres a second they come out with, the way they face. 0 to 30. Default: 0.</td></tr></tbody></table></div>
+<h2 id="push"><code>arena.push</code><a class="here" href="#push" aria-label="Link to this">#</a></h2>
+<p>Throws a player. Does nothing to somebody in a vehicle.</p>
+<pre><code><span class="a">arena.push</span>({player = <span class="n">1</span>, velocity = {<span class="n">0</span>, <span class="n">12</span>, <span class="n">0</span>}})
+<span class="a">arena.push</span>({player = <span class="n">1</span>, velocity = {<span class="n">4</span>, <span class="n">0</span>, <span class="n">0</span>}, add = <span class="k">true</span>, by = <span class="n">2</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>velocity</code></td><td><code>Point</code></td><td><strong>Required.</strong> Metres a second, 60 at most.</td></tr><tr><td><code>add</code></td><td><code>boolean</code></td><td>Adds to the speed they have. Otherwise it takes its place. Default: false.</td></tr><tr><td><code>by</code></td><td><code>number</code></td><td>Who has the credit if the fall kills them.</td></tr></tbody></table></div>
+<h2 id="hurt"><code>arena.hurt</code><a class="here" href="#hurt" aria-label="Link to this">#</a></h2>
+<p>Takes health as any hit does: shields, mutators and the <code>damage</code> callback have their say.</p>
+<pre><code><span class="a">arena.hurt</span>({player = <span class="n">1</span>, amount = <span class="n">20</span>, by = <span class="n">2</span>, how = <span class="s">&quot;mined&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>amount</code></td><td><code>number</code></td><td><strong>Required.</strong> Points. 1 to 1000, or an error.</td></tr><tr><td><code>by</code></td><td><code>number</code></td><td>Who has the credit. The match's rules on hurting your own side then apply.</td></tr><tr><td><code>how</code></td><td><code>string</code></td><td>The word in the feed, such as "mined". Up to 40 characters. Default: hurt.</td></tr></tbody></table></div>
+<h2 id="heal"><code>arena.heal</code><a class="here" href="#heal" aria-label="Link to this">#</a></h2>
+<p>Gives health, armour or both. Whoever already has more than <code>cap</code> keeps it.</p>
+<pre><code><span class="a">arena.heal</span>({player = <span class="n">1</span>, health = <span class="n">25</span>, armour = <span class="n">10</span>, cap = <span class="n">150</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>health</code></td><td><code>number</code></td><td>Points of health. Give this or <code>armour</code>, or both. 0 to 500. Default: 0.</td></tr><tr><td><code>armour</code></td><td><code>number</code></td><td>Points of armour. 0 to 500. Default: 0.</td></tr><tr><td><code>cap</code></td><td><code>number</code></td><td>The most either is filled to. 1 to 500. Default: 100.</td></tr></tbody></table></div>
+<h2 id="kill"><code>arena.kill</code><a class="here" href="#kill" aria-label="Link to this">#</a></h2>
+<p>Kills a player whatever shield they have.</p>
+<pre><code><span class="a">arena.kill</span>({player = <span class="n">1</span>, by = <span class="n">2</span>, how = <span class="s">&quot;flattened&quot;</span>, respawn = <span class="n">3</span>, velocity = {<span class="n">0</span>, <span class="n">10</span>, <span class="n">0</span>}, gib = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>by</code></td><td><code>number</code></td><td>Who has the credit.</td></tr><tr><td><code>how</code></td><td><code>string</code></td><td>The words in the feed. Up to 40 characters. Default: killed, or was taken with nobody to credit.</td></tr><tr><td><code>respawn</code></td><td><code>number</code></td><td>Seconds until they are back. 0 is the match's own. 0 to 60, or an error. Default: 0.</td></tr><tr><td><code>velocity</code></td><td><code>Point</code></td><td>How the body flies, metres a second, 60 at most.</td></tr><tr><td><code>gib</code></td><td><code>boolean</code></td><td>The body bursts. Default: false.</td></tr></tbody></table></div>
+<h2 id="blast"><code>arena.blast</code><a class="here" href="#blast" aria-label="Link to this">#</a></h2>
+<p>An explosion that hurts and throws everyone it can see: most in the middle, nothing at <code>radius</code>.</p>
+<pre><code><span class="a">arena.blast</span>({at = {<span class="n">0</span>, <span class="n">300</span>, <span class="n">0</span>}, radius = <span class="n">6</span>, damage = <span class="n">90</span>, push = <span class="n">2</span>, by = <span class="n">2</span>, how = <span class="s">&quot;mined&quot;</span>, quiet = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>at</code></td><td><code>Point</code></td><td><strong>Required.</strong> Where.</td></tr><tr><td><code>radius</code></td><td><code>number</code></td><td>Metres. 0.5 to 40. Default: 5.</td></tr><tr><td><code>damage</code></td><td><code>number</code></td><td>Points in the middle. 0 to 1000. Default: 80.</td></tr><tr><td><code>push</code></td><td><code>number</code></td><td>How hard it throws. 0 to 5. Default: 1.</td></tr><tr><td><code>by</code></td><td><code>number</code></td><td>Who has the credit. The match's rules on hurting your own side then apply.</td></tr><tr><td><code>how</code></td><td><code>string</code></td><td>The word in the feed. Up to 40 characters. Default: blasted.</td></tr><tr><td><code>quiet</code></td><td><code>boolean</code></td><td>Leaves out the explosion's picture and sound. Default: false.</td></tr></tbody></table></div>
+<h2 id="damage"><code>arena.damage</code><a class="here" href="#damage" aria-label="Link to this">#</a></h2>
+<p>Only inside <code>damage</code>: changes how much the hit takes. Ignored anywhere else.</p>
+<pre><code><span class="a">arena.damage</span>({amount = <span class="n">0</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>amount</code></td><td><code>number</code></td><td>0 stops the hit. 0 to 100000. Default: as it was.</td></tr></tbody></table></div>
+<h2 id="death"><code>arena.death</code><a class="here" href="#death" aria-label="Link to this">#</a></h2>
+<p>Only inside <code>death</code>: chooses how the death looks. Ignored anywhere else.</p>
+<pre><code><span class="a">arena.death</span>({kind = <span class="s">&quot;burn&quot;</span>, burst = <span class="k">false</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>"shot"</code> <code>"explosion"</code> <code>"behead"</code> <code>"void"</code> <code>"fire"</code> <code>"vehicle"</code> <code>"fall"</code> <code>"outofbounds"</code> <code>"burn"</code> <code>"crushed"</code> <code>"drowned"</code> <code>"impale"</code></td><td><strong>Required.</strong> What it looks like.</td></tr><tr><td><code>burst</code></td><td><code>boolean</code></td><td>Whether the body bursts. Default: as it was.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

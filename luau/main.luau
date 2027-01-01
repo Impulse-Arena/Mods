@@ -1,6 +1,5 @@
 --!strict
 -- A small script to start from: a zone in the middle of the map gives whoever reaches it a point.
--- It needs these in the map's `uses`: arena.zone, arena.label, arena.scoring, arena.score, arena.message, arena.readout.
 local arena = require("arena")
 local rules = {}
 
@@ -19,8 +18,12 @@ function rules.zone(e: arena.Zone)
 end
 
 -- Ten times a second, with everything as it stands.
+local shown = ""
 function rules.tick(e: arena.Tick)
-	arena.readout({text = "TIME LEFT " .. math.ceil(e.remaining)})
+	local text = "TIME LEFT " .. math.ceil(e.remaining)
+	if text == shown then return end
+	shown = text
+	arena.readout({text = text})
 end
 
 return rules

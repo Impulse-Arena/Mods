@@ -1,7 +1,7 @@
 --!strict
 -- Impulse Arena's Luau API, version 1. Written by tools/creator-api.py in the game's repository. Changes made here are lost.
 -- Put this file beside your script and name it in the script's modules: {"arena": "arena.luau"}.
--- Every command still has to be in the script's uses. How to set it up: API.md.
+-- How to set it up, and every command in full: API.md.
 
 --- A place or a direction: {x, y, z} in metres, y up, less than 2 km from the middle of the map.
 export type Point = {number}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things the map places, Impulse Arena Luau API</title>
+<meta name="description" content="Doors, lamps, sounds, effects, wind, lava, teleporters and triggers, by the name they have in the Arena Editor. Every one of that name answers. A name nothing has stops the script.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html" aria-current=page>Things the map places</a><ul><li><a href="#mover"><code>mover</code></a></li><li><a href="#switch"><code>switch</code></a></li><li><a href="#lamp"><code>lamp</code></a></li><li><a href="#trigger"><code>trigger</code></a></li><li><a href="#gate"><code>gate</code></a></li></ul></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>Things the map places</h1>
+<p>Doors, lamps, sounds, effects, wind, lava, teleporters and triggers, by the name they have in the Arena Editor. Every one of that name answers. A name nothing has stops the script.</p>
+<h2 id="mover"><code>arena.mover</code><a class="here" href="#mover" aria-label="Link to this">#</a></h2>
+<p>Works a Mover. Doors and lifts take "open", "close", "lock" and "unlock"; a mover whose motion is "model" takes "place", "hide" and "reset".</p>
+<pre><code><span class="a">arena.mover</span>({name = <span class="s">&quot;gate&quot;</span>, action = <span class="s">&quot;open&quot;</span>})
+<span class="a">arena.mover</span>({name = <span class="s">&quot;panel&quot;</span>, action = <span class="s">&quot;place&quot;</span>, at = {-<span class="n">8</span>, <span class="n">1</span>, -<span class="n">4</span>}, yaw = <span class="n">30</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td><strong>Required.</strong> Its name.</td></tr><tr><td><code>action</code></td><td><code>"open"</code> <code>"close"</code> <code>"lock"</code> <code>"unlock"</code> <code>"place"</code> <code>"hide"</code> <code>"reset"</code></td><td><strong>Required.</strong> "open" works on a locked one too. "lock" stops people and triggers from opening it. "reset" also mends a broken model.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>For "place": where its pivot goes.</td></tr><tr><td><code>yaw</code></td><td><code>number</code></td><td>For "place": degrees from how it was made. Default: 0.</td></tr></tbody></table></div>
+<h2 id="switch"><code>arena.switch</code><a class="here" href="#switch" aria-label="Link to this">#</a></h2>
+<p>Turns lamps, sounds, effects, pushes, hazards, teleporters, ground and triggers on or off. Switched on again, a sound that does not loop is heard again. It arms a trigger that works once.</p>
+<pre><code><span class="a">arena.switch</span>({name = <span class="s">&quot;alarm&quot;</span>, on = <span class="k">true</span>})
+<span class="a">arena.switch</span>({name = <span class="s">&quot;fan&quot;</span>, on = <span class="s">&quot;toggle&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td><strong>Required.</strong> Their name.</td></tr><tr><td><code>on</code></td><td><code>boolean</code> or <code>"toggle"</code></td><td><strong>Required.</strong> On, off, or the other way round.</td></tr></tbody></table></div>
+<h2 id="lamp"><code>arena.lamp</code><a class="here" href="#lamp" aria-label="Link to this">#</a></h2>
+<p>Changes how lamps look, whether they are on or not. What you leave out stays.</p>
+<pre><code><span class="a">arena.lamp</span>({name = <span class="s">&quot;alarm&quot;</span>, colour = {<span class="n">1</span>, <span class="n">0.1</span>, <span class="n">0</span>}, intensity = <span class="n">4</span>, pattern = <span class="s">&quot;pulse&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td><strong>Required.</strong> Their name.</td></tr><tr><td><code>colour</code></td><td><code>Colour</code></td><td>Each part 0 to 1.</td></tr><tr><td><code>intensity</code></td><td><code>number</code></td><td>How bright. 0 to 25.</td></tr><tr><td><code>pattern</code></td><td><code>"steady"</code> <code>"flicker"</code> <code>"pulse"</code> <code>"strobe"</code> <code>"candle"</code></td><td>How it burns.</td></tr></tbody></table></div>
+<h2 id="trigger"><code>arena.trigger</code><a class="here" href="#trigger" aria-label="Link to this">#</a></h2>
+<p>Sets the map's Triggers off. Does nothing while one is off or resting.</p>
+<pre><code><span class="a">arena.trigger</span>({name = <span class="s">&quot;plate&quot;</span>, player = <span class="n">1</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td><strong>Required.</strong> Their name.</td></tr><tr><td><code>player</code></td><td><code>number</code></td><td>As if this player had.</td></tr></tbody></table></div>
+<h2 id="gate"><code>arena.gate</code><a class="here" href="#gate" aria-label="Link to this">#</a></h2>
+<p>Opens or closes one way through a teleporter. To work teleporters by name, use <code>arena.switch</code>.</p>
+<pre><code><span class="a">arena.gate</span>({gate = <span class="n">1</span>, open = <span class="k">false</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>gate</code></td><td><code>number</code></td><td><strong>Required.</strong> Its number, from 1, in the order the map has them. A two-way teleporter counts as two.</td></tr><tr><td><code>open</code></td><td><code>boolean</code></td><td><strong>Required.</strong> Open or shut.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

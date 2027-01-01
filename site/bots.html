@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bots, Impulse Arena Luau API</title>
+<meta name="description" content="Bots play by themselves. Give one an order with botGoal, or take over parts of it with botControl and say what they do with botDo.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html" aria-current=page>Bots</a><ul><li><a href="#addbot"><code>addBot</code></a></li><li><a href="#removebot"><code>removeBot</code></a></li><li><a href="#botgoal"><code>botGoal</code></a></li><li><a href="#botcontrol"><code>botControl</code></a></li><li><a href="#botdo"><code>botDo</code></a></li><li><a href="#bothint"><code>botHint</code></a></li><li><a href="#removebothint"><code>removeBotHint</code></a></li></ul></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>Bots</h1>
+<p>Bots play by themselves. Give one an order with <code>botGoal</code>, or take over parts of it with <code>botControl</code> and say what they do with <code>botDo</code>.</p>
+<h2 id="addbot"><code>arena.addBot</code><a class="here" href="#addbot" aria-label="Link to this">#</a></h2>
+<p>Adds a bot. An error when the match is full.</p>
+<pre><code><span class="a">arena.addBot</span>({name = <span class="s">&quot;WARDEN&quot;</span>, team = <span class="n">1</span>, level = <span class="s">&quot;hard&quot;</span>, personality = <span class="s">&quot;guardian&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>What it is called. Up to 24 characters. Default: Bot and its number.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>Its side, from 0. Default: the game chooses.</td></tr><tr><td><code>level</code></td><td><code>"easy"</code> <code>"medium"</code> <code>"hard"</code> <code>"dynamic"</code></td><td>How good it is, whatever the match is set to. Needs a game newer than build 156. Default: the match's.</td></tr><tr><td><code>personality</code></td><td><code>string</code></td><td>"steady", "marksman", "guardian", "hunter", "trickster" or "brawler", or one a mod adds. Needs a game newer than build 156. Default: the game chooses.</td></tr></tbody></table></div>
+<h2 id="removebot"><code>arena.removeBot</code><a class="here" href="#removebot" aria-label="Link to this">#</a></h2>
+<p>Takes a bot out of the match.</p>
+<pre><code><span class="a">arena.removeBot</span>({player = -<span class="n">1</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> The bot. A person is an error.</td></tr></tbody></table></div>
+<h2 id="botgoal"><code>arena.botGoal</code><a class="here" href="#botgoal" aria-label="Link to this">#</a></h2>
+<p>Tells bots where to go. They still fight and find their own way. Give one of <code>volumes</code>, <code>at</code>, <code>chase</code> and <code>item</code>. An order for one bot comes before one for its side, and that before one for all.</p>
+<pre><code><span class="a">arena.botGoal</span>({team = <span class="n">1</span>, at = {<span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>}, priority = <span class="n">0.6</span>, deadline = <span class="n">20</span>})
+<span class="a">arena.botGoal</span>({player = -<span class="n">1</span>, chase = <span class="n">1</span>})
+<span class="a">arena.botGoal</span>({item = <span class="s">&quot;core&quot;</span>})
+<span class="a">arena.botGoal</span>({volumes = {<span class="s">&quot;bunker1&quot;</span>}})
+<span class="a">arena.botGoal</span>({clear = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td>One bot.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>The bots of one side. Default: every bot.</td></tr><tr><td><code>volumes</code></td><td><code>{string}</code></td><td>Zones of yours or shelters' rooms. Each bot goes to the nearest and stays in it. The first 8 count.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>A place.</td></tr><tr><td><code>chase</code></td><td><code>number</code></td><td>A player to go after.</td></tr><tr><td><code>item</code></td><td><code>string</code></td><td>An item of yours.</td></tr><tr><td><code>priority</code></td><td><code>number</code></td><td>From 0.5 it matters more than what they are about; from 0.9 they drop everything. 0 to 1. Default: 0.</td></tr><tr><td><code>deadline</code></td><td><code>number</code></td><td>Seconds until the order ends. They set off in time to make it. 0 to 600. Default: no end.</td></tr><tr><td><code>clear</code></td><td><code>boolean</code></td><td>Takes the order back. Default: false.</td></tr></tbody></table></div>
+<h2 id="botcontrol"><code>arena.botControl</code><a class="here" href="#botcontrol" aria-label="Link to this">#</a></h2>
+<p>Takes over parts of bots, or gives them back. Name a bot or a side; with neither, every bot. <code>botThink</code> then tells you ten times a second what each one sees, and <code>arena.botDo</code> moves it.</p>
+<pre><code><span class="a">arena.botControl</span>({player = -<span class="n">1</span>, parts = {<span class="s">&quot;goal&quot;</span>, <span class="s">&quot;aim&quot;</span>}})
+<span class="a">arena.botControl</span>({team = <span class="n">1</span>, parts = {<span class="s">&quot;all&quot;</span>}, on = <span class="k">false</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td>One bot.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>The bots of one side.</td></tr><tr><td><code>parts</code></td><td>a list of <code>"goal"</code> <code>"target"</code> <code>"aim"</code> <code>"fire"</code> <code>"move"</code> <code>"gun"</code> <code>"listen"</code> <code>"all"</code></td><td><strong>Required.</strong> "listen" takes nothing over and only calls <code>botThink</code>.</td></tr><tr><td><code>on</code></td><td><code>boolean</code></td><td><code>false</code> gives them back. Default: true.</td></tr></tbody></table></div>
+<h2 id="botdo"><code>arena.botDo</code><a class="here" href="#botdo" aria-label="Link to this">#</a></h2>
+<p>Says what a bot does with the parts you control. It goes on doing it until you say otherwise; <code>jump</code> and <code>blast</code> are done once.</p>
+<pre><code><span class="a">arena.botDo</span>({player = -<span class="n">1</span>, goal = {<span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>}, look = {<span class="n">0</span>, <span class="n">2</span>, <span class="n">5</span>}, target = <span class="n">1</span>, gun = <span class="s">&quot;rocket&quot;</span>, fire = <span class="k">true</span>, blast = <span class="k">true</span>, forward = <span class="n">1</span>, right = -<span class="n">0.5</span>, crouch = <span class="k">false</span>, jump = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> The bot.</td></tr><tr><td><code>goal</code></td><td><code>Point</code></td><td>Where to go. Needs "goal".</td></tr><tr><td><code>look</code></td><td><code>Point</code></td><td>What to look at. Needs "aim".</td></tr><tr><td><code>target</code></td><td><code>number</code></td><td>Who to fight, 0 for nobody. Needs "target".</td></tr><tr><td><code>gun</code></td><td><code>string</code></td><td>The gun to hold. Needs "gun".</td></tr><tr><td><code>fire</code></td><td><code>boolean</code></td><td>Needs "fire".</td></tr><tr><td><code>blast</code></td><td><code>boolean</code></td><td>One air blast. Needs "fire".</td></tr><tr><td><code>forward</code></td><td><code>number</code></td><td>Needs "move", as do the next three. -1 to 1.</td></tr><tr><td><code>right</code></td><td><code>number</code></td><td>Less than 0 is left. -1 to 1.</td></tr><tr><td><code>crouch</code></td><td><code>boolean</code></td><td>Stays down.</td></tr><tr><td><code>jump</code></td><td><code>boolean</code></td><td>One jump.</td></tr></tbody></table></div>
+<h2 id="bothint"><code>arena.botHint</code><a class="here" href="#bothint" aria-label="Link to this">#</a></h2>
+<p>Tells bots about a place. 64 at most; more are ignored.</p>
+<pre><code><span class="a">arena.botHint</span>({id = <span class="s">&quot;nest&quot;</span>, kind = <span class="s">&quot;watch&quot;</span>, at = {<span class="n">0</span>, <span class="n">8</span>, <span class="n">0</span>}, radius = <span class="n">10</span>, team = <span class="n">0</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td><strong>Required.</strong> Your name for it. Up to 64 characters.</td></tr><tr><td><code>kind</code></td><td><code>"spot"</code> <code>"watch"</code> <code>"avoid"</code></td><td><strong>Required.</strong> Somewhere good to be, to look at, or to stay away from.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td><strong>Required.</strong> Where.</td></tr><tr><td><code>radius</code></td><td><code>number</code></td><td>Metres. 0.5 to 100. Default: 5.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>Only for one side's bots. Default: every bot.</td></tr></tbody></table></div>
+<h2 id="removebothint"><code>arena.removeBotHint</code><a class="here" href="#removebothint" aria-label="Link to this">#</a></h2>
+<p>Takes a hint back.</p>
+<pre><code><span class="a">arena.removeBotHint</span>({id = <span class="s">&quot;nest&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td><strong>Required.</strong> Its id. Up to 64 characters.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

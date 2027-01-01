@@ -11,17 +11,30 @@ Every command a script can give and every callback it can hear, for map and rule
 
 ## Set up your editor
 
-Any text editor works. Visual Studio Code can also suggest commands and fields as you type, show their help, and mark mistakes before you start the game:
+In the Arena Editor's first window, choose your map and press **SCRIPT**. It puts the script in the map's settings, puts everything you need in the map's folder, and opens it in [Visual Studio Code](https://code.visualstudio.com), or shows the folder if you do not have that. Press it again at any time to open the script. Build 156 and older have no SCRIPT button: see below.
 
-1. Install the extension **Luau Language Server** (`JohnnyMorganz.luau-lsp`).
-2. Copy what is in the [`luau`](../luau) folder into your map's folder: `arena.luau`, `main.luau` (a small script to start from), and the `.vscode` and `.api` folders. Keep `.api` as it is: the game packs everything in a map's folder except what starts with a point, and refuses a map that carries the definitions in it. Open your map's folder in Visual Studio Code.
-3. Close the map in the Arena Editor and open its `map.rivetscene` in the text editor. Find the component `ImpulseArena.Map` and add the script to its `properties`:
+Visual Studio Code suggests commands and fields as you type, shows their help and marks mistakes, once it has the extension **Luau Language Server** (`JohnnyMorganz.luau-lsp`), which it offers the first time. Any other text editor works too.
+
+| In the map's folder | What it is |
+|---|---|
+| `main.luau` | Your script |
+| `arena.luau` | The commands, with their help. Do not change it |
+| `AGENTS.md`, `CLAUDE.md` | Instructions for an AI assistant: [how to write one that way](https://impulse-arena.github.io/Mods/assistant.html) |
+| `.api` | This reference, and `test.cmd`, which plays the map for a few seconds with bots and says what the script did wrong |
+| `.vscode` | Settings for Visual Studio Code |
+
+The game packs everything in a map's folder except `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` and what starts with a point.
+
+Keep the script open beside the Arena Editor, and press F5 there to play the map with the script as last saved. The button sets `"mode": false`, which means the script adds to the modes the map has. Make it `true` in the map's `script` setting if the script is a game of its own, to be played as SCRIPTED.
+
+### Set it up by hand
+
+1. Copy what is in the [`luau`](https://github.com/Impulse-Arena/Mods/tree/main/luau) folder into your map's folder.
+2. Close the map in the Arena Editor and open its `map.rivetscene` in a text editor. Find the component `ImpulseArena.Map` and add the script to its `properties`:
 
    ```json
-   "script": { "file": "main.luau", "modules": { "arena": "arena.luau" }, "uses": ["arena.zone", "arena.message"] }
+   "script": { "file": "main.luau", "modules": { "arena": "arena.luau" }, "mode": false, "uses": ["arena.zone", "arena.label", "arena.scoring", "arena.score", "arena.message", "arena.readout"] }
    ```
-
-The Arena Editor has no script window of its own. Keep the script open beside it, and press F5 there to play the map with the script as last saved. A map with a script can be played as SCRIPTED. Put `"mode": false` beside `file` if the script only adds to the map.
 
 Scripts work in maps today. A rule that plays on any map has to be packed with a tool that is not published yet: see [Making a mod](MAKING-MODS.md).
 
@@ -47,7 +60,7 @@ return rules
 
 - **A script returns a table of callbacks.** The game calls the ones you have.
 - **`arena.zone({...})` and `rivet.emit("arena.zone", {...})` are the same.** The module only adds help in your editor. Without it, use `rivet.emit`.
-- **Ask for every command you use** in `uses`, by its full name. One you did not ask for stops the script.
+- **A script asks for the commands it uses** in the `uses` list of its `script` setting. The Arena Editor adds the ones your files call as `arena.zone(...)`. Write in the ones you give with `rivet.emit`. With build 156 and older, write in all of them. One that was not asked for stops the script.
 - **Commands are done after your callback ends**, in order. They give nothing back. See what became of them in the next `tick`.
 - **A mistake stops the script**, and the match goes on without it. If the game refuses a command, the feed says so. The server's log has every error.
 - **Numbers outside a range are brought to its nearest end**, unless the table says it is an error.

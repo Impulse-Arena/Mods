@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The match, Impulse Arena Luau API</title>
+<meta name="description" content="The clock, the score and who wins. SCRIPTED is the mode a map&#x27;s own script runs as a game of its own.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html" aria-current=page>The match</a><ul><li><a href="#timer"><code>timer</code></a></li><li><a href="#scoring"><code>scoring</code></a></li><li><a href="#score"><code>score</code></a></li><li><a href="#win"><code>win</code></a></li><li><a href="#winner"><code>winner</code></a></li><li><a href="#reset"><code>reset</code></a></li><li><a href="#ring"><code>ring</code></a></li></ul></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>The match</h1>
+<p>The clock, the score and who wins. SCRIPTED is the mode a map's own script runs as a game of its own.</p>
+<h2 id="timer"><code>arena.timer</code><a class="here" href="#timer" aria-label="Link to this">#</a></h2>
+<p>Sets how much time is left. Only in SCRIPTED; other modes ignore it.</p>
+<pre><code><span class="a">arena.timer</span>({seconds = <span class="n">120</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>seconds</code></td><td><code>number</code></td><td><strong>Required.</strong> Time left from now. 1 to 3600, or an error.</td></tr></tbody></table></div>
+<h2 id="scoring"><code>arena.scoring</code><a class="here" href="#scoring" aria-label="Link to this">#</a></h2>
+<p>Your script keeps each player's score from here on. Turns the frag and score limits off and puts your heading on the standings. In DEATHMATCH, TEAM DEATHMATCH and SCRIPTED; an error in other modes, with one life a round, in an infection, and for a second script.</p>
+<pre><code><span class="a">arena.scoring</span>({title = <span class="s">&quot;LAPS&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td><strong>Required.</strong> The heading of the score's column. Shown in capitals. Up to 12 characters.</td></tr></tbody></table></div>
+<h2 id="score"><code>arena.score</code><a class="here" href="#score" aria-label="Link to this">#</a></h2>
+<p>Changes a score. With <code>team</code>, adds to that side's score, in SCRIPTED only. With <code>player</code>, changes that player's own score, which needs <code>arena.scoring</code> first and stays between 0 and 30000.</p>
+<pre><code><span class="a">arena.score</span>({team = <span class="n">1</span>, points = <span class="n">3</span>})
+<span class="a">arena.score</span>({player = <span class="n">1</span>, points = <span class="n">1</span>})
+<span class="a">arena.score</span>({player = <span class="n">1</span>, total = <span class="n">5</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>team</code></td><td><code>number</code></td><td>0 or 1.</td></tr><tr><td><code>player</code></td><td><code>number</code></td><td>Whose score, in place of a side's.</td></tr><tr><td><code>points</code></td><td><code>number</code></td><td>How many to add, a whole number. Less than 0 takes away. At most 100 at a time for a side. Default: 1.</td></tr><tr><td><code>total</code></td><td><code>number</code></td><td>With <code>player</code>: the new score, in place of <code>points</code>.</td></tr></tbody></table></div>
+<h2 id="win"><code>arena.win</code><a class="here" href="#win" aria-label="Link to this">#</a></h2>
+<p>Ends a SCRIPTED match with a side as the winner. Other modes ignore it: use <code>arena.winner</code>.</p>
+<pre><code><span class="a">arena.win</span>({team = <span class="n">0</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>team</code></td><td><code>number</code></td><td><strong>Required.</strong> 0 or 1.</td></tr></tbody></table></div>
+<h2 id="winner"><code>arena.winner</code><a class="here" href="#winner" aria-label="Link to this">#</a></h2>
+<p>Ends the match in any mode. Give <code>player</code> or <code>team</code>, one of them. In a team mode a player's whole side wins. Does nothing once there is a winner.</p>
+<pre><code><span class="a">arena.winner</span>({player = <span class="n">1</span>})
+<span class="a">arena.winner</span>({team = <span class="n">1</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td>Who won.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>Which side won, from 0.</td></tr></tbody></table></div>
+<h2 id="reset"><code>arena.reset</code><a class="here" href="#reset" aria-label="Link to this">#</a></h2>
+<p>A new round: takes away boulders, forgets who is in which zone and respawns everyone playing. Scores, zones, items, targets and teleporters stay as they are, and <code>start</code> is not called again.</p>
+<pre><code><span class="a">arena.reset</span>()</code></pre>
+<h2 id="ring"><code>arena.ring</code><a class="here" href="#ring" aria-label="Link to this">#</a></h2>
+<p>A ring that hurts whoever is outside it. A radius of 0 takes it away.</p>
+<pre><code><span class="a">arena.ring</span>({radius = <span class="n">60</span>, centre = {<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>}, to = <span class="n">10</span>, seconds = <span class="n">90</span>, damage = <span class="n">15</span>})
+<span class="a">arena.ring</span>({radius = <span class="n">0</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>radius</code></td><td><code>number</code></td><td><strong>Required.</strong> Metres. 0 to 2000.</td></tr><tr><td><code>centre</code></td><td><code>Point</code></td><td>Its middle. Default: the middle of the map.</td></tr><tr><td><code>to</code></td><td><code>number</code></td><td>The radius it closes or opens to. 0 to 2000. Default: stays as it is.</td></tr><tr><td><code>seconds</code></td><td><code>number</code></td><td>How long that takes. 0 to 3600. Default: 0.</td></tr><tr><td><code>damage</code></td><td><code>number</code></td><td>Points a second outside it. 0 to 200. Default: 10.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

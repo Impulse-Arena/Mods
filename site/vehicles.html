@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicles, Impulse Arena Luau API</title>
+<meta name="description" content="The Kestrel is the only vehicle.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html" aria-current=page>Vehicles</a><ul><li><a href="#spawnvehicle"><code>spawnVehicle</code></a></li><li><a href="#board"><code>board</code></a></li><li><a href="#vehicles"><code>vehicles</code></a></li></ul></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>Vehicles</h1>
+<p>The Kestrel is the only vehicle.</p>
+<h2 id="spawnvehicle"><code>arena.spawnVehicle</code><a class="here" href="#spawnvehicle" aria-label="Link to this">#</a></h2>
+<p>Puts a vehicle on the map. 255 at most.</p>
+<pre><code><span class="a">arena.spawnVehicle</span>({at = {<span class="n">3</span>, <span class="n">30</span>, <span class="n">4</span>}, yaw = <span class="n">90</span>, kind = <span class="s">&quot;buggy&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>at</code></td><td><code>Point</code></td><td><strong>Required.</strong> Where. Nothing checks that there is room.</td></tr><tr><td><code>yaw</code></td><td><code>number</code></td><td>Which way it faces, in degrees. Default: 0.</td></tr><tr><td><code>kind</code></td><td><code>"buggy"</code></td><td>The Kestrel, which files call "buggy". Default: buggy.</td></tr></tbody></table></div>
+<h2 id="board"><code>arena.board</code><a class="here" href="#board" aria-label="Link to this">#</a></h2>
+<p>Puts a living player or bot in a vehicle. An error if the seat is taken or the other side has the vehicle.</p>
+<pre><code><span class="a">arena.board</span>({player = <span class="n">1</span>, seat = <span class="n">0</span>})
+<span class="a">arena.board</span>({player = <span class="n">2</span>, seat = <span class="n">2</span>, vehicle = <span class="n">0</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>seat</code></td><td><code>number</code></td><td>0 the driver, 1 and 4 the right and left steps, 2 and 3 the right and left of the rear. Default: 0.</td></tr><tr><td><code>vehicle</code></td><td><code>number</code></td><td>Which, from 0, in the order they joined the match. Default: the nearest with that seat free.</td></tr></tbody></table></div>
+<h2 id="vehicles"><code>arena.vehicles</code><a class="here" href="#vehicles" aria-label="Link to this">#</a></h2>
+<p>Rules for every vehicle this match.</p>
+<pre><code><span class="a">arena.vehicles</span>({driverShoots = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>driverShoots</code></td><td><code>boolean</code></td><td>Whether drivers may fire from the wheel. They may not unless a script says so.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

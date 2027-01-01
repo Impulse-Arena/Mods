@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>With an AI assistant, Impulse Arena Luau API</title>
+<meta name="description" content="How to have an AI assistant write a script for an Impulse Arena map.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html" aria-current=page>With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>With an AI assistant</h1>
+<p class="lead">Describe the game you want and let an assistant write the script. It has to read this API first, or it makes up commands that are not there.</p>
+<h2 id="in-your-maps-folder">In your map's folder</h2>
+<p>This is the best way: the assistant reads the map, writes the script and can try it itself.</p>
+<ol><li>In the Arena Editor's first window, choose your map and press <strong>SCRIPT</strong>. Your script opens in Visual Studio Code, with this API and instructions for the assistant beside it. Build 156 and older have no SCRIPT button: <a href="index.html#set-up-your-editor">set the folder up by hand</a>.</li>
+<li>Ask an assistant that works in that folder, such as Claude Code, Codex or Copilot. Most read <code>AGENTS.md</code> there without being told. If yours does not, tell it to.</li>
+<li>Say what you want in your own words: <em>"Put a zone on the bridge. Whoever holds it alone gets a point a second, and bots go for it too."</em></li>
+<li>Press F5 in the Arena Editor to play it, and tell the assistant what was not right.</li></ol>
+<h2 id="in-a-chat">In a chat</h2>
+<p>Give the assistant this address, or <a href="llms-full.txt" download>download the file</a> and attach it. It is everything on these pages as plain text.</p>
+<pre class="copy"><code>https://impulse-arena.github.io/Mods/llms-full.txt</code></pre>
+<p>A start that works:</p>
+<pre class="copy"><code>Read https://impulse-arena.github.io/Mods/llms-full.txt and follow it. Use only the commands, fields and callbacks it lists.
+Write main.luau for my Impulse Arena map.
+
+What I want: ...
+Places in my map, in metres as x, y, z: ...</code></pre>
+<p>Then put the answer in your map's <code>main.luau</code>. If the game says the script stopped, paste what it said back to the assistant.</p>
+<h2 id="what-the-assistant-is-told">What the assistant is told</h2>
+<p>This is <code>AGENTS.md</code>. It is worth reading if you write scripts yourself, too.</p>
+<p>Instructions for an AI assistant, and for anyone else. Impulse Arena is a fast first-person arena shooter. This folder is one map, and <code>main.luau</code> is its script, written in Luau. The script runs on the match's server and decides rules: zones, scores, things to carry, doors, bots, messages.</p>
+<h3 id="the-files">The files<a class="here" href="#the-files" aria-label="Link to this">#</a></h3>
+<div class="wide"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>main.luau</code></td><td>The script. This is the file to write</td></tr><tr><td><code>.api/API.md</code></td><td>Every command, callback, field, limit and default. <strong>Look here before you use one. Nothing else exists</strong></td></tr><tr><td><code>arena.luau</code></td><td>The commands as functions, with types. Do not change it</td></tr><tr><td><code>map.rivetscene</code></td><td>The map, as JSON. Read it to find places and names. Do not write to it: the Arena Editor may have it open</td></tr><tr><td><code>.api/test.cmd</code></td><td>Plays the map for a few seconds with bots and prints what the script did wrong. Not there in a folder set up by hand</td></tr></tbody></table></div>
+<h3 id="how-to-work">How to work<a class="here" href="#how-to-work" aria-label="Link to this">#</a></h3>
+<ol><li>Read <code>main.luau</code>, then the parts of <code>.api/API.md</code> you need. Search it for <code>### </code> and a command's name, such as <code>### `arena.zone` </code>, or for <code>#### </code> and a callback's name.</li><li>Get real positions and names from <code>map.rivetscene</code> (below). Do not guess them.</li><li>Write the script.</li><li>Run <code>.api\test.cmd</code>. Mend what it says and run it again until it prints <code>OK</code>. Bots play the test, so a script that waits for a person to press USE is not shown to work by it. Say so.</li><li>Tell the person what to look for when they press F5 in the Arena Editor, or PLAY in its first window.</li></ol>
+<h3 id="rules-that-are-easy-to-get-wrong">Rules that are easy to get wrong<a class="here" href="#rules-that-are-easy-to-get-wrong" aria-label="Link to this">#</a></h3>
+<ul><li>Start with <code>--!strict</code> and <code>local arena = require("arena")</code>. Return one table of callbacks at the end.</li><li>Call commands as <code>arena.name({field = value})</code>. <strong>Do not invent commands, fields or callbacks</strong>, and do not use Roblox's: there is no <code>game</code>, <code>workspace</code>, <code>script</code>, <code>Instance</code>, <code>Vector3</code>, <code>wait()</code> or <code>print</code>.</li><li><strong>Commands return nothing and happen after the callback ends.</strong> To learn what became of one, look at <code>e.players</code>, <code>e.items</code> and the rest in the next <code>tick</code>.</li><li><strong>One mistake stops the whole script for that match.</strong> A player id that has left, a name the map does not have and a missing required field are all mistakes. Check before you ask: <code>if p.alive then</code>.</li><li>A position is <code>{x, y, z}</code> in metres with <strong>y up</strong>. <code>{x = 1}</code> is wrong. Luau lists start at 1, so x is <code>at[1]</code>, y is <code>at[2]</code> and z is <code>at[3]</code>.</li><li><strong>Sides count from 0</strong>: 0 is BLUE, 1 is RED. In <code>tick</code>, side 0's score is <code>e.scores[1]</code>.</li><li>Players are numbers. Bots are less than 0. Nobody is 0.</li><li>A field the reference marks that way holds <code>rivet.null</code> and not <code>nil</code> when there is nothing: <code>if p.gun ~= rivet.null then</code>.</li><li><code>tick</code> comes ten times a second. Change a readout only when its words change, and do not send banners from every tick.</li><li><code>arena.score</code> needs <code>arena.scoring</code> first, in <code>start</code>.</li><li>Time things with <code>task.delay(seconds, callback)</code> or <code>task.wait(seconds)</code>, or compare <code>e.time</code>. Never loop until something happens: a slow script is stopped.</li><li>Forget what you kept about a player in <code>playerLeft</code>. The next person can be given the same number.</li><li>Keep words for players short. The banner holds 120 characters.</li><li>Nothing is kept from one match to the next, and there are no files or network.</li></ul>
+<p>If what the person wants needs something the reference does not have, such as a menu, a new projectile, a cut scene or saved progress, say that it cannot be done yet and offer the nearest thing that can.</p>
+<h3 id="finding-places-and-names-in-the-map">Finding places and names in the map<a class="here" href="#finding-places-and-names-in-the-map" aria-label="Link to this">#</a></h3>
+<p><code>map.rivetscene</code> holds <code>entities</code>. Each has a <code>name</code>, a <code>localTransform.position</code> with <code>x</code>, <code>y</code> and <code>z</code> in metres, and <code>components</code> with a <code>type</code> and <code>properties</code>.</p>
+<div class="wide"><table><thead><tr><th>To find</th><th>Look for</th></tr></thead><tbody><tr><td>Where people start</td><td><code>ImpulseArena.Spawn</code></td></tr><tr><td>A named box to use in <code>arena.zone({id = ..., volume = ...})</code></td><td><code>ImpulseArena.Volume</code>, its <code>name</code> property</td></tr><tr><td>Doors, lifts and moving models for <code>arena.mover</code></td><td><code>ImpulseArena.Mover</code>, its <code>name</code> property</td></tr><tr><td>What <code>arena.switch</code>, <code>arena.lamp</code> and <code>arena.trigger</code> work</td><td><code>ImpulseArena.Lamp</code>, <code>Sound</code>, <code>Effect</code>, <code>Push</code>, <code>Hurt</code> and <code>Trigger</code>, their <code>name</code> property</td></tr><tr><td>Floors and walls</td><td>Entities with a <code>brush</code>: <code>size</code> is the whole box, and the position is its middle</td></tr></tbody></table></div>
+<p>A thing with an empty <code>name</code> property cannot be worked by a script. Ask the person to name it in the Arena Editor.</p>
+<h3 id="the-uses-list">The <code>uses</code> list<a class="here" href="#the-uses-list" aria-label="Link to this">#</a></h3>
+<p>The map lists the commands its script may give, in the <code>script</code> setting of its <code>ImpulseArena.Map</code> component. The Arena Editor adds the ones <code>main.luau</code> calls when it packs the map. Build 156 and older do not: there, every command has to be in <code>uses</code> by hand, such as <code>"arena.zone"</code>, or the script stops with <code>capability denied</code>.</p>
+<h3 id="which-mode-it-plays-in">Which mode it plays in<a class="here" href="#which-mode-it-plays-in" aria-label="Link to this">#</a></h3>
+<p>With <code>"mode": false</code> in that same <code>script</code> setting, the script adds to the map's own modes, such as DEATHMATCH. Without it or with <code>true</code>, the map can be played as SCRIPTED, where the script is the whole game. <code>arena.timer</code>, <code>arena.win</code> and a side's score with <code>arena.score({team = ...})</code> only work there. Ask the person to change the setting with the map closed in the Arena Editor.</p>
+<h3 id="worked-examples">Worked examples<a class="here" href="#worked-examples" aria-label="Link to this">#</a></h3>
+<h3 id="hold-the-middle">Hold the middle<a class="here" href="#hold-the-middle" aria-label="Link to this">#</a></h3>
+<pre><code><span class="c">--!strict</span>
+<span class="k">local</span> arena = require(<span class="s">&quot;arena&quot;</span>)
+<span class="k">local</span> rules = {}
+<span class="k">local</span> inside: {[number]: boolean} = {}
+
+<span class="k">function</span> rules.start(e: <span class="a">arena.Start</span>)
+	<span class="a">arena.scoring</span>({title = <span class="s">&quot;HOLD&quot;</span>})
+	<span class="a">arena.zone</span>({id = <span class="s">&quot;hill&quot;</span>, min = {-<span class="n">4</span>, -<span class="n">1</span>, -<span class="n">4</span>}, max = {<span class="n">4</span>, <span class="n">5</span>, <span class="n">4</span>}})
+	<span class="a">arena.label</span>({id = <span class="s">&quot;hill&quot;</span>, at = {<span class="n">0</span>, <span class="n">4</span>, <span class="n">0</span>}, text = <span class="s">&quot;HOLD THIS&quot;</span>})
+	<span class="c">-- Bots come too, or the hill is empty when one person plays.</span>
+	<span class="a">arena.botGoal</span>({volumes = {<span class="s">&quot;hill&quot;</span>}, priority = <span class="n">0.6</span>})
+<span class="k">end</span>
+
+<span class="k">function</span> rules.zone(e: <span class="a">arena.Zone</span>) inside[e.player] = <span class="k">true</span> <span class="k">end</span>
+<span class="k">function</span> rules.zoneExit(e: <span class="a">arena.ZoneExit</span>) inside[e.player] = <span class="k">nil</span> <span class="k">end</span>
+
+<span class="c">-- A point a second to whoever holds it alone.</span>
+<span class="k">local</span> nextPoint = <span class="n">0</span>
+<span class="k">function</span> rules.tick(e: <span class="a">arena.Tick</span>)
+	<span class="k">if</span> e.time &lt; nextPoint <span class="k">then</span> <span class="k">return</span> <span class="k">end</span>
+	nextPoint = e.time + <span class="n">1</span>
+	<span class="k">local</span> holder, count = <span class="n">0</span>, <span class="n">0</span>
+	<span class="k">for</span> _, p <span class="k">in</span> e.players <span class="k">do</span>
+		<span class="k">if</span> p.alive <span class="k">and</span> inside[p.id] <span class="k">then</span>
+			holder = p.id
+			count += <span class="n">1</span>
+		<span class="k">end</span>
+	<span class="k">end</span>
+	<span class="k">if</span> count == <span class="n">1</span> <span class="k">then</span> <span class="a">arena.score</span>({player = holder, points = <span class="n">1</span>}) <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">return</span> rules</code></pre>
+<h3 id="carry-something-home">Carry something home<a class="here" href="#carry-something-home" aria-label="Link to this">#</a></h3>
+<pre><code><span class="c">--!strict</span>
+<span class="k">local</span> arena = require(<span class="s">&quot;arena&quot;</span>)
+<span class="k">local</span> rules = {}
+<span class="k">local</span> HOME = {<span class="n">10</span>, <span class="n">1</span>, <span class="n">0</span>}
+
+<span class="k">local</span> <span class="k">function</span> putBack()
+	<span class="a">arena.item</span>({id = <span class="s">&quot;core&quot;</span>, at = HOME, appearance = <span class="s">&quot;mega&quot;</span>, size = <span class="n">0.8</span>})
+<span class="k">end</span>
+
+<span class="k">function</span> rules.start(e: <span class="a">arena.Start</span>)
+	<span class="a">arena.scoring</span>({title = <span class="s">&quot;CORES&quot;</span>})
+	<span class="a">arena.zone</span>({id = <span class="s">&quot;goal&quot;</span>, min = {-<span class="n">13</span>, -<span class="n">1</span>, -<span class="n">3</span>}, max = {-<span class="n">7</span>, <span class="n">4</span>, <span class="n">3</span>}})
+	<span class="a">arena.label</span>({id = <span class="s">&quot;goal&quot;</span>, at = {-<span class="n">10</span>, <span class="n">3</span>, <span class="n">0</span>}, text = <span class="s">&quot;BRING IT HERE&quot;</span>})
+	putBack()
+	<span class="a">arena.botGoal</span>({item = <span class="s">&quot;core&quot;</span>, priority = <span class="n">0.5</span>})
+<span class="k">end</span>
+
+<span class="k">local</span> carrier = <span class="n">0</span>
+<span class="k">function</span> rules.pickup(e: <span class="a">arena.Pickup</span>)
+	carrier = e.player
+	<span class="a">arena.mark</span>({player = e.player, on = <span class="k">true</span>})
+	<span class="a">arena.say</span>({text = <span class="s">&quot;The core is on the move&quot;</span>})
+	<span class="c">-- A bot that has it takes it home.</span>
+	<span class="k">if</span> e.player &lt; <span class="n">0</span> <span class="k">then</span> <span class="a">arena.botGoal</span>({player = e.player, volumes = {<span class="s">&quot;goal&quot;</span>}, priority = <span class="n">1</span>}) <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="c">-- However they lose it: killed, gone, or taken by this script.</span>
+<span class="k">function</span> rules.drop(e: <span class="a">arena.Drop</span>)
+	carrier = <span class="n">0</span>
+	<span class="k">if</span> e.how ~= <span class="s">&quot;left&quot;</span> <span class="k">then</span> <span class="a">arena.mark</span>({player = e.player, on = <span class="k">false</span>}) <span class="k">end</span>
+	<span class="k">if</span> e.player &lt; <span class="n">0</span> <span class="k">and</span> e.how ~= <span class="s">&quot;left&quot;</span> <span class="k">then</span> <span class="a">arena.botGoal</span>({player = e.player, clear = <span class="k">true</span>}) <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">function</span> rules.zone(e: <span class="a">arena.Zone</span>)
+	<span class="k">if</span> e.zone ~= <span class="s">&quot;goal&quot;</span> <span class="k">or</span> e.player ~= carrier <span class="k">then</span> <span class="k">return</span> <span class="k">end</span>
+	<span class="a">arena.score</span>({player = e.player, points = <span class="n">1</span>})
+	<span class="a">arena.message</span>({text = e.name .. <span class="s">&quot; BROUGHT IT HOME&quot;</span>, seconds = <span class="n">3</span>})
+	<span class="a">arena.drop</span>({id = <span class="s">&quot;core&quot;</span>})
+	<span class="a">arena.moveObject</span>({kind = <span class="s">&quot;item&quot;</span>, id = <span class="s">&quot;core&quot;</span>, at = HOME})
+<span class="k">end</span>
+
+<span class="c">-- It fell out of the map.</span>
+<span class="k">function</span> rules.itemLost(e: <span class="a">arena.ItemLost</span>) putBack() <span class="k">end</span>
+
+<span class="k">return</span> rules</code></pre>
+<h3 id="something-that-happens-every-so-often">Something that happens every so often<a class="here" href="#something-that-happens-every-so-often" aria-label="Link to this">#</a></h3>
+<pre><code><span class="c">--!strict</span>
+<span class="k">local</span> arena = require(<span class="s">&quot;arena&quot;</span>)
+<span class="k">local</span> rules = {}
+
+<span class="k">local</span> <span class="k">function</span> storm()
+	<span class="a">arena.alert</span>({title = <span class="s">&quot;STORM IN {n}&quot;</span>, seconds = <span class="n">5</span>, advice = <span class="s">&quot;KEEP AWAY FROM THE MIDDLE&quot;</span>})
+	<span class="a">task.wait</span>(<span class="n">5</span>)
+	<span class="a">arena.alert</span>({})
+	<span class="a">arena.blast</span>({at = {<span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>}, radius = <span class="n">8</span>, damage = <span class="n">60</span>, how = <span class="s">&quot;struck&quot;</span>})
+	<span class="c">-- The clock stands still when the match ends, and a new match cancels what waits.</span>
+	<span class="a">task.delay</span>(<span class="n">20</span>, storm)
+<span class="k">end</span>
+
+<span class="k">function</span> rules.start(e: <span class="a">arena.Start</span>)
+	<span class="a">task.delay</span>(<span class="n">10</span>, storm)
+<span class="k">end</span>
+
+<span class="k">return</span> rules</code></pre>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

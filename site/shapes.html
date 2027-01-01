@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shapes, Impulse Arena Luau API</title>
+<meta name="description" content="What the callbacks&#x27; lists are made of.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html" aria-current=page>Shapes</a><ul><li><a href="#point"><code>Point</code></a></li><li><a href="#colour"><code>Colour</code></a></li><li><a href="#volume"><code>Volume</code></a></li><li><a href="#gun"><code>Gun</code></a></li><li><a href="#player"><code>Player</code></a></li><li><a href="#itemstate"><code>ItemState</code></a></li><li><a href="#rockstate"><code>RockState</code></a></li><li><a href="#seen"><code>Seen</code></a></li><li><a href="#known"><code>Known</code></a></li><li><a href="#ping"><code>Ping</code></a></li><li><a href="#bot"><code>Bot</code></a></li></ul></li></ul>
+</nav></details>
+<main>
+<h1>Shapes</h1>
+<p>What the callbacks' lists are made of.</p>
+<h3 id="point"><code>Point</code><a class="here" href="#point" aria-label="Link to this">#</a></h3>
+<p>A place or a direction: {x, y, z} in metres, y up, less than 2 km from the middle of the map.</p>
+<h3 id="colour"><code>Colour</code><a class="here" href="#colour" aria-label="Link to this">#</a></h3>
+<p>{red, green, blue}, each 0 to 1. Above 1 glows where a command allows it.</p>
+<h3 id="volume"><code>Volume</code><a class="here" href="#volume" aria-label="Link to this">#</a></h3>
+<p>A named box of the map.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>What <code>arena.zone</code> and <code>arena.botGoal</code> call it.</td></tr><tr><td><code>min</code></td><td><code>Point</code></td><td>Its smallest corner.</td></tr><tr><td><code>max</code></td><td><code>Point</code></td><td>Its largest.</td></tr></tbody></table></div>
+<h3 id="gun"><code>Gun</code><a class="here" href="#gun" aria-label="Link to this">#</a></h3>
+<p>A gun of this match.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td>What commands call it.</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>What players call it.</td></tr><tr><td><code>role</code></td><td><code>string</code></td><td>"rocket", "rail", "guided" or "melee", for a gun that is one of those. <code>rivet.null</code> when there is none.</td></tr><tr><td><code>power</code></td><td><code>number</code></td><td>Its place from weakest to strongest.</td></tr></tbody></table></div>
+<h3 id="player"><code>Player</code><a class="here" href="#player" aria-label="Link to this">#</a></h3>
+<p>Somebody in the match.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>number</code></td><td>Their id: less than 0 for a bot.</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>Their name.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>Their side from 0, or -1 for none.</td></tr><tr><td><code>bot</code></td><td><code>boolean</code></td><td>Whether they are a bot.</td></tr><tr><td><code>spectator</code></td><td><code>boolean</code></td><td>Whether they only watch.</td></tr><tr><td><code>alive</code></td><td><code>boolean</code></td><td>In play and not dead.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Their feet.</td></tr><tr><td><code>aim</code></td><td><code>Point</code></td><td>The way they look, one metre long.</td></tr><tr><td><code>health</code></td><td><code>number</code></td><td>Points of health.</td></tr><tr><td><code>armour</code></td><td><code>number</code></td><td>Points of armour.</td></tr><tr><td><code>gun</code></td><td><code>string</code></td><td>The gun in hand. <code>rivet.null</code> when there is none.</td></tr><tr><td><code>ammo</code></td><td><code>number</code></td><td>Rounds left in it.</td></tr><tr><td><code>kills</code></td><td><code>number</code></td><td>This match.</td></tr><tr><td><code>deaths</code></td><td><code>number</code></td><td>This match.</td></tr><tr><td><code>score</code></td><td><code>number</code></td><td>Their own score: flags, or what <code>arena.score</code> gave them.</td></tr><tr><td><code>frozen</code></td><td><code>boolean</code></td><td>By <code>arena.freeze</code>.</td></tr><tr><td><code>sheltered</code></td><td><code>boolean</code></td><td>In a shelter that takes people in.</td></tr></tbody></table></div>
+<h3 id="itemstate"><code>ItemState</code><a class="here" href="#itemstate" aria-label="Link to this">#</a></h3>
+<p>One of the scripts' items.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td>Its id.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Where it is.</td></tr><tr><td><code>carrier</code></td><td><code>number</code></td><td>Who carries it, or 0.</td></tr></tbody></table></div>
+<h3 id="rockstate"><code>RockState</code><a class="here" href="#rockstate" aria-label="Link to this">#</a></h3>
+<p>One of the scripts' boulders.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td>Its id.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Where it is.</td></tr><tr><td><code>velocity</code></td><td><code>Point</code></td><td>Metres a second.</td></tr><tr><td><code>radius</code></td><td><code>number</code></td><td>Metres.</td></tr></tbody></table></div>
+<h3 id="seen"><code>Seen</code><a class="here" href="#seen" aria-label="Link to this">#</a></h3>
+<p>Somebody a bot can see now.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>number</code></td><td>Who.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>Their side.</td></tr><tr><td><code>enemy</code></td><td><code>boolean</code></td><td>Whether the bot fights them.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Their feet.</td></tr><tr><td><code>health</code></td><td><code>number</code></td><td>Points of health.</td></tr></tbody></table></div>
+<h3 id="known"><code>Known</code><a class="here" href="#known" aria-label="Link to this">#</a></h3>
+<p>Somebody a bot remembers seeing or hearing.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>number</code></td><td>Who.</td></tr><tr><td><code>enemy</code></td><td><code>boolean</code></td><td>Whether the bot fights them.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Where they were.</td></tr><tr><td><code>age</code></td><td><code>number</code></td><td>How long ago: smaller is fresher.</td></tr></tbody></table></div>
+<h3 id="ping"><code>Ping</code><a class="here" href="#ping" aria-label="Link to this">#</a></h3>
+<p>A mark one of the bot's side has made.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>from</code></td><td><code>number</code></td><td>Whose it is.</td></tr><tr><td><code>kind</code></td><td><code>"place"</code> <code>"enemy"</code> <code>"ownflag"</code> <code>"enemyflag"</code> <code>"vehicle"</code> <code>"ride"</code> <code>"point"</code></td><td>What it marks.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Where.</td></tr><tr><td><code>target</code></td><td><code>number</code></td><td>The player it is on, or 0.</td></tr><tr><td><code>age</code></td><td><code>number</code></td><td>How long ago: smaller is fresher.</td></tr></tbody></table></div>
+<h3 id="bot"><code>Bot</code><a class="here" href="#bot" aria-label="Link to this">#</a></h3>
+<p>A bot you control part of.</p>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>number</code></td><td>Its id, less than 0.</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>Its name.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>Its side from 0, or -1 for none.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Its feet.</td></tr><tr><td><code>alive</code></td><td><code>boolean</code></td><td>Whether it is alive.</td></tr><tr><td><code>health</code></td><td><code>number</code></td><td>Points of health.</td></tr><tr><td><code>yaw</code></td><td><code>number</code></td><td>Which way it faces, in degrees.</td></tr><tr><td><code>pitch</code></td><td><code>number</code></td><td>How far up it looks, in degrees.</td></tr><tr><td><code>grounded</code></td><td><code>boolean</code></td><td>Whether it stands on something.</td></tr><tr><td><code>gun</code></td><td><code>string</code></td><td>The gun in hand. <code>rivet.null</code> when there is none.</td></tr><tr><td><code>ammo</code></td><td><code>number</code></td><td>Rounds left in it.</td></tr><tr><td><code>goal</code></td><td><code>Point</code></td><td>Where it is going. <code>rivet.null</code> when there is none.</td></tr><tr><td><code>arrived</code></td><td><code>boolean</code></td><td>Within a metre and a half of it.</td></tr><tr><td><code>controls</code></td><td><code>{string}</code></td><td>The parts you control.</td></tr><tr><td><code>personality</code></td><td><code>string</code></td><td>Its personality's id. Needs a game newer than build 156. Not always there.</td></tr><tr><td><code>level</code></td><td><code>string</code></td><td>"easy", "medium", "hard" or "dynamic". Needs a game newer than build 156. Not always there.</td></tr><tr><td><code>target</code></td><td><code>number</code></td><td>Who it is fighting, or 0. Not always there.</td></tr><tr><td><code>sees</code></td><td>list of <a href="shapes.html#seen"><code>Seen</code></a></td><td>Who it can see now. Not always there.</td></tr><tr><td><code>knows</code></td><td>list of <a href="shapes.html#known"><code>Known</code></a></td><td>Who it remembers. Not always there.</td></tr><tr><td><code>pings</code></td><td>list of <a href="shapes.html#ping"><code>Ping</code></a></td><td>What its side has marked. Not always there.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

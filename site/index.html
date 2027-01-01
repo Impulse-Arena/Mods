@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulse Arena Luau API</title>
+<meta name="description" content="70 commands a map&#x27;s script can give and 28 callbacks it can hear. Scripts are written in Luau and run on the match&#x27;s server.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html" aria-current=page>Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>Script an Impulse Arena map</h1>
+<p class="lead">70 commands a map's script can give and 28 callbacks it can hear. Scripts are written in Luau and run on the match's server.</p>
+<p><a class="go" href="assistant.html">Write one with an AI assistant</a> <a class="to" href="#set-up-your-editor">Set up your editor</a></p>
+<div class="cards"><a class="card" href="match.html"><strong>The match</strong><span>timer, scoring, score, win, winner, reset, ring</span></a><a class="card" href="players.html"><strong>Players</strong><span>setTeam, stats, respawn, freeze, mark, place, teleport, push, hurt, heal, kill, blast, damage, death</span></a><a class="card" href="guns.html"><strong>Guns and power-ups</strong><span>loadout, give, powerup, spawnWeapon</span></a><a class="card" href="screen.html"><strong>On screen and in the ears</strong><span>message, readout, status, alert, say, label, removeLabel, sound, effect, highlight, shot</span></a><a class="card" href="objects.html"><strong>Things a script makes</strong><span>zone, removeZone, item, carry, drop, removeItem, target, removeTarget, rock, removeRock, cloth, removeCloth, attach, detach, moveObject, setEnabled</span></a><a class="card" href="works.html"><strong>Things the map places</strong><span>mover, switch, lamp, trigger, gate</span></a><a class="card" href="vehicles.html"><strong>Vehicles</strong><span>spawnVehicle, board, vehicles</span></a><a class="card" href="bots.html"><strong>Bots</strong><span>addBot, removeBot, botGoal, botControl, botDo, botHint, removeBotHint</span></a><a class="card" href="shelter.html"><strong>Shelters and the button</strong><span>button, bunkers, doors</span></a><a class="card" href="callbacks.html"><strong>Callbacks</strong><span>start, tick, timeUp, flag, playerJoined, playerLeft, spawn, use, damage, death, kill, frag, fired, targetHit, targetBlast, zone, zoneExit, pickup, drop, itemLost, powerup, trigger, mover, rockGone, crushed, botThink, press, sealed</span></a></div>
+<h2 id="set-up-your-editor">Set up your editor<a class="here" href="#set-up-your-editor" aria-label="Link to this">#</a></h2>
+<p>In the Arena Editor's first window, choose your map and press <strong>SCRIPT</strong>. It puts the script in the map's settings, puts everything you need in the map's folder, and opens it in <a href="https://code.visualstudio.com">Visual Studio Code</a>, or shows the folder if you do not have that. Press it again at any time to open the script. Build 156 and older have no SCRIPT button: see below.</p>
+<p>Visual Studio Code suggests commands and fields as you type, shows their help and marks mistakes, once it has the extension <strong>Luau Language Server</strong> (<code>JohnnyMorganz.luau-lsp</code>), which it offers the first time. Any other text editor works too.</p>
+<div class="wide"><table><thead><tr><th>In the map's folder</th><th>What it is</th></tr></thead><tbody><tr><td><code>main.luau</code></td><td>Your script</td></tr><tr><td><code>arena.luau</code></td><td>The commands, with their help. Do not change it</td></tr><tr><td><code>AGENTS.md</code>, <code>CLAUDE.md</code></td><td>Instructions for an AI assistant: <a href="https://impulse-arena.github.io/Mods/assistant.html">how to write one that way</a></td></tr><tr><td><code>.api</code></td><td>This reference, and <code>test.cmd</code>, which plays the map for a few seconds with bots and says what the script did wrong</td></tr><tr><td><code>.vscode</code></td><td>Settings for Visual Studio Code</td></tr></tbody></table></div>
+<p>The game packs everything in a map's folder except <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>DESIGN.md</code> and what starts with a point.</p>
+<p>Keep the script open beside the Arena Editor, and press F5 there to play the map with the script as last saved. The button sets <code>"mode": false</code>, which means the script adds to the modes the map has. Make it <code>true</code> in the map's <code>script</code> setting if the script is a game of its own, to be played as SCRIPTED.</p>
+<h3 id="set-it-up-by-hand">Set it up by hand<a class="here" href="#set-it-up-by-hand" aria-label="Link to this">#</a></h3>
+<ol><li>Copy what is in the <a href="https://github.com/Impulse-Arena/Mods/tree/main/luau"><code>luau</code></a> folder into your map's folder.</li><li>Close the map in the Arena Editor and open its <code>map.rivetscene</code> in a text editor. Find the component <code>ImpulseArena.Map</code> and add the script to its <code>properties</code>:
+<pre><code>&quot;script&quot;: { &quot;file&quot;: &quot;main.luau&quot;, &quot;modules&quot;: { &quot;arena&quot;: &quot;arena.luau&quot; }, &quot;mode&quot;: false, &quot;uses&quot;: [&quot;arena.zone&quot;, &quot;arena.label&quot;, &quot;arena.scoring&quot;, &quot;arena.score&quot;, &quot;arena.message&quot;, &quot;arena.readout&quot;] }</code></pre></li></ol>
+<p>Scripts work in maps today. A rule that plays on any map has to be packed with a tool that is not published yet: see <a href="https://github.com/Impulse-Arena/Mods/blob/main/docs/MAKING-MODS.md">Making a mod</a>.</p><h2 id="how-a-script-works">How a script works<a class="here" href="#how-a-script-works" aria-label="Link to this">#</a></h2>
+<pre><code><span class="c">--!strict</span>
+<span class="k">local</span> arena = require(<span class="s">&quot;arena&quot;</span>)
+<span class="k">local</span> rules = {}
+
+<span class="k">function</span> rules.start(e: <span class="a">arena.Start</span>)
+	<span class="a">arena.zone</span>({id = <span class="s">&quot;goal&quot;</span>, min = {-<span class="n">2</span>, <span class="n">0</span>, -<span class="n">2</span>}, max = {<span class="n">2</span>, <span class="n">3</span>, <span class="n">2</span>}})
+<span class="k">end</span>
+
+<span class="k">function</span> rules.zone(e: <span class="a">arena.Zone</span>)
+	<span class="k">if</span> e.zone == <span class="s">&quot;goal&quot;</span> <span class="k">then</span>
+		<span class="a">arena.message</span>({text = e.name .. <span class="s">&quot; IS HOME&quot;</span>, seconds = <span class="n">4</span>})
+	<span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">return</span> rules</code></pre>
+<ul><li><strong>A script returns a table of callbacks.</strong> The game calls the ones you have.</li><li><strong><code>arena.zone({...})</code> and <code>rivet.emit("arena.zone", {...})</code> are the same.</strong> The module only adds help in your editor. Without it, use <code>rivet.emit</code>.</li><li><strong>A script asks for the commands it uses</strong> in the <code>uses</code> list of its <code>script</code> setting. The Arena Editor adds the ones your files call as <code>arena.zone(...)</code>. Write in the ones you give with <code>rivet.emit</code>. With build 156 and older, write in all of them. One that was not asked for stops the script.</li><li><strong>Commands are done after your callback ends</strong>, in order. They give nothing back. See what became of them in the next <code>tick</code>.</li><li><strong>A mistake stops the script</strong>, and the match goes on without it. If the game refuses a command, the feed says so. The server's log has every error.</li><li><strong>Numbers outside a range are brought to its nearest end</strong>, unless the table says it is an error.</li><li><strong>Everyone in a match shares one script</strong>, which runs on the server. Nothing a script keeps outlives the match.</li><li><strong>No value is <code>rivet.null</code>, not <code>nil</code></strong>, in the few fields that say so. Write <code>if p.gun ~= rivet.null then</code>.</li><li><strong>Waiting:</strong> <code>task.wait(seconds)</code>, <code>task.delay(seconds, callback, ...)</code> and <code>task.cancel(id)</code>. Only inside a callback.</li><li><strong><code>print</code>, files and the network are not there.</strong> To see a value while you work, show it with <code>arena.readout</code>.</li></ul>
+<p>A script may use 16 MB of memory, give 512 commands in one callback, and take 20 milliseconds of a step together with the match's other scripts. One that keeps going over its time is stopped.</p>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

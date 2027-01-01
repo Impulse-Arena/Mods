@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On screen and in the ears, Impulse Arena Luau API</title>
+<meta name="description" content="Words go through the game&#x27;s translations as whole lines, so keep a sentence in one piece.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html" aria-current=page>On screen and in the ears</a><ul><li><a href="#message"><code>message</code></a></li><li><a href="#readout"><code>readout</code></a></li><li><a href="#status"><code>status</code></a></li><li><a href="#alert"><code>alert</code></a></li><li><a href="#say"><code>say</code></a></li><li><a href="#label"><code>label</code></a></li><li><a href="#removelabel"><code>removeLabel</code></a></li><li><a href="#sound"><code>sound</code></a></li><li><a href="#effect"><code>effect</code></a></li><li><a href="#highlight"><code>highlight</code></a></li><li><a href="#shot"><code>shot</code></a></li></ul></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>On screen and in the ears</h1>
+<p>Words go through the game's translations as whole lines, so keep a sentence in one piece.</p>
+<h2 id="message"><code>arena.message</code><a class="here" href="#message" aria-label="Link to this">#</a></h2>
+<p>A banner in the middle of the screen. For everyone, or give <code>player</code> or <code>team</code>, not both. Empty text clears it.</p>
+<pre><code><span class="a">arena.message</span>({text = <span class="s">&quot;FIND THE EXIT&quot;</span>, seconds = <span class="n">4</span>})
+<span class="a">arena.message</span>({text = <span class="s">&quot;YOU ARE IT&quot;</span>, player = <span class="n">1</span>})
+<span class="a">arena.message</span>({text = <span class="s">&quot;DEFEND THE CORE&quot;</span>, team = <span class="n">0</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>text</code></td><td><code>string</code></td><td>What it says. Up to 120 characters.</td></tr><tr><td><code>seconds</code></td><td><code>number</code></td><td>How long it stays. 0.5 to 30. Default: 3.</td></tr><tr><td><code>player</code></td><td><code>number</code></td><td>Only this person. A bot is an error.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>Only this side.</td></tr></tbody></table></div>
+<h2 id="readout"><code>arena.readout</code><a class="here" href="#readout" aria-label="Link to this">#</a></h2>
+<p>Text at the lower left that stays until you change it. For everyone, or give <code>player</code> or <code>team</code>, not both. Empty text clears it.</p>
+<pre><code><span class="a">arena.readout</span>({text = <span class="s">&quot;KEYS 2 / 3\nDOOR LOCKED&quot;</span>})
+<span class="a">arena.readout</span>({text = <span class="s">&quot;LAP 2&quot;</span>, player = <span class="n">1</span>})
+<span class="a">arena.readout</span>({text = <span class="s">&quot;DEFEND&quot;</span>, team = <span class="n">0</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>text</code></td><td><code>string</code></td><td>Two lines at most, with \n between them. Up to 160 characters.</td></tr><tr><td><code>player</code></td><td><code>number</code></td><td>Only this person. A bot is an error.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>Only this side.</td></tr></tbody></table></div>
+<h2 id="status"><code>arena.status</code><a class="here" href="#status" aria-label="Link to this">#</a></h2>
+<p>One line under the score, for everyone. No text clears it.</p>
+<pre><code><span class="a">arena.status</span>({text = <span class="s">&quot;GATE OPENS IN {n}&quot;</span>, seconds = <span class="n">30</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>text</code></td><td><code>string</code></td><td><code>{n}</code> in it counts the seconds down. Up to 90 characters.</td></tr><tr><td><code>seconds</code></td><td><code>number</code></td><td>Where the countdown starts. The line stays after 0. 0 to 3600. Default: 0.</td></tr></tbody></table></div>
+<h2 id="alert"><code>arena.alert</code><a class="here" href="#alert" aria-label="Link to this">#</a></h2>
+<p>A large warning for everyone, with advice under it. No title clears it.</p>
+<pre><code><span class="a">arena.alert</span>({title = <span class="s">&quot;FLOOD IN {n}&quot;</span>, seconds = <span class="n">20</span>, advice = <span class="s">&quot;GET TO HIGH GROUND&quot;</span>, sheltered = <span class="s">&quot;STAY INSIDE&quot;</span>, exposed = <span class="s">&quot;FIND A SHELTER&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td><code>{n}</code> in it counts the seconds down. Up to 60 characters.</td></tr><tr><td><code>seconds</code></td><td><code>number</code></td><td>Where the countdown starts. 0 to 3600. Default: 0.</td></tr><tr><td><code>advice</code></td><td><code>string</code></td><td>A line for everyone. Up to 130 characters.</td></tr><tr><td><code>sheltered</code></td><td><code>string</code></td><td>The line for people in an open shelter. Up to 130 characters.</td></tr><tr><td><code>exposed</code></td><td><code>string</code></td><td>The line for everyone else. Up to 130 characters.</td></tr></tbody></table></div>
+<h2 id="say"><code>arena.say</code><a class="here" href="#say" aria-label="Link to this">#</a></h2>
+<p>A line in the feed.</p>
+<pre><code><span class="a">arena.say</span>({text = <span class="s">&quot;The vault is open&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>text</code></td><td><code>string</code></td><td><strong>Required.</strong> What it says. Up to 120 characters.</td></tr></tbody></table></div>
+<h2 id="label"><code>arena.label</code><a class="here" href="#label" aria-label="Link to this">#</a></h2>
+<p>Words that float at a place in the world. 64 at once; more are ignored. Using an id again changes that one.</p>
+<pre><code><span class="a">arena.label</span>({id = <span class="s">&quot;exit&quot;</span>, at = {<span class="n">0</span>, <span class="n">3</span>, <span class="n">10</span>}, text = <span class="s">&quot;EXIT&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td><strong>Required.</strong> Your name for it. Up to 32 characters.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td><strong>Required.</strong> Where.</td></tr><tr><td><code>text</code></td><td><code>string</code></td><td><strong>Required.</strong> What it says. Up to 40 characters.</td></tr></tbody></table></div>
+<h2 id="removelabel"><code>arena.removeLabel</code><a class="here" href="#removelabel" aria-label="Link to this">#</a></h2>
+<p>Takes a label away.</p>
+<pre><code><span class="a">arena.removeLabel</span>({id = <span class="s">&quot;exit&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td><strong>Required.</strong> Its id. Up to 32 characters.</td></tr></tbody></table></div>
+<h2 id="sound"><code>arena.sound</code><a class="here" href="#sound" aria-label="Link to this">#</a></h2>
+<p>Plays a sound once for everyone.</p>
+<pre><code><span class="a">arena.sound</span>({name = <span class="s">&quot;siren&quot;</span>})
+<span class="a">arena.sound</span>({name = <span class="s">&quot;sfx/bell.ogg&quot;</span>, at = {<span class="n">0</span>, <span class="n">4</span>, <span class="n">0</span>}, volume = <span class="n">2</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td><strong>Required.</strong> One of the game's cues, such as "alarm", "siren" or "count3", or a .ogg or .wav your map or mod carries. Up to 120 characters.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Where it comes from. Default: everywhere.</td></tr><tr><td><code>volume</code></td><td><code>number</code></td><td>How loud. 0 to 4. Default: 1.</td></tr></tbody></table></div>
+<h2 id="effect"><code>arena.effect</code><a class="here" href="#effect" aria-label="Link to this">#</a></h2>
+<p>Shows an effect once. It hurts nobody: use <code>arena.blast</code> for that.</p>
+<pre><code><span class="a">arena.effect</span>({kind = <span class="s">&quot;sparks&quot;</span>, at = {<span class="n">0</span>, <span class="n">2</span>, <span class="n">0</span>}, size = <span class="n">2</span>})
+<span class="a">arena.effect</span>({kind = <span class="s">&quot;nuke&quot;</span>, at = {<span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>}, size = <span class="n">60</span>, shake = <span class="n">1</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>"explosion"</code> <code>"nuke"</code> <code>"steam"</code> <code>"smoke"</code> <code>"sparks"</code> <code>"embers"</code> <code>"fire"</code> <code>"dust"</code> <code>"drips"</code> <code>"snow"</code></td><td><strong>Required.</strong> Which.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td><strong>Required.</strong> Where.</td></tr><tr><td><code>size</code></td><td><code>number</code></td><td>1 to 200 for an explosion or a nuke, 30 if left out. 0.1 to 10 for the others, 1 if left out.</td></tr><tr><td><code>shake</code></td><td><code>number</code></td><td>A nuke's only: how hard it shakes the view. Left out, it goes by distance. 0 to 4.</td></tr></tbody></table></div>
+<h2 id="highlight"><code>arena.highlight</code><a class="here" href="#highlight" aria-label="Link to this">#</a></h2>
+<p>Puts a moment of yours forward for Play of the Game.</p>
+<pre><code><span class="a">arena.highlight</span>({player = <span class="n">1</span>, title = <span class="s">&quot;VAULT OPENED&quot;</span>, points = <span class="n">200</span>, at = {<span class="n">0</span>, <span class="n">2</span>, <span class="n">0</span>}, replace = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Whose play it is.</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td><strong>Required.</strong> What it is called. Shown in capitals. Up to 32 characters.</td></tr><tr><td><code>points</code></td><td><code>number</code></td><td><strong>Required.</strong> How good it was, a whole number. More is likelier to be chosen. 1 to 1000, or an error.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td>Where it happened. Default: where they are.</td></tr><tr><td><code>replace</code></td><td><code>boolean</code></td><td>Counts in place of what the game would give the play. Otherwise it is added. Default: false.</td></tr></tbody></table></div>
+<h2 id="shot"><code>arena.shot</code><a class="here" href="#shot" aria-label="Link to this">#</a></h2>
+<p>Tells the Play of the Game camera what to look at. Nobody's view changes during the match.</p>
+<pre><code><span class="a">arena.shot</span>({at = {<span class="n">0</span>, <span class="n">2</span>, <span class="n">0</span>}, radius = <span class="n">20</span>, seconds = <span class="n">3</span>, speed = <span class="n">10</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>at</code></td><td><code>Point</code></td><td><strong>Required.</strong> The middle of what to show.</td></tr><tr><td><code>radius</code></td><td><code>number</code></td><td><strong>Required.</strong> How much to show, in metres. 0.5 to 200, or an error.</td></tr><tr><td><code>seconds</code></td><td><code>number</code></td><td><strong>Required.</strong> For how long. 0.2 to 10, or an error.</td></tr><tr><td><code>speed</code></td><td><code>number</code></td><td>How fast what it shows spreads, metres a second. 0 to 200, or an error. Default: 0.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

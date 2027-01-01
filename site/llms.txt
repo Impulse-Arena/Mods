@@ -1,0 +1,23 @@
+# Impulse Arena Luau API
+
+> Impulse Arena is a fast first-person arena shooter. A map can carry a script in Luau that runs on the match's server and decides rules. 70 commands, 28 callbacks.
+
+Read the first file before you write a script. Use only the commands, fields and callbacks it lists: nothing else exists.
+
+- [Everything in one file](https://impulse-arena.github.io/Mods/llms-full.txt): how to write a script, worked examples, and every command and callback with its fields and limits
+- [Typed module](https://github.com/Impulse-Arena/Mods/raw/main/luau/arena.luau): `arena.luau`, which a script gets with `require("arena")`
+- [Starter folder](https://github.com/Impulse-Arena/Mods/tree/main/luau): what to copy into a map's folder
+
+## Pages
+
+- [The match](https://impulse-arena.github.io/Mods/match.html)
+- [Players](https://impulse-arena.github.io/Mods/players.html)
+- [Guns and power-ups](https://impulse-arena.github.io/Mods/guns.html)
+- [On screen and in the ears](https://impulse-arena.github.io/Mods/screen.html)
+- [Things a script makes](https://impulse-arena.github.io/Mods/objects.html)
+- [Things the map places](https://impulse-arena.github.io/Mods/works.html)
+- [Vehicles](https://impulse-arena.github.io/Mods/vehicles.html)
+- [Bots](https://impulse-arena.github.io/Mods/bots.html)
+- [Shelters and the button](https://impulse-arena.github.io/Mods/shelter.html)
+- [Callbacks](https://impulse-arena.github.io/Mods/callbacks.html)
+- [Shapes](https://impulse-arena.github.io/Mods/shapes.html)

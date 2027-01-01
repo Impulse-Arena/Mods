@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guns and power-ups, Impulse Arena Luau API</title>
+<meta name="description" content="Guns go by the id in the guns list that start brings, those of mods included.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html" aria-current=page>Guns and power-ups</a><ul><li><a href="#loadout"><code>loadout</code></a></li><li><a href="#give"><code>give</code></a></li><li><a href="#powerup"><code>powerup</code></a></li><li><a href="#spawnweapon"><code>spawnWeapon</code></a></li></ul></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html">Shelters and the button</a></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>Guns and power-ups</h1>
+<p>Guns go by the <code>id</code> in the <code>guns</code> list that <code>start</code> brings, those of mods included.</p>
+<h2 id="loadout"><code>arena.loadout</code><a class="here" href="#loadout" aria-label="Link to this">#</a></h2>
+<p>Says which guns players may have and which they spawn with. Name a player or a side; with neither, everybody in the match. For a side it also holds for whoever joins it later.</p>
+<pre><code><span class="a">arena.loadout</span>({team = <span class="n">1</span>, guns = {<span class="s">&quot;rocket&quot;</span>}})
+<span class="a">arena.loadout</span>({player = <span class="n">1</span>, guns = {<span class="s">&quot;rocket&quot;</span>, <span class="s">&quot;rifle&quot;</span>}, start = {<span class="s">&quot;rocket&quot;</span>, <span class="s">&quot;rifle&quot;</span>}})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td>One player.</td></tr><tr><td><code>team</code></td><td><code>number</code></td><td>A whole side.</td></tr><tr><td><code>guns</code></td><td><code>{string}</code></td><td><strong>Required.</strong> The guns they may have. An empty list leaves them none.</td></tr><tr><td><code>start</code></td><td><code>string | {string}</code></td><td>A list: the guns they spawn with. One name: the gun in hand, if it is one they hold. Default: the first gun.</td></tr></tbody></table></div>
+<h2 id="give"><code>arena.give</code><a class="here" href="#give" aria-label="Link to this">#</a></h2>
+<p>Adds guns to those a player has.</p>
+<pre><code><span class="a">arena.give</span>({player = <span class="n">1</span>, guns = {<span class="s">&quot;rifle&quot;</span>}, start = <span class="s">&quot;rifle&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>guns</code></td><td><code>{string}</code></td><td><strong>Required.</strong> The guns to add.</td></tr><tr><td><code>start</code></td><td><code>string</code></td><td>The one to have in hand.</td></tr></tbody></table></div>
+<h2 id="powerup"><code>arena.powerup</code><a class="here" href="#powerup" aria-label="Link to this">#</a></h2>
+<p>Gives a living player a power-up. Your own gift does not call <code>powerup</code>.</p>
+<pre><code><span class="a">arena.powerup</span>({player = <span class="n">1</span>, kind = <span class="s">&quot;haste&quot;</span>, seconds = <span class="n">10</span>, strength = <span class="n">1.5</span>})
+<span class="a">arena.powerup</span>({player = <span class="n">1</span>, kind = <span class="s">&quot;haste&quot;</span>, seconds = <span class="n">0</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>player</code></td><td><code>number</code></td><td><strong>Required.</strong> Who.</td></tr><tr><td><code>kind</code></td><td><code>"haste"</code> <code>"jump-boots"</code> <code>"gravity"</code> <code>"overcharge"</code> <code>"quad"</code> <code>"double"</code> <code>"berserk"</code> <code>"regeneration"</code> <code>"vampire"</code> <code>"invulnerability"</code> <code>"invisibility"</code> <code>"teleporter"</code></td><td><strong>Required.</strong> Which.</td></tr><tr><td><code>seconds</code></td><td><code>number</code></td><td>How long. 0 takes it off. 0 to 250, or an error. Default: the power-up's own.</td></tr><tr><td><code>strength</code></td><td><code>number</code></td><td>How strong, such as 2 for twice the speed. 0 to 12, or an error. Default: the power-up's own.</td></tr></tbody></table></div>
+<h2 id="spawnweapon"><code>arena.spawnWeapon</code><a class="here" href="#spawnweapon" aria-label="Link to this">#</a></h2>
+<p>Puts a gun on the map to pick up. 32 on a map at most, its own included. An error in modes with no gun pickups.</p>
+<pre><code><span class="a">arena.spawnWeapon</span>({gun = <span class="s">&quot;rifle&quot;</span>, at = {<span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>}, respawn = <span class="n">30</span>})
+<span class="a">arena.spawnWeapon</span>({gun = <span class="s">&quot;rifle&quot;</span>, at = {<span class="n">3</span>, <span class="n">1</span>, <span class="n">6</span>}, amount = <span class="n">12</span>, max = <span class="n">40</span>, initialDelay = <span class="n">2</span>, triggerId = <span class="s">&quot;vault&quot;</span>, vehiclePickup = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>gun</code></td><td><code>string</code></td><td><strong>Required.</strong> Which gun.</td></tr><tr><td><code>at</code></td><td><code>Point</code></td><td><strong>Required.</strong> Where.</td></tr><tr><td><code>respawn</code></td><td><code>number</code></td><td>Seconds until it is back after somebody took it. 0 to 3600, or an error. Default: 20.</td></tr><tr><td><code>initialDelay</code></td><td><code>number</code></td><td>Seconds before it is first there. 0 to 3600, or an error. Default: 0.</td></tr><tr><td><code>amount</code></td><td><code>number</code></td><td>Rounds in it, a whole number. 1 to 32767, or an error. Default: the gun's own.</td></tr><tr><td><code>max</code></td><td><code>number</code></td><td>The most rounds it fills the gun to: 0 is the gun's own, -1 is no limit. Default: 0.</td></tr><tr><td><code>triggerId</code></td><td><code>string</code></td><td>Hides it until <code>arena.setEnabled</code> with kind "pickup" and this id. Up to 64 characters.</td></tr><tr><td><code>vehiclePickup</code></td><td><code>boolean</code></td><td>Somebody in a vehicle can take it too. Default: false.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

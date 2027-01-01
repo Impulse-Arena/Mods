@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelters and the button, Impulse Arena Luau API</title>
+<meta name="description" content="For maps with Bunker and BombButton pieces, such as Midway.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Everything here as one text file, for an AI assistant">
+</head>
+<body>
+<header>
+<a class="home" href="index.html"><img src="mark.svg" alt="" width="30" height="30"><span>IMPULSE ARENA</span> <em>LUAU API</em></a>
+<div class="find"><input id="find" type="search" placeholder="Search commands, callbacks and fields" aria-label="Search" autocomplete="off"><div id="found" hidden></div></div>
+<a class="repo" href="https://github.com/Impulse-Arena/Mods">GitHub</a>
+</header>
+<div class="all">
+<details class="nav" open><summary>Contents</summary><nav>
+<ul><li><a href="index.html">Start here</a></li><li><a href="assistant.html">With an AI assistant</a></li></ul><h2>Commands</h2><ul><li><a href="match.html">The match</a></li><li><a href="players.html">Players</a></li><li><a href="guns.html">Guns and power-ups</a></li><li><a href="screen.html">On screen and in the ears</a></li><li><a href="objects.html">Things a script makes</a></li><li><a href="works.html">Things the map places</a></li><li><a href="vehicles.html">Vehicles</a></li><li><a href="bots.html">Bots</a></li><li><a href="shelter.html" aria-current=page>Shelters and the button</a><ul><li><a href="#button"><code>button</code></a></li><li><a href="#bunkers"><code>bunkers</code></a></li><li><a href="#doors"><code>doors</code></a></li></ul></li></ul><h2>What a script hears</h2><ul><li><a href="callbacks.html">Callbacks</a></li><li><a href="shapes.html">Shapes</a></li></ul>
+</nav></details>
+<main>
+<h1>Shelters and the button</h1>
+<p>For maps with Bunker and BombButton pieces, such as Midway.</p>
+<h2 id="button"><code>arena.button</code><a class="here" href="#button" aria-label="Link to this">#</a></h2>
+<p>Sets the lamp of the map's button. Standing on it calls <code>press</code> whatever the lamp shows.</p>
+<pre><code><span class="a">arena.button</span>({light = <span class="s">&quot;flash&quot;</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>light</code></td><td><code>"off"</code> <code>"on"</code> <code>"flash"</code></td><td><strong>Required.</strong> How it is lit.</td></tr></tbody></table></div>
+<h2 id="bunkers"><code>arena.bunkers</code><a class="here" href="#bunkers" aria-label="Link to this">#</a></h2>
+<p>Says which shelters take people in.</p>
+<pre><code><span class="a">arena.bunkers</span>({open = {<span class="n">1</span>, <span class="n">2</span>}})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>open</code></td><td><code>{number}</code></td><td><strong>Required.</strong> Their numbers, from 1. Left out or empty, none.</td></tr></tbody></table></div>
+<h2 id="doors"><code>arena.doors</code><a class="here" href="#doors" aria-label="Link to this">#</a></h2>
+<p>Opens the shelters' doors, or closes them over a time. <code>sealed</code> is called when they are shut, unless <code>shut</code> is 0.</p>
+<pre><code><span class="a">arena.doors</span>({shut = <span class="n">20</span>, by = <span class="n">1</span>, motion = {{<span class="n">0</span>, <span class="n">20</span>}, {<span class="n">5</span>, <span class="n">0.05</span>}, {<span class="n">0.6</span>, <span class="n">0.05</span>}, {<span class="n">0.6</span>, <span class="n">0.05</span>}}})
+<span class="a">arena.doors</span>({open = <span class="k">true</span>})</code></pre>
+<div class="wide"><table><thead><tr><th>Field</th><th>Type</th><th></th></tr></thead><tbody><tr><td><code>open</code></td><td><code>boolean</code></td><td><code>true</code> opens them. Then leave the rest out.</td></tr><tr><td><code>shut</code></td><td><code>number</code></td><td>Seconds until they are sealed. 0 to 120. Default: 0.</td></tr><tr><td><code>by</code></td><td><code>number</code></td><td>Who has the credit for people caught outside.</td></tr><tr><td><code>motion</code></td><td><code>{{number}}</code></td><td>For each door of a shelter, in the order it has them: {how long before the end it is shut, how long it takes to close}, in seconds.</td></tr></tbody></table></div>
+</main>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

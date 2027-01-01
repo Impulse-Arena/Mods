@@ -29,7 +29,14 @@ A mod is a folder with a `mod.json` that says what it is, and whatever it adds b
 2. In `mod.json`, change `id` to `mymod` and fill in the title, author and description. The `id` must match the folder's name. In `modifiers.json`, give the mutator an `id` and title of its own.
 3. Start the game, switch the mod on in **MODS**, and pick your mutator under **MUTATORS** when you set up a match.
 
-[Making a mod](docs/MAKING-MODS.md) says what else a mod can hold, with examples to read, and what you can and cannot make today. To script a map, start with the [Luau API](docs/API.md): every command and callback, with suggestions as you type in Visual Studio Code.
+[Making a mod](docs/MAKING-MODS.md) says what else a mod can hold, with examples to read, and what you can and cannot make today.
+
+### Script a map
+
+A map can have rules of its own, written in Luau. **[Browse the Luau API](https://impulse-arena.github.io/Mods/)**: every command and callback, with examples and search.
+
+- **With an AI assistant.** [How to have one write the script](https://impulse-arena.github.io/Mods/assistant.html). It needs to read the API first: [everything in one file](https://impulse-arena.github.io/Mods/llms-full.txt).
+- **Yourself.** The [`luau`](luau) folder has what to put in your map's folder, with suggestions as you type in Visual Studio Code. [Set up your editor](https://impulse-arena.github.io/Mods/#set-up-your-editor) says how.
 
 ## Get it into the game's list
 
