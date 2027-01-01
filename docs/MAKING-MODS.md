@@ -11,9 +11,19 @@ A mod is a folder in the game's `community/mods/`, named by its `id`, with a `mo
 | Sounds, music or an announcer | Your recordings, in `sfx/`, `music/` or `announcer/` |
 | Guns | Models and `weapons.json`. Read [Gun Game's](../mods/gungame/weapons.json) |
 | Maps | The Arena Editor, a program of its own beside the game. It makes the `.rivetpak` |
-| New rules in Luau, such as a game mode | Not possible with the game alone yet: see below |
+| A script for your own map, in Luau | The Arena Editor and a text editor: [see below](#a-script-for-your-map) |
+| A rule in Luau that plays on any map | Not possible with the game alone yet: [see below](#rules-for-any-map) |
 
-**Rule scripts.** The game runs a rule only from a packed `.rivetpak`, and the tool that packs one is not published yet. You can read how they are written in [Gun Game's rules](../mods/gungame/rules). If you have an idea for one, [open an issue](https://github.com/Impulse-Arena/Mods/issues).
+## A script for your map
+
+A map can carry a script with rules of its own: zones, scores, things to carry, doors, bots, messages. The Arena Editor packs it with the map.
+
+- [**Luau API**](API.md) has every command and callback, and how to set up an editor that suggests them as you type.
+- [`luau/`](../luau) has what you copy into your map's folder, with a small script to start from.
+
+## Rules for any map
+
+The game runs a rule only from a packed `.rivetpak`, and the tool that packs one is not published yet. The commands and callbacks are the ones in the [Luau API](API.md). You can read how rules are written in [Gun Game's rules](../mods/gungame/rules). If you have an idea for one, [open an issue](https://github.com/Impulse-Arena/Mods/issues).
 
 ## mod.json
 

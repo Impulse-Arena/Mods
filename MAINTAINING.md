@@ -9,6 +9,7 @@ For the people who run the list and release the mods whose source is here. To su
 | `mods/<id>/` | Our own mods' source |
 | `maps/<id>/` | Standalone map source and release metadata |
 | `examples/` | Mods for others to copy. Not in the list |
+| `docs/API.md`, `luau/arena.luau`, `luau/rivet.d.luau` | The Luau API. Written from the game: run `python tools/creator-api.py --publish <this folder>` there when it changes, never edit them here |
 | `tools/submit.py` | What an outside author runs to pack and list a mod |
 | `tools/release.py` | Watches files, previews new versions and publishes a named release of ours |
 | `tools/build.py` | Builds one of our mods into a folder the game loads and a zip to release |

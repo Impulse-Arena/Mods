@@ -29,7 +29,7 @@ A mod is a folder with a `mod.json` that says what it is, and whatever it adds b
 2. In `mod.json`, change `id` to `mymod` and fill in the title, author and description. The `id` must match the folder's name. In `modifiers.json`, give the mutator an `id` and title of its own.
 3. Start the game, switch the mod on in **MODS**, and pick your mutator under **MUTATORS** when you set up a match.
 
-[Making a mod](docs/MAKING-MODS.md) says what else a mod can hold, with examples to read, and what you can and cannot make today.
+[Making a mod](docs/MAKING-MODS.md) says what else a mod can hold, with examples to read, and what you can and cannot make today. To script a map, start with the [Luau API](docs/API.md): every command and callback, with suggestions as you type in Visual Studio Code.
 
 ## Get it into the game's list
 
